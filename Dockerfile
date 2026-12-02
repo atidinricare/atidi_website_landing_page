@@ -1,34 +1,74 @@
-FROM node:24.22.3-alpine AS base
+# syntax=docker/dockerfile:1.7
+# Atidi Payload 4 + Next.js standalone (no PM2)
+# Requires next.config: output: 'standalone'
+#
+# Node must satisfy package.json engines:
+#   ^24.22.3 || >=26.13.1
+# Default 24.22.3 needs no engines change.
+# Use 26.13.1 for 26.x without engines change.
+# Use 26.12.1 only after widening engines to >=26.12.1.
 
-# Dependencies stage
-FROM base AS deps
+ARG NODE_VERSION=26.12.1
+
+FROM node:${NODE_VERSION}-alpine AS base
+
+RUN apk add --no-cache libc6-compat \
+  && apk upgrade --no-cache
+
 WORKDIR /app
-COPY package.json package-lock.json* ./
-RUN npm install
+ENV NEXT_TELEMETRY_DISABLED=1
+
+# -----------------------------------------------------------------------------
+# Dependencies
+# -----------------------------------------------------------------------------
+FROM base AS deps
+
+COPY package.json package-lock.json ./
 RUN npm ci
 
-# Build stage
+# -----------------------------------------------------------------------------
+# Build
+# -----------------------------------------------------------------------------
 FROM base AS builder
-WORKDIR /app
+
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
+
+ENV NODE_ENV=production \
+    PAYLOAD_SECRET=build-time-placeholder-not-used-at-runtime \
+    DATABASE_URI=postgres://build:build@127.0.0.1:5432/build
+
 RUN npm run build
 
-# Production stage
-FROM base AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
-RUN npm install -g pm2
+# -----------------------------------------------------------------------------
+# Production
+# -----------------------------------------------------------------------------
+FROM base AS production
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-COPY --from=builder /app/public ./public
+RUN apk add --no-cache \
+      tini \
+      wget \
+      postgresql-client \
+  && apk upgrade --no-cache \
+  && addgroup -S -g 1001 nodejs \
+  && adduser -S -u 1001 -G nodejs nextjs \
+  && mkdir -p /app/media /app/.next \
+  && chown -R nextjs:nodejs /app
+
+ENV NODE_ENV=production \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0 \
+    NEXT_TELEMETRY_DISABLED=1
+
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+COPY --chown=nextjs:nodejs entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod 755 /usr/local/bin/entrypoint.sh
+
 USER nextjs
+
 EXPOSE 3000
-ENV PORT=3000
-ENV HOSTNAME="0.0.0.0"
-CMD ["pm2-runtime", "server.js"]
+
+ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/entrypoint.sh"]
