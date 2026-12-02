@@ -150,33 +150,33 @@ export default buildConfig({
   }),
 
   // Payload 4: storage adapters live at the top level, not inside `plugins`.
-  // S3 storage - enabled/disabled via Site Settings > Storage (S3) tab
+  // Always register S3. Image builds have no database, so S3 is off and omitting
+  // the adapter removes `prefix` and `_objectKey` from the generated Media type.
+  // `enabled: false` keeps those fields and does not open a client. A normal
+  // start still follows Site Settings and `.env`.
   storage: [
-    ...(storageConfig.s3.enabled
-      ? [
-          s3Storage({
-            collections: {
-              media: {
-                prefix: mediaOriginPrefix(storageConfig) || 'media',
-                ...(storageConfig.s3.assetBaseUrl ? {
-                  disablePayloadAccessControl: true as const,
-                  generateFileURL: ({ filename, prefix }) => mediaPublicURL(storageConfig, filename, prefix),
-                } : {}),
-              },
-            },
-            bucket: storageConfig.s3.bucket,
-            config: {
-              credentials: {
-                accessKeyId: storageConfig.s3.accessKeyId,
-                secretAccessKey: storageConfig.s3.secretAccessKey,
-              },
-              region: storageConfig.s3.region,
-              ...(storageConfig.s3.endpoint ? { endpoint: storageConfig.s3.endpoint } : {}),
-              forcePathStyle: storageConfig.s3.forcePathStyle,
-            },
-          }),
-        ]
-      : []),
+    s3Storage({
+      enabled: storageConfig.s3.enabled,
+      collections: {
+        media: {
+          prefix: mediaOriginPrefix(storageConfig) || 'media',
+          ...(storageConfig.s3.assetBaseUrl ? {
+            disablePayloadAccessControl: true as const,
+            generateFileURL: ({ filename, prefix }) => mediaPublicURL(storageConfig, filename, prefix),
+          } : {}),
+        },
+      },
+      bucket: storageConfig.s3.bucket,
+      config: {
+        credentials: {
+          accessKeyId: storageConfig.s3.accessKeyId,
+          secretAccessKey: storageConfig.s3.secretAccessKey,
+        },
+        region: storageConfig.s3.region,
+        ...(storageConfig.s3.endpoint ? { endpoint: storageConfig.s3.endpoint } : {}),
+        forcePathStyle: storageConfig.s3.forcePathStyle,
+      },
+    }),
   ],
 
   plugins: [
