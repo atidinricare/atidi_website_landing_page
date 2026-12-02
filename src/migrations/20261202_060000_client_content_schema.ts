@@ -401,6 +401,63 @@ DO $$ BEGIN
     ALTER TABLE "_pages_v_blocks_cta_block_screens" ALTER COLUMN "_parent_id" TYPE integer USING "_parent_id"::integer;
   END IF;
 END $$;
+-- A restored table can keep an older column type. CREATE TABLE IF NOT EXISTS
+-- does not change it, and Postgres rejects a foreign key between text and integer.
+DO $$
+DECLARE
+  rel record;
+  src_type text;
+  ref_type text;
+BEGIN
+  FOR rel IN
+    SELECT * FROM (VALUES
+      ('pages_blocks_hero_stats', '_parent_id', 'pages_blocks_hero', 'id'),
+      ('pages_blocks_trust_banner_items', '_parent_id', 'pages_blocks_trust_banner', 'id'),
+      ('pages_blocks_trust_banner_media_logos', 'image_id', 'media', 'id'),
+      ('pages_blocks_trust_banner_media_logos', '_parent_id', 'pages_blocks_trust_banner', 'id'),
+      ('pages_blocks_trust_banner', '_parent_id', 'pages', 'id'),
+      ('pages_blocks_how_it_works_block_steps', '_parent_id', 'pages_blocks_how_it_works_block', 'id'),
+      ('pages_blocks_how_it_works_block', 'icon_image_id', 'media', 'id'),
+      ('pages_blocks_how_it_works_block', '_parent_id', 'pages', 'id'),
+      ('pages_blocks_clinics_block', '_parent_id', 'pages', 'id'),
+      ('pages_blocks_testimonials_block', '_parent_id', 'pages', 'id'),
+      ('pages_blocks_cta_block_screens', 'image_id', 'media', 'id'),
+      ('pages_blocks_cta_block_screens', '_parent_id', 'pages_blocks_cta_block', 'id'),
+      ('_pages_v_blocks_hero_stats', '_parent_id', '_pages_v_blocks_hero', 'id'),
+      ('_pages_v_blocks_trust_banner_items', '_parent_id', '_pages_v_blocks_trust_banner', 'id'),
+      ('_pages_v_blocks_trust_banner_media_logos', 'image_id', 'media', 'id'),
+      ('_pages_v_blocks_trust_banner_media_logos', '_parent_id', '_pages_v_blocks_trust_banner', 'id'),
+      ('_pages_v_blocks_trust_banner', '_parent_id', '_pages_v', 'id'),
+      ('_pages_v_blocks_how_it_works_block_steps', '_parent_id', '_pages_v_blocks_how_it_works_block', 'id'),
+      ('_pages_v_blocks_how_it_works_block', 'icon_image_id', 'media', 'id'),
+      ('_pages_v_blocks_how_it_works_block', '_parent_id', '_pages_v', 'id'),
+      ('_pages_v_blocks_clinics_block', '_parent_id', '_pages_v', 'id'),
+      ('_pages_v_blocks_testimonials_block', '_parent_id', '_pages_v', 'id'),
+      ('_pages_v_blocks_cta_block_screens', 'image_id', 'media', 'id'),
+      ('_pages_v_blocks_cta_block_screens', '_parent_id', '_pages_v_blocks_cta_block', 'id'),
+      ('testimonials', 'image_id', 'media', 'id')
+    ) AS foreign_keys(src_table, src_column, ref_table, ref_column)
+  LOOP
+    SELECT udt_name INTO src_type FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = rel.src_table AND column_name = rel.src_column;
+    SELECT udt_name INTO ref_type FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = rel.ref_table AND column_name = rel.ref_column;
+    IF src_type IS NULL OR ref_type IS NULL OR src_type = ref_type THEN
+      CONTINUE;
+    END IF;
+    IF ref_type = 'int4' THEN
+      EXECUTE format(
+        'ALTER TABLE %I ALTER COLUMN %I TYPE integer USING (CASE WHEN %I::text ~ %L THEN %I::text::integer ELSE NULL END)',
+        rel.src_table, rel.src_column, rel.src_column, '^[0-9]+$', rel.src_column
+      );
+    ELSIF ref_type IN ('varchar', 'text') AND src_type = 'int4' THEN
+      EXECUTE format(
+        'ALTER TABLE %I ALTER COLUMN %I TYPE varchar USING %I::text',
+        rel.src_table, rel.src_column, rel.src_column
+      );
+    END IF;
+  END LOOP;
+END $$;
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'pages_blocks_hero_stats_parent_id_fk' AND conrelid = '"pages_blocks_hero_stats"'::regclass) THEN
     ALTER TABLE "pages_blocks_hero_stats" ADD CONSTRAINT "pages_blocks_hero_stats_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."pages_blocks_hero"("id") ON DELETE cascade ON UPDATE no action;
