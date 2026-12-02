@@ -72,4 +72,6 @@ export const Clinics: CollectionConfig = {
       type: 'number',
     },
   ],
+  versions: false,
+  authorship: false,
 }

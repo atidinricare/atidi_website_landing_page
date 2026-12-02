@@ -1,28 +1,16 @@
 import type { MetadataRoute } from 'next'
+import { resolvePublicOrigin } from '@/lib/site-origin'
 
-function getValidBaseUrl(url?: string): string {
-  if (!url || typeof url !== 'string') return 'http://localhost:3000'
-  const trimmed = url.trim()
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-    try {
-      return new URL(trimmed).origin
-    } catch {
-      // fallback
-    }
-  }
-  return 'http://localhost:3000'
-}
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
 
 export default function robots(): MetadataRoute.Robots {
-  const BASE_URL =
-    getValidBaseUrl(process.env.SITE_URL) !== 'http://localhost:3000'
-      ? getValidBaseUrl(process.env.SITE_URL)
-      : getValidBaseUrl(process.env.NEXT_PUBLIC_SERVER_URL)
+  const BASE_URL = resolvePublicOrigin()
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/', '/api/'],
+      disallow: ['/admin', '/api', '/secure-admin-setup'],
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
   }

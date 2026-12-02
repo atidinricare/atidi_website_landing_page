@@ -78,4 +78,6 @@ export const Navigation: GlobalConfig = {
       ],
     },
   ],
+  versions: false,
+  authorship: false,
 }

@@ -28,28 +28,7 @@ export const Media: CollectionConfig = {
       },
     ],
   },
-  upload: {
-    imageSizes: [
-      {
-        name: 'thumbnail',
-        width: 300,
-        height: 300,
-        position: 'centre',
-      },
-      {
-        name: 'card',
-        width: 600,
-        height: 400,
-        position: 'centre',
-      },
-      {
-        name: 'hero',
-        width: 1920,
-        height: 1080,
-        position: 'centre',
-      },
-    ],
-  },
+  upload: {},
   fields: [
     {
       name: 'alt',
@@ -57,4 +36,6 @@ export const Media: CollectionConfig = {
       required: true,
     },
   ],
+  versions: false,
+  authorship: false,
 }

@@ -77,4 +77,6 @@ export const Footer: GlobalConfig = {
       ],
     },
   ],
+  versions: false,
+  authorship: false,
 }

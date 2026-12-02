@@ -120,7 +120,7 @@ const column1 = [testimonials[0], testimonials[3], testimonials[6], testimonials
 const column2 = [testimonials[1], testimonials[4], testimonials[7], testimonials[10], testimonials[13]];
 const column3 = [testimonials[2], testimonials[5], testimonials[8], testimonials[11], testimonials[14]];
 
-const VideoCard = ({ testimonial, onPlay, onHover, onTouchStart, onTouchEnd }) => {
+const VideoCard = ({ testimonial, assetBaseUrl, onPlay, onHover, onTouchStart, onTouchEnd }) => {
   return (
     <motion.div
       className={styles.videoCard}
@@ -161,7 +161,7 @@ const VideoCard = ({ testimonial, onPlay, onHover, onTouchStart, onTouchEnd }) =
   );
 };
 
-const ScrollColumn = ({ testimonials, direction = 'up', speed = 'normal', onPlay, onHover, onTouchStart, onTouchEnd }) => {
+const ScrollColumn = ({ testimonials, assetBaseUrl, direction = 'up', speed = 'normal', onPlay, onHover, onTouchStart, onTouchEnd }) => {
   // Duplicate testimonials for seamless loop
   const duplicatedTestimonials = [...testimonials, ...testimonials, ...testimonials];
 
@@ -174,6 +174,7 @@ const ScrollColumn = ({ testimonials, direction = 'up', speed = 'normal', onPlay
           <VideoCard
             key={`${testimonial.id}-${index}`}
             testimonial={testimonial}
+            assetBaseUrl={assetBaseUrl}
             onPlay={onPlay}
             onHover={onHover}
             onTouchStart={onTouchStart}
@@ -264,6 +265,7 @@ const TestimonialVideos = ({ assetBaseUrl } = {}) => {
         >
           <ScrollColumn
             testimonials={column1}
+            assetBaseUrl={assetBaseUrl}
             direction="up"
             speed="slow"
             onPlay={handlePlayVideo}
@@ -273,6 +275,7 @@ const TestimonialVideos = ({ assetBaseUrl } = {}) => {
           />
           <ScrollColumn
             testimonials={column2}
+            assetBaseUrl={assetBaseUrl}
             direction="down"
             speed="medium"
             onPlay={handlePlayVideo}
@@ -282,6 +285,7 @@ const TestimonialVideos = ({ assetBaseUrl } = {}) => {
           />
           <ScrollColumn
             testimonials={column3}
+            assetBaseUrl={assetBaseUrl}
             direction="up"
             speed="fast"
             onPlay={handlePlayVideo}
@@ -419,7 +423,7 @@ const TestimonialVideos = ({ assetBaseUrl } = {}) => {
                 controls
                 playsInline
               >
-                <source src={playingVideo.video} type="video/mp4" />
+                <source src={getImageUrl(playingVideo.video, assetBaseUrl)} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
               <div className={styles.modalInfo}>

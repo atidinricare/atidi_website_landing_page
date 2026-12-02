@@ -667,6 +667,7 @@ async function seedPages() {
         collection: 'pages',
         where: { slug: { equals: page.slug } },
         limit: 1,
+        overrideAccess: true,
       })
 
       if (existing.docs.length > 0) {
@@ -683,6 +684,7 @@ async function seedPages() {
       await payload.create({
         collection: 'pages',
         data: pageData as any,
+        overrideAccess: true,
       })
       pageCount++
       console.log(`  --> Created page: "${page.title}" (/${page.slug})`)

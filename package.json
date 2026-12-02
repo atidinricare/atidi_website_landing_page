@@ -3,15 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  },
   "scripts": {
     "predev": "tsx src/lib/bootstrap-storage.ts",
     "prebuild": "tsx src/lib/bootstrap-storage.ts",
     "prestart": "tsx src/lib/bootstrap-storage.ts",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
-    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation payload build",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "generate:types": "payload generate:types",
-    "generate:graphQLSchema": "payload generate:graphQLSchema",
+    "generate:graphQLSchema": "payload-graphql generate:schema",
     "seed": "tsx src/seed/index.ts",
     "sync-db": "tsx scripts/run-sync.ts",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
@@ -20,30 +23,30 @@
     "test:report": "playwright show-report"
   },
   "dependencies": {
-    "@ai-stack/payloadcms": "^3.2.26",
     "@aws-sdk/client-cloudfront": "^3.987.0",
-    "@payloadcms/db-postgres": "^3.0.0",
-    "@payloadcms/next": "^3.0.0",
-    "@payloadcms/plugin-seo": "^3.0.0",
-    "@payloadcms/richtext-lexical": "^3.0.0",
-    "@payloadcms/storage-s3": "^3.0.0",
+    "@payloadcms/db-postgres": "4.0.0-beta.12",
+    "@payloadcms/next": "4.0.0-beta.12",
+    "@payloadcms/plugin-mcp": "4.0.0-beta.12",
+    "@payloadcms/plugin-seo": "4.0.0-beta.12",
+    "@payloadcms/richtext-lexical": "4.0.0-beta.12",
+    "@payloadcms/storage-s3": "4.0.0-beta.12",
+    "@payloadcms/transformer-sharp": "4.0.0-beta.12",
     "@types/qrcode": "^1.5.6",
     "cross-env": "^7.0.3",
     "framer-motion": "^12.31.2",
     "graphql": "^16.9.0",
     "lucide-react": "^0.563.0",
-    "next": "^15.0.0",
+    "next": "16.4.6",
     "otplib": "^13.2.1",
-    "payload": "^3.0.0",
-    "payload-plugin-cloudflare-purge": "^2.4.0",
+    "payload": "4.0.0-beta.12",
     "qrcode": "^1.5.4",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sharp": "^0.33.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
-    "@types/node": "^22.0.0",
+    "@types/node": "24.19.4",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "docxtemplater": "^3.68.3",
@@ -53,6 +56,6 @@
     "pizzip": "^3.2.0",
     "playwright": "^1.58.2",
     "tsx": "^4.0.0",
-    "typescript": "^5.6.0"
+    "typescript": "6.0.3"
   }
 }

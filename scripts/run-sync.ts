@@ -1,33 +1,24 @@
 import 'dotenv/config'
-import fs from 'fs'
-import path from 'path'
-import pg from 'pg'
-
-const { Client } = pg
+import { getPayload } from 'payload'
+import config from '../src/payload.config'
 
 async function run() {
-  const uri = process.env.DATABASE_URI
-  if (!uri) {
-    console.error('ERROR: DATABASE_URI is not set in environment or .env')
-    process.exit(1)
+  if (!process.env.DATABASE_URI) {
+    throw new Error('DATABASE_URI is not set in environment or .env')
   }
 
-  console.log('Connecting to database:', uri.replace(/:[^:@]+@/, ':***@'))
-  const client = new Client({ connectionString: uri })
-  await client.connect()
-
-  const sqlPath = path.resolve(process.cwd(), 'scripts/sync-database.sql')
-  const sqlContent = fs.readFileSync(sqlPath, 'utf-8')
-
-  console.log('Applying database updates from scripts/sync-database.sql...')
-  await client.query(sqlContent)
-  console.log('✅ Database schema synchronized successfully!')
-
-  await client.end()
+  // Use the same registered migrations as production startup. Do not replay the
+  // legacy SQL bundle, which republishes drafts and inserts placeholder content.
+  const payload = await getPayload({ config, disableOnInit: true })
+  try {
+    const result = await payload.db.migrate({ shouldPrompt: false })
+    console.log('Database migrations completed:', result.migrated)
+  } finally {
+    await payload.destroy()
+  }
 }
 
-run().catch((err) => {
-  console.error('❌ Migration failed:', err.message)
-  process.exit(1)
+run().catch((error) => {
+  console.error('Database migration failed:', error.message)
+  process.exitCode = 1
 })
-

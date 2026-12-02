@@ -84,4 +84,6 @@ export const TrackingSettings: GlobalConfig = {
       ],
     },
   ],
+  versions: false,
+  authorship: false,
 }

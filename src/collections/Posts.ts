@@ -65,4 +65,5 @@ export const Posts: CollectionConfig = {
       hasMany: true,
     },
   ],
+  authorship: false,
 }
