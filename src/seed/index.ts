@@ -2,13 +2,14 @@
 // Run with: npm run seed (or: npx tsx src/seed/index.ts)
 
 import 'dotenv/config'
+import type { LexicalRichText } from '@/payload-types'
 import { getPayload } from 'payload'
 import config from '../payload.config'
 import { treatmentsData } from './treatments-data'
 import { indiaLocationsData, usLocationsData } from './locations-data'
 
 // Helper to convert plain text to Lexical rich text format
-function toRichText(text: string) {
+function toRichText(text: string): LexicalRichText<any> {
   return {
     root: {
       type: 'root',
@@ -27,7 +28,7 @@ function toRichText(text: string) {
       indent: 0,
       version: 1,
     },
-  }
+  } as LexicalRichText<any>
 }
 
 // Category names to seed
@@ -188,6 +189,7 @@ async function seed() {
         password: 'admin123',
         role: 'admin',
       },
+      overrideAccess: true,
     })
     console.log('  --> Admin user created: admin@atidicare.com\n')
   } catch (error: any) {
@@ -212,6 +214,7 @@ async function seed() {
         collection: 'categories',
         where: { name: { equals: categoryName } },
         limit: 1,
+        overrideAccess: true,
       })
 
       if (existing.docs.length > 0) {
@@ -224,6 +227,7 @@ async function seed() {
             name: categoryName,
             slug: categoryName.toLowerCase().replace(/\s+/g, '-'),
           },
+          overrideAccess: true,
         })
         categoryMap[categoryName] = category.id
         console.log(`  --> Created category: "${categoryName}" (ID: ${category.id})`)
@@ -249,6 +253,7 @@ async function seed() {
           slug: { equals: treatment.id },
         },
         limit: 1,
+        overrideAccess: true,
       })
 
       const categoryId = categoryMap[treatment.category]
@@ -286,12 +291,14 @@ async function seed() {
           collection: 'treatments',
           id: existing.docs[0].id,
           data: treatmentData,
+          overrideAccess: true,
         })
         console.log(`  --> Updated treatment: "${treatment.name}"`)
       } else {
         await payload.create({
           collection: 'treatments',
           data: treatmentData,
+          overrideAccess: true,
         })
         console.log(`  --> Created treatment: "${treatment.name}"`)
       }
@@ -319,6 +326,7 @@ async function seed() {
           city: { equals: location.city },
         },
         limit: 1,
+        overrideAccess: true,
       })
 
       if (existing.docs.length > 0) {
@@ -347,6 +355,7 @@ async function seed() {
           featured: location.featured,
           opensInNewTab: location.opensInNewTab,
         },
+        overrideAccess: true,
       })
       indiaLocationCount++
       console.log(`  --> Created India location: "${location.city}" (ID: ${createdLocation.id})`)
@@ -367,6 +376,7 @@ async function seed() {
               location: createdLocation.id,
               status: 'published',
             },
+            overrideAccess: true,
           })
           clinicCount++
           console.log(`    --> Created clinic: "${clinic.name}" (ID: ${createdClinic.id})`)
@@ -396,6 +406,7 @@ async function seed() {
           city: { equals: location.city },
         },
         limit: 1,
+        overrideAccess: true,
       })
 
       if (existing.docs.length > 0) {
@@ -425,6 +436,7 @@ async function seed() {
           featured: location.featured,
           opensInNewTab: location.opensInNewTab,
         },
+        overrideAccess: true,
       })
       usLocationCount++
       console.log(`  --> Created US location: "${location.city}, ${location.stateCode}"`)
@@ -448,6 +460,7 @@ async function seed() {
           question: { equals: faq.question },
         },
         limit: 1,
+        overrideAccess: true,
       })
 
       if (existing.docs.length > 0) {
@@ -463,6 +476,7 @@ async function seed() {
           answer: toRichText(faq.answer),
           category: faq.category,
         },
+        overrideAccess: true,
       })
       faqCount++
       console.log(`  --> Created FAQ: "${faq.question.substring(0, 50)}..."`)
@@ -485,6 +499,7 @@ async function seed() {
           patientName: { equals: testimonial.name },
         },
         limit: 1,
+        overrideAccess: true,
       })
 
       if (existing.docs.length > 0) {
@@ -505,6 +520,7 @@ async function seed() {
           // testimonials never appear on the home page.
           status: 'published',
         },
+        overrideAccess: true,
       })
       testimonialCount++
       console.log(`  --> Created testimonial: "${testimonial.name}"`)

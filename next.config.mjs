@@ -3,9 +3,8 @@ import { withPayload } from '@payloadcms/next/withPayload'
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
-  experimental: {
-    reactCompiler: false,
-  },
+  reactCompiler: false,
+  allowedDevOrigins: ['10.0.1.143'],
   images: {
     remotePatterns: [
       {

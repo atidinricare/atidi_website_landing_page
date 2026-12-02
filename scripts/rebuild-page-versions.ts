@@ -15,7 +15,7 @@ import config from '../src/payload.config'
 
 const payload = await getPayload({ config })
 
-const { docs } = await payload.find({ collection: 'pages', limit: 500, depth: 0 })
+const { docs } = await payload.find({ collection: 'pages', limit: 500, depth: 0, overrideAccess: true })
 
 let repaired = 0
 for (const doc of docs as any[]) {
@@ -24,6 +24,7 @@ for (const doc of docs as any[]) {
     where: { parent: { equals: doc.id } },
     limit: 1,
     depth: 0,
+    overrideAccess: true,
   })
 
   if (versions.totalDocs > 0) continue
@@ -34,6 +35,7 @@ for (const doc of docs as any[]) {
     id: doc.id,
     data: { title: doc.title },
     draft: false,
+    overrideAccess: true,
   })
   repaired++
   console.log(`Repaired "${doc.slug}" (id ${doc.id})`)

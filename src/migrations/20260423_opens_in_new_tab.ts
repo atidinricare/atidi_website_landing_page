@@ -56,7 +56,7 @@ export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
 
   // 4. Update HeroContent global: new subheadline + US-states stat 8 → 10.
   try {
-    const current = (await payload.findGlobal({ slug: 'hero-content' as any })) as any
+    const current = (await payload.findGlobal({ slug: 'hero-content' as any, overrideAccess: true })) as any
     const updatedStats = (current?.stats ?? []).map((s: any) => {
       const label = (s?.label || '').toLowerCase()
       if (label.includes('us states') || label.includes('states covered')) {
@@ -70,6 +70,7 @@ export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
         subheadline: NEW_HERO_SUBHEADLINE,
         stats: updatedStats,
       } as any,
+      overrideAccess: true,
     })
   } catch (err) {
     console.warn('[migration 20260423] HeroContent update skipped:', (err as Error).message)
@@ -82,6 +83,7 @@ export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
         collection: 'treatments',
         where: { slug: { equals: slug } },
         limit: 1,
+        overrideAccess: true,
       })
       const doc = result.docs[0] as any
       if (!doc) continue
@@ -94,6 +96,7 @@ export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
         collection: 'treatments',
         id: doc.id,
         data: { videos } as any,
+        overrideAccess: true,
       })
     } catch (err) {
       console.warn(`[migration 20260423] Videos update skipped for ${slug}:`, (err as Error).message)

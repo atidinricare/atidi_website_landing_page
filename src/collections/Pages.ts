@@ -534,4 +534,5 @@ export const Pages: CollectionConfig = {
       ],
     },
   ],
+  authorship: false,
 }

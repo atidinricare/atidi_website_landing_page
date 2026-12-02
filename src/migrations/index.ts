@@ -1,39 +1,55 @@
+import * as clientContentSchema from './20261202_060000_client_content_schema';
+import * as nativeAdminTotp from './20261201_120000_native_admin_totp';
 import * as migration_20260227_textarea_to_richtext from './20260227_textarea_to_richtext';
 import * as migration_20260402_set_status_published from './20260402_set_status_published';
 import * as migration_20260423_opens_in_new_tab from './20260423_opens_in_new_tab';
 import * as migration_20260827_aws_regions_full_list from './20260827_aws_regions_full_list';
 import * as migration_20260924_block_appearance_options from './20260924_block_appearance_options';
 import * as migration_20261027_seo_keywords_and_schema from './20261027_seo_keywords_and_schema';
+import * as migration_20261127_071430_sizes_to_variants from './20261127_071430_sizes_to_variants';
+import * as migration_20261127_payload_4_schema_delta from './20261127_payload_4_schema_delta';
 
 export const migrations = [
   {
     up: migration_20260227_textarea_to_richtext.up,
     down: migration_20260227_textarea_to_richtext.down,
-    name: '20260227_textarea_to_richtext'
+    name: '20260227_textarea_to_richtext',
   },
   {
     up: migration_20260402_set_status_published.up,
     down: migration_20260402_set_status_published.down,
-    name: '20260402_set_status_published'
+    name: '20260402_set_status_published',
   },
   {
     up: migration_20260423_opens_in_new_tab.up,
     down: migration_20260423_opens_in_new_tab.down,
-    name: '20260423_opens_in_new_tab'
+    name: '20260423_opens_in_new_tab',
   },
   {
     up: migration_20260827_aws_regions_full_list.up,
     down: migration_20260827_aws_regions_full_list.down,
-    name: '20260827_aws_regions_full_list'
+    name: '20260827_aws_regions_full_list',
   },
   {
     up: migration_20260924_block_appearance_options.up,
     down: migration_20260924_block_appearance_options.down,
-    name: '20260924_block_appearance_options'
+    name: '20260924_block_appearance_options',
   },
   {
     up: migration_20261027_seo_keywords_and_schema.up,
     down: migration_20261027_seo_keywords_and_schema.down,
-    name: '20261027_seo_keywords_and_schema'
+    name: '20261027_seo_keywords_and_schema',
   },
+  {
+    up: migration_20261127_071430_sizes_to_variants.up,
+    down: migration_20261127_071430_sizes_to_variants.down,
+    name: '20261127_071430_sizes_to_variants'
+  },
+  {
+    up: migration_20261127_payload_4_schema_delta.up,
+    down: migration_20261127_payload_4_schema_delta.down,
+    name: '20261127_payload_4_schema_delta'
+  },
+  { name: '20261201_120000_native_admin_totp', up: nativeAdminTotp.up, down: nativeAdminTotp.down },
+  { name: '20261202_060000_client_content_schema', up: clientContentSchema.up, down: clientContentSchema.down },
 ];

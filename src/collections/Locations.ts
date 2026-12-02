@@ -152,4 +152,6 @@ export const Locations: CollectionConfig = {
       },
     },
   ],
+  versions: false,
+  authorship: false,
 }

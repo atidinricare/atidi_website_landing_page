@@ -1,5 +1,6 @@
 import { S3Client, PutObjectCommand, ListObjectsV2Command } from '@aws-sdk/client-s3'
 import { readStorageConfig } from './storage-config'
+import { mediaOriginPrefix } from './media-url'
 import fs from 'fs'
 import path from 'path'
 
@@ -60,20 +61,17 @@ export interface SyncResult {
   totalFiles: number
 }
 
-export async function checkBucketPublicAccess(bucket: string, region: string, endpoint?: string): Promise<boolean> {
+export async function checkBucketPublicAccess(bucket: string, region: string, endpoint?: string, objectKey?: string): Promise<boolean> {
   const baseUrl = endpoint
     ? `${endpoint}/${bucket}`
     : `https://${bucket}.s3.${region}.amazonaws.com`
 
+  if (!objectKey) return false
   try {
-    // Try to fetch a known path — if we get 403 it's not public, 404 means public but file doesn't exist
-    const response = await fetch(`${baseUrl}/assets/__public_access_test__`, {
-      method: 'HEAD',
-    })
-    // 404 = bucket is public (file not found but access allowed)
-    // 403 = bucket is not public
-    // 200 = public (unlikely for test file)
-    return response.status !== 403
+    // Probe an existing object. A missing key can return 403 even in a public bucket.
+    const key = objectKey.split('/').map(encodeURIComponent).join('/')
+    const response = await fetch(`${baseUrl}/${key}`, { method: 'HEAD' })
+    return response.status === 200
   } catch {
     return false
   }
@@ -102,13 +100,15 @@ export async function syncPublicAssetsToS3(): Promise<SyncResult> {
 
   const publicDir = path.resolve(process.cwd(), 'public')
   const files = getAllFiles(publicDir)
-  const s3Prefix = 'assets'
+  const originPrefix = mediaOriginPrefix(config)
+  const s3Prefix = originPrefix ? `${originPrefix}/assets` : 'assets'
 
   // Check bucket public access
   const bucketPublic = await checkBucketPublicAccess(
     config.s3.bucket,
     config.s3.region,
     config.s3.endpoint || undefined,
+    files[0] ? `${s3Prefix}/${files[0].key}` : undefined,
   )
 
   // List existing files in S3 to skip already synced ones

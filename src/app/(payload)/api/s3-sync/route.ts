@@ -1,23 +1,15 @@
+import path from 'node:path'
 import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import { cookies } from 'next/headers'
+import { headers } from 'next/headers'
 import { syncPublicAssetsToS3, checkBucketPublicAccess } from '@/lib/s3-sync'
 import { readStorageConfig } from '@/lib/storage-config'
 
 async function getAuthenticatedUser() {
   const payload = await getPayload({ config })
-  const cookieStore = await cookies()
-  const token = cookieStore.get('payload-token')?.value
-
-  if (!token) return null
-
-  try {
-    const { user } = await payload.auth({ headers: new Headers({ Authorization: `JWT ${token}` }) })
-    return user
-  } catch {
-    return null
-  }
+  const { user } = await payload.auth({ headers: await headers() })
+  return user?.role === 'admin' ? user : null
 }
 
 // POST /api/s3-sync — Sync public assets to S3
@@ -50,10 +42,16 @@ export async function GET() {
     })
   }
 
+  const payload = await getPayload({ config })
+  const sample = (await payload.find({ collection: 'media', limit: 1, depth: 0 })).docs[0]
+  const objectKey = sample?.filename
+    ? path.posix.join(sample.prefix || 'media', sample._objectKey || '', sample.filename)
+    : undefined
   const bucketPublic = await checkBucketPublicAccess(
     storageConfig.s3.bucket,
     storageConfig.s3.region,
     storageConfig.s3.endpoint || undefined,
+    objectKey,
   )
 
   return NextResponse.json({

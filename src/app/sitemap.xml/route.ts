@@ -1,64 +1,77 @@
-import { NextResponse } from 'next/server'
 import { getPayload } from 'payload'
-import configPromise from '@payload-config'
+import config from '@payload-config'
+import { resolvePublicOrigin } from '@/lib/site-origin'
 
 export const dynamic = 'force-dynamic'
 
-const PAGE_SIZE = 500
-
 const COLLECTIONS = [
-  { rangeStart: 1000, collection: 'posts' as const },
-  { rangeStart: 2000, collection: 'treatments' as const },
-  { rangeStart: 3000, collection: 'locations' as const },
-  { rangeStart: 4000, collection: 'pages' as const },
+  { collection: 'posts', path: '/blog' },
+  { collection: 'treatments', path: '/treatments' },
+  { collection: 'locations', path: '/locations' },
+  { collection: 'pages', path: '' },
+] as const
+
+const STATIC_PATHS = [
+  '/', '/about-us', '/our-services', '/clinics', '/blog',
+  '/contact-us', '/privacy-policy', '/terms-of-service',
 ]
 
-function getValidBaseUrl(url?: string): string {
-  if (!url || typeof url !== 'string') return 'http://localhost:3000'
-  const trimmed = url.trim()
-  if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
-    try {
-      return new URL(trimmed).origin
-    } catch {
-      // fallback
-    }
-  }
-  return 'http://localhost:3000'
+function escapeXML(value: string): string {
+  return value.replace(/[<>&"']/g, (character) => ({
+    '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;',
+  })[character]!)
 }
 
 export async function GET() {
-  const BASE_URL =
-    getValidBaseUrl(process.env.SITE_URL) !== 'http://localhost:3000'
-      ? getValidBaseUrl(process.env.SITE_URL)
-      : getValidBaseUrl(process.env.NEXT_PUBLIC_SERVER_URL)
-  const payload = await getPayload({ config: configPromise })
+  const origin = resolvePublicOrigin()
+  const payload = await getPayload({ config })
+  const urls = new Map(STATIC_PATHS.map((path) => [path, { path, updatedAt: '' }]))
 
-  const sitemapUrls: string[] = [`${BASE_URL}/sitemap/0`]
-
-  for (const col of COLLECTIONS) {
-    const result = await payload.find({
-      collection: col.collection,
-      where: { status: { equals: 'published' } },
-      limit: 1,
-      select: {},
-    })
-    const totalPages = Math.max(1, Math.ceil(result.totalDocs / PAGE_SIZE))
-    for (let i = 0; i < totalPages; i++) {
-      sitemapUrls.push(`${BASE_URL}/sitemap/${col.rangeStart + i}`)
+  for (const { collection, path: prefix } of COLLECTIONS) {
+    let page = 1
+    while (true) {
+      const result = await payload.find({
+        collection,
+        where: collection === 'pages' || collection === 'posts'
+          ? { and: [{ status: { equals: 'published' } }, { _status: { equals: 'published' } }] }
+          : { status: { equals: 'published' } },
+        draft: false,
+        depth: 0,
+        limit: 500,
+        page,
+        sort: 'id',
+        select: { slug: true, updatedAt: true },
+        overrideAccess: true,
+      })
+      for (const doc of result.docs) {
+        const slug = doc.slug
+        if (!slug || /[\s/\\?#]/.test(slug) || slug === '.' || slug === '..') continue
+        const path = collection === 'pages' && slug === 'home'
+          ? '/' : `${prefix}/${encodeURIComponent(slug)}`
+        if (/^\/(admin|api|media|assets|_next|secure-admin-setup|sitemap)(\/|$)/.test(path)
+          || path === '/sitemap.xml' || path === '/robots.txt') continue
+        urls.set(path, { path, updatedAt: doc.updatedAt })
+      }
+      if (!result.hasNextPage) break
+      page++
     }
   }
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapUrls.map((url) => `  <sitemap>
-    <loc>${url}</loc>
-  </sitemap>`).join('\n')}
-</sitemapindex>`
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...[...urls.values()].map(({ path, updatedAt }) => {
+      const lastmod = updatedAt ? `<lastmod>${escapeXML(new Date(updatedAt).toISOString())}</lastmod>` : ''
+      return `  <url><loc>${escapeXML(origin + path)}</loc>${lastmod}</url>`
+    }),
+    '</urlset>',
+    '',
+  ].join('\n')
 
-  return new NextResponse(xml, {
+  return new Response(xml, {
     headers: {
-      'Content-Type': 'application/xml',
-      'Cache-Control': 'public, max-age=3600, s-maxage=3600',
+      'Content-Type': 'application/xml; charset=utf-8',
+      'Cache-Control': 'no-store',
     },
   })
 }

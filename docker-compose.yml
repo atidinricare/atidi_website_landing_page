@@ -7,15 +7,7 @@ services:
     env_file: .env
     environment:
       - NODE_ENV=production
-      # CDN Cache Purge (uncomment the one you use)
-      # Cloudflare
-      # - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
-      # - CLOUDFLARE_ZONE_ID=${CLOUDFLARE_ZONE_ID}
-      # AWS CloudFront
-      # - AWS_CLOUDFRONT_DISTRIBUTION_ID=${AWS_CLOUDFRONT_DISTRIBUTION_ID}
-      # - AWS_REGION=${AWS_REGION}
-      # - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
-      # - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      # Storage and CDN credentials are configured in CMS Site Settings.
       # Site URL
       - SITE_URL=${SITE_URL:-https://dev1.atidinricare.com}
     restart: unless-stopped

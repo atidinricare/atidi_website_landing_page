@@ -34,6 +34,7 @@ for (const { slug, title } of CODED_PAGES) {
     where: { slug: { equals: slug } },
     limit: 1,
     depth: 0,
+    overrideAccess: true,
   })
 
   if (existing.totalDocs > 0) {
@@ -45,6 +46,7 @@ for (const { slug, title } of CODED_PAGES) {
     collection: 'pages',
     data: { title, slug, status: 'published', layout: [] } as any,
     draft: false,
+    overrideAccess: true,
   })
   created++
   console.log(`created: ${slug}`)

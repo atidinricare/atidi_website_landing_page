@@ -246,4 +246,6 @@ export const Treatments: CollectionConfig = {
       },
     },
   ],
+  versions: false,
+  authorship: false,
 }

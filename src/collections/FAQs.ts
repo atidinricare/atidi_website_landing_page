@@ -40,4 +40,6 @@ export const FAQs: CollectionConfig = {
       type: 'number',
     },
   ],
+  versions: false,
+  authorship: false,
 }

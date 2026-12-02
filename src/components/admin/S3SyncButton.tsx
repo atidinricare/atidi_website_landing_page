@@ -59,7 +59,7 @@ const S3SyncButton: React.FC = () => {
           `S3 Status:\n` +
           `Bucket: ${data.bucket}\n` +
           `Region: ${data.region}\n` +
-          `Public Access: ${data.bucketPublic ? 'Yes' : 'No (images may not load directly)'}\n` +
+          `Public Access: ${data.bucketPublic ? 'Yes' : 'Private (expected with CloudFront OAC)'}\n` +
           `Asset Base URL: ${data.assetBaseUrl}`
         )
       }

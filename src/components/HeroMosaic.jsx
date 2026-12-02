@@ -1,7 +1,9 @@
 'use client'
 
-const HeroMosaic = ({ backgroundImage }) => {
-  const imgSrc = backgroundImage || '/athidi_care_life2.webp'
+import { getImageUrl } from '@/lib/image-url'
+
+const HeroMosaic = ({ backgroundImage, assetBaseUrl } = {}) => {
+  const imgSrc = backgroundImage || getImageUrl('/athidi_care_life2.webp', assetBaseUrl)
 
   return (
     <div className="hero-collage-wrap">

@@ -137,7 +137,7 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         </div>
 
         <div className="hero-right">
-          <HeroMosaic backgroundImage={heroContent?.backgroundImage} />
+          <HeroMosaic backgroundImage={heroContent?.backgroundImage} assetBaseUrl={siteSettings?.assetBaseUrl} />
           <div className="hero-scroll">
             <span>Scroll</span>
             <div className="hero-scroll-line" />

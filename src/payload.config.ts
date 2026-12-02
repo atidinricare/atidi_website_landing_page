@@ -4,12 +4,14 @@ import { buildConfig } from 'payload'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor, LinkFeature, FixedToolbarFeature } from '@payloadcms/richtext-lexical'
 import { seoPlugin } from '@payloadcms/plugin-seo'
-import { PayloadPluginCloudflarePurge } from 'payload-plugin-cloudflare-purge'
+import { cloudflarePurgePlugin } from './plugins/cloudflare-purge'
 import { cloudfrontPurgePlugin } from './plugins/cloudfront-purge'
 import { s3Storage } from '@payloadcms/storage-s3'
 import { readStorageConfig } from './lib/storage-config'
-
-import sharp from 'sharp'
+import { mediaPublicURL, mediaInvalidationPaths, mediaPublicPathFromKey, mediaOriginPrefix } from './lib/media-url'
+import { atidiMCP } from './plugins/mcp'
+import { migrations } from './migrations'
+import { adminTotpPlugin } from './plugins/adminTotp'
 
 const storageConfig = readStorageConfig()
 
@@ -31,6 +33,7 @@ import { SiteSettings } from './globals/SiteSettings'
 import { Navigation } from './globals/Navigation'
 import { Footer } from './globals/Footer'
 import { TrackingSettings } from './globals/TrackingSettings'
+import { sharpTransformer } from '@payloadcms/transformer-sharp'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -52,7 +55,13 @@ const configuredServerUrl =
   getValidUrl(process.env.SITE_URL) ||
   'https://dev1.atidinricare.com'
 
-const allowedOrigins = [
+const authOrigin = (process.env.PAYLOAD_TOTP_ORIGIN || process.env.SITE_URL)
+  ? new URL(process.env.PAYLOAD_TOTP_ORIGIN || process.env.SITE_URL!).origin
+  : undefined
+
+// Preserve the client's browser/API integrations; native 2FA independently
+// enforces the exact configured CMS origin for authentication requests.
+const allowedOrigins = [...new Set([
   'https://dev1.atidinricare.com',
   'https://atidinricare.com',
   'https://www.atidinricare.com',
@@ -64,14 +73,15 @@ const allowedOrigins = [
   'http://localhost:5173',
   getValidUrl(process.env.NEXT_PUBLIC_SERVER_URL),
   getValidUrl(process.env.SITE_URL),
-].filter(Boolean) as string[]
+  authOrigin,
+].filter((origin): origin is string => Boolean(origin)))]
 
 export default buildConfig({
-  secret: process.env.PAYLOAD_SECRET || 'atidi-nri-care-default-secret-key',
-
+  secret: process.env.PAYLOAD_SECRET || '',
+  cookiePrefix: process.env.PAYLOAD_COOKIE_PREFIX || 'atidi-native',
   // Leaving serverURL undefined allows Payload to use relative URLs on the client,
   // working seamlessly across https://dev1.atidinricare.com, staging, and localhost
-  serverURL: getValidUrl(process.env.NEXT_PUBLIC_SERVER_URL) || undefined,
+  serverURL: authOrigin || getValidUrl(process.env.NEXT_PUBLIC_SERVER_URL) || undefined,
 
   cors: allowedOrigins,
 
@@ -89,14 +99,6 @@ export default buildConfig({
         Logo: '@/components/admin/Logo',
         Icon: '@/components/admin/Icon',
       },
-      providers: ['@/components/admin/TwoFactor/TwoFactorProvider'],
-      views: {
-        twoFactorSetup: {
-          Component: '@/components/admin/TwoFactor/TwoFactorSetup',
-          path: '/two-factor',
-        },
-      },
-      afterNavLinks: ['@/components/admin/TwoFactor/TwoFactorNavLink'],
     },
   },
 
@@ -140,14 +142,46 @@ export default buildConfig({
   ],
 
   db: postgresAdapter({
+    push: false,
+    prodMigrations: migrations,
     pool: {
       connectionString: process.env.DATABASE_URI,
     },
   }),
 
-  sharp,
+  // Payload 4: storage adapters live at the top level, not inside `plugins`.
+  // S3 storage - enabled/disabled via Site Settings > Storage (S3) tab
+  storage: [
+    ...(storageConfig.s3.enabled
+      ? [
+          s3Storage({
+            collections: {
+              media: {
+                prefix: mediaOriginPrefix(storageConfig) || 'media',
+                ...(storageConfig.s3.assetBaseUrl ? {
+                  disablePayloadAccessControl: true as const,
+                  generateFileURL: ({ filename, prefix }) => mediaPublicURL(storageConfig, filename, prefix),
+                } : {}),
+              },
+            },
+            bucket: storageConfig.s3.bucket,
+            config: {
+              credentials: {
+                accessKeyId: storageConfig.s3.accessKeyId,
+                secretAccessKey: storageConfig.s3.secretAccessKey,
+              },
+              region: storageConfig.s3.region,
+              ...(storageConfig.s3.endpoint ? { endpoint: storageConfig.s3.endpoint } : {}),
+              forcePathStyle: storageConfig.s3.forcePathStyle,
+            },
+          }),
+        ]
+      : []),
+  ],
 
   plugins: [
+    atidiMCP,
+    adminTotpPlugin(),
     seoPlugin({
       collections: ['treatments', 'locations', 'posts', 'pages'],
       uploadsCollection: 'media',
@@ -186,74 +220,45 @@ export default buildConfig({
         },
       ],
     }),
-    // S3 storage - enabled/disabled via Site Settings > Storage (S3) tab
-    ...(storageConfig.s3.enabled
-      ? [
-          s3Storage({
-            collections: {
-              media: {
-                prefix: 'media',
-              },
-            },
-            bucket: storageConfig.s3.bucket,
-            config: {
-              credentials: {
-                accessKeyId: storageConfig.s3.accessKeyId,
-                secretAccessKey: storageConfig.s3.secretAccessKey,
-              },
-              region: storageConfig.s3.region,
-              ...(storageConfig.s3.endpoint ? { endpoint: storageConfig.s3.endpoint } : {}),
-              forcePathStyle: storageConfig.s3.forcePathStyle,
-            },
-          }),
-        ]
-      : []),
-
     // Cloudflare CDN Cache Purge - enabled/disabled via Site Settings > CDN Settings tab
     ...(storageConfig.cdn.provider === 'cloudflare'
       ? [
-          PayloadPluginCloudflarePurge({
+          cloudflarePurgePlugin({
             apiToken: storageConfig.cdn.cloudflare.apiToken,
             zoneId: storageConfig.cdn.cloudflare.zoneId,
             baseUrl: configuredServerUrl,
             enabled: process.env.NODE_ENV === 'production',
             collections: ['treatments', 'locations', 'clinics', 'posts', 'pages', 'media'],
-            globals: ['site-settings', 'navigation', 'footer', 'hero-content', 'app-showcase'],
+            globals: ['site-settings', 'navigation', 'footer'],
             events: ['afterChange', 'afterDelete'],
-            urlBuilder: ({ collectionSlug, doc }) => {
-              const baseUrl = configuredServerUrl;
+            urlBuilder: ({ baseUrl, collectionSlug, doc }) => {
               if (collectionSlug === 'treatments') return [`${baseUrl}/treatments/${doc.slug}`];
               if (collectionSlug === 'locations') return [`${baseUrl}/locations/${doc.slug}`];
               if (collectionSlug === 'posts') return [`${baseUrl}/blog/${doc.slug}`];
               if (collectionSlug === 'pages') return [`${baseUrl}/${doc.slug}`];
-              return [baseUrl];
+              return baseUrl ? [baseUrl] : [];
             },
           }),
         ]
       : []),
 
-    // AWS CloudFront CDN Cache Purge - enabled/disabled via Site Settings > CDN Settings tab
+    // CloudFront's media distribution is enabled by the admin CDN selection or env vars.
     ...(storageConfig.cdn.provider === 'cloudfront'
       ? [
           cloudfrontPurgePlugin({
-            enabled: process.env.NODE_ENV === 'production',
+            enabled: true,
             distributionId: storageConfig.cdn.cloudfront.distributionId,
             region: storageConfig.cdn.cloudfront.region,
-            accessKeyId: storageConfig.cdn.cloudfront.accessKeyId,
-            secretAccessKey: storageConfig.cdn.cloudfront.secretAccessKey,
-            collections: ['treatments', 'locations', 'clinics', 'posts', 'pages', 'media'],
-            globals: ['site-settings', 'navigation', 'footer', 'hero-content', 'app-showcase'],
-            events: ['create', 'update', 'delete'],
-            buildPaths: ({ collection, doc }) => {
-              if (collection === 'treatments') return [`/treatments/${doc.slug}`, '/treatments'];
-              if (collection === 'locations') return [`/locations/${doc.slug}`, '/locations'];
-              if (collection === 'posts') return [`/blog/${doc.slug}`, '/blog'];
-              if (collection === 'pages') return [`/${doc.slug}`];
-              return ['/', '/*'];
-            },
+            accessKeyId: storageConfig.cdn.cloudfront.accessKeyId || storageConfig.s3.accessKeyId,
+            secretAccessKey: storageConfig.cdn.cloudfront.secretAccessKey || storageConfig.s3.secretAccessKey,
+            collections: ['media'],
+            events: ['update', 'delete'],
+            buildPaths: ({ doc, previousDoc }) => mediaInvalidationPaths(storageConfig, doc, previousDoc),
+            keyToPath: (key) => mediaPublicPathFromKey(storageConfig, key),
           }),
         ]
       : []),
+
   ],
 
   typescript: {
@@ -263,4 +268,24 @@ export default buildConfig({
   graphQL: {
     schemaOutputFile: path.resolve(dirname, 'generated-schema.graphql'),
   },
+  upload: { transformers: [sharpTransformer({ collections: { media: { variants: [
+        {
+            name: 'thumbnail',
+            width: 300,
+            height: 300,
+            position: 'centre',
+        },
+        {
+            name: 'card',
+            width: 600,
+            height: 400,
+            position: 'centre',
+        },
+        {
+            name: 'hero',
+            width: 1920,
+            height: 1080,
+            position: 'centre',
+        },
+    ] } } })] },
 })

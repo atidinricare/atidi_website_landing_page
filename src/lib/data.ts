@@ -1,6 +1,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { adaptTreatment, adaptLocation, adaptFAQ, adaptTestimonial } from './adapters'
+import { getEnvAssetBaseUrl } from './storage-config'
 
 /**
  * Get all treatments from Payload CMS via Local API.
@@ -17,6 +18,7 @@ export async function getTreatments() {
     // Show treatments with a dedicated detail page (opensInNewTab=true) first,
     // then the rest alphabetically.
     sort: ['-opensInNewTab', 'name'],
+    overrideAccess: true,
   })
 
   const all = result.docs.map(adaptTreatment)
@@ -39,6 +41,7 @@ export async function getTreatmentBySlug(slug: string) {
     },
     depth: 2,
     limit: 1,
+    overrideAccess: true,
   })
 
   if (result.docs.length === 0) return null
@@ -60,17 +63,20 @@ export async function getLocations() {
       where: { country: { equals: 'India' } },
       limit: 100,
       sort: 'city',
+      overrideAccess: true,
     }),
     payload.find({
       collection: 'locations',
       where: { country: { equals: 'USA' } },
       limit: 100,
       sort: 'city',
+      overrideAccess: true,
     }),
     payload.find({
       collection: 'clinics',
       limit: 200,
       depth: 0,
+      overrideAccess: true,
     }),
   ])
 
@@ -101,6 +107,7 @@ export async function getLocationBySlug(slug: string) {
     collection: 'locations',
     where: { slug: { equals: slug } },
     limit: 1,
+    overrideAccess: true,
   })
 
   if (result.docs.length === 0) return null
@@ -114,6 +121,7 @@ export async function getLocationBySlug(slug: string) {
       where: { location: { equals: doc.id } },
       limit: 50,
       depth: 0,
+      overrideAccess: true,
     })
     clinics = clinicsResult.docs
   }
@@ -157,6 +165,7 @@ export async function getClinics() {
     depth: 2,
     limit: 200,
     sort: 'name',
+    overrideAccess: true,
   })
 
   // If none returned with published filter, retrieve all clinics
@@ -166,6 +175,7 @@ export async function getClinics() {
       depth: 2,
       limit: 200,
       sort: 'name',
+      overrideAccess: true,
     })
   }
 
@@ -225,6 +235,7 @@ export async function getFAQs() {
     collection: 'faqs',
     sort: 'order',
     limit: 50,
+    overrideAccess: true,
   })
 
   return result.docs.map(adaptFAQ)
@@ -242,6 +253,7 @@ export async function getPosts() {
     sort: '-publishedDate',
     depth: 2,
     limit: 100,
+    overrideAccess: true,
   })
 
   return result.docs.map((doc: any) => ({
@@ -272,6 +284,7 @@ export async function getPostBySlug(slug: string) {
     },
     depth: 2,
     limit: 1,
+    overrideAccess: true,
   })
 
   if (result.docs.length === 0) return null
@@ -306,6 +319,7 @@ export async function getSiteSettings() {
   const result = await payload.findGlobal({
     slug: 'site-settings',
     depth: 1,
+    overrideAccess: true,
   })
 
   return {
@@ -327,7 +341,7 @@ export async function getSiteSettings() {
       text: result.announcement?.text || '',
       link: result.announcement?.link || '',
     },
-    assetBaseUrl: (result as any).storageSettings?.s3?.assetBaseUrl || '',
+    assetBaseUrl: getEnvAssetBaseUrl() || (result as any).storageSettings?.s3?.assetBaseUrl || '',
   }
 }
 
@@ -340,6 +354,7 @@ export async function getFooter() {
   const result = await payload.findGlobal({
     slug: 'footer',
     depth: 1,
+    overrideAccess: true,
   })
 
   return {
@@ -369,6 +384,7 @@ export async function getTrackingSettings() {
   const result = await payload.findGlobal({
     slug: 'tracking-settings',
     depth: 0,
+    overrideAccess: true,
   })
 
   return {
@@ -390,6 +406,7 @@ export async function getNavigation() {
   const result = await payload.findGlobal({
     slug: 'navigation',
     depth: 0,
+    overrideAccess: true,
   })
 
   return {
@@ -422,6 +439,7 @@ export async function getTestimonials() {
     depth: 1,
     limit: 50,
     sort: ['-featured', 'patientName'],
+    overrideAccess: true,
   })
 
   return result.docs.map(adaptTestimonial)
@@ -450,6 +468,7 @@ export async function getPageBySlug(slug: string, options?: { draft?: boolean })
     depth: 2,
     limit: 1,
     draft: shouldFetchDraft,
+    overrideAccess: true,
   })
 
   return result.docs[0] ?? null
@@ -468,6 +487,7 @@ export async function getPageSlugs() {
     depth: 0,
     limit: 200,
     pagination: false,
+    overrideAccess: true,
   })
 
   return result.docs
