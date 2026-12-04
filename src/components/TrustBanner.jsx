@@ -1,6 +1,7 @@
 'use client'
 import { motion } from 'framer-motion';
 import styles from './TrustBanner.module.css';
+import { getStaticAssetUrl } from '@/lib/static-asset-url';
 
 // Custom SVG Line Icons
 const HospitalIcon = () => (
@@ -164,7 +165,7 @@ const TrustBanner = ({ data }) => {
         return {
           name: m.name,
           className,
-          imageUrl,
+          imageUrl: imageUrl ? getStaticAssetUrl(imageUrl) : '',
         };
       })
     : DEFAULT_MEDIA_LOGOS;

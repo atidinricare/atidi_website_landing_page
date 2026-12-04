@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, ArrowRight } from 'lucide-react';
-import { getImageUrl } from '@/lib/image-url';
+import { getStaticAssetUrl } from '@/lib/static-asset-url';
 import styles from './JourneyCTA.module.css';
 
 // Default fallback app screens to display if CMS has not yet configured any
@@ -29,7 +29,7 @@ const defaultAppScreens = [
   },
 ];
 
-const JourneyCTA = ({ ctaBlock, assetBaseUrl } = {}) => {
+const JourneyCTA = ({ ctaBlock } = {}) => {
   const screens = (ctaBlock?.screens && ctaBlock.screens.length > 0)
     ? ctaBlock.screens
     : defaultAppScreens;
@@ -60,7 +60,7 @@ const JourneyCTA = ({ ctaBlock, assetBaseUrl } = {}) => {
   }, [isPaused, screens.length]);
 
   const resolveImage = (imgSrc) => {
-    if (!imgSrc) return '/appimage4.jpeg';
+    if (!imgSrc) return getStaticAssetUrl('/appimage4.jpeg');
     if (
       imgSrc.startsWith('http://') ||
       imgSrc.startsWith('https://') ||
@@ -68,7 +68,7 @@ const JourneyCTA = ({ ctaBlock, assetBaseUrl } = {}) => {
     ) {
       return imgSrc;
     }
-    return getImageUrl(imgSrc, assetBaseUrl);
+    return getStaticAssetUrl(imgSrc);
   };
 
   const renderTitle = () => {
@@ -185,7 +185,7 @@ const JourneyCTA = ({ ctaBlock, assetBaseUrl } = {}) => {
                   alt={screen.caption || `App screen ${idx + 1}`}
                   onError={(e) => {
                     if (e.target.src !== screen.image) {
-                      e.target.src = screen.image || '/appimage4.jpeg';
+                      e.target.src = screen.image || getStaticAssetUrl('/appimage4.jpeg');
                     }
                   }}
                   className={styles.appImage}

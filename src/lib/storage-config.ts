@@ -188,6 +188,21 @@ export function getEnvAssetBaseUrl(env: NodeJS.ProcessEnv = process.env): string
   return (env.CDN_URL || env.CLOUDFRONT_URL || env.S3_ASSET_BASE_URL || '').trim()
 }
 
+/** Public origin shared by the Next build, media configuration and publisher. */
+export function getStaticCdnOrigin(config: StorageConfig): string {
+  if (!config.s3.enabled || config.cdn.provider !== 'cloudfront') return ''
+  let url: URL
+  try {
+    url = new URL(config.s3.assetBaseUrl)
+  } catch {
+    throw new Error('CloudFront requires an Asset Base URL in Site Settings or CDN_URL in deployment configuration.')
+  }
+  if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash || url.pathname !== '/') {
+    throw new Error('The CloudFront Asset Base URL must be an HTTPS origin without a path, credentials, query or fragment.')
+  }
+  return url.origin
+}
+
 /**
  * Overlay environment variables onto a base StorageConfig (DB / file / defaults).
  * Only explicitly provided env vars override their corresponding fields so both

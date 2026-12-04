@@ -1,9 +1,10 @@
 import React from 'react'
+import { getStaticAssetUrl } from '@/lib/static-asset-url'
 
 const Icon = () => {
   return (
     <img
-      src="/admin-icon.png"
+      src={getStaticAssetUrl('/admin-icon.png')}
       alt="Atidi"
       style={{
         height: '36px',

@@ -9,6 +9,7 @@ import {
 import RichText from './RichText'
 import FAQ from './FAQ'
 import styles from './PageBlocks.module.css'
+import { getStaticAssetUrl } from '@/lib/static-asset-url'
 
 // Icons the CMS can name in an "icon" field. Unknown names fall back to null
 // so a typo in the admin never breaks the page.
@@ -43,7 +44,10 @@ const SmartLink = ({ href, className, children }) => {
 /* ---------------------------------------------------------------- blocks */
 
 const HeroBlock = ({ block }) => {
-  const bg = typeof block.backgroundImage === 'object' ? block.backgroundImage?.url : null
+  const rawBg = typeof block.backgroundImage === 'object'
+    ? block.backgroundImage?.url
+    : block.backgroundImage
+  const bg = rawBg ? getStaticAssetUrl(rawBg) : null
   const light = block.background === 'light'
 
   return (

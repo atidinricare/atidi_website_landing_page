@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Calendar } from 'lucide-react'
 
 import SmartLink from './SmartLink'
+import { getStaticAssetUrl } from '@/lib/static-asset-url'
 
 const Header = ({ navigation }) => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -89,7 +90,7 @@ const Header = ({ navigation }) => {
     <>
       <header className={`header ${isScrolled || !isHomePage ? 'scrolled' : ''}`}>
         <Link href="/" className="logo">
-          <img src="/athidi.png" alt="Atidi NRI Care" />
+          <img src={getStaticAssetUrl('/athidi.png')} alt="Atidi NRI Care" />
         </Link>
 
         <nav className="nav desktop-nav">
