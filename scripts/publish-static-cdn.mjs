@@ -215,6 +215,10 @@ async function main() {
   const forcePathStyle = config.s3.forcePathStyle
   const rootPrefix = config.cdn.cloudfront.originPath.trim().replace(/^\/+|\/+$/g, '')
   const cdnUrl = getStaticCdnOrigin(config)
+  if (!cdnUrl && hasFlag('--if-enabled')) {
+    log('CloudFront static publication is disabled.')
+    return
+  }
   if (!cdnUrl) fail('CloudFront storage must be enabled and configured before publishing static assets.')
   if (!bucket || !region) fail('An effective S3 bucket and region are required.')
   if (!rootPrefix && !hasFlag('--allow-root-prefix')) {

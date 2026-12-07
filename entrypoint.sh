@@ -65,6 +65,11 @@ run_migrations() {
   log "Pending migrations will run via prodMigrations on application startup"
 }
 
+publish_static_assets() {
+  log "Checking and publishing this image's static assets..."
+  node ./scripts/publish-static-cdn.mjs --if-enabled || die "Static CDN publication failed; application was not started"
+}
+
 start_server() {
   if [ -f ./server.js ]; then
     log "Starting Atidi (Next.js standalone) on ${HOSTNAME}:${PORT}"
@@ -77,4 +82,5 @@ start_server() {
 
 wait_for_database
 run_migrations
+publish_static_assets
 start_server
