@@ -4,6 +4,8 @@
  * Shared by the blog post body and the CMS page blocks. Returns null for
  * empty/malformed content so callers can drop the wrapper element.
  */
+import { getStaticAssetUrl } from '@/lib/static-asset-url'
+
 const RichText = ({ content }) => {
   if (!content) {
     return null
@@ -63,7 +65,7 @@ const RichText = ({ content }) => {
         return <hr key={index} />
       case 'upload':
         if (node.value?.url) {
-          return <img key={index} src={node.value.url} alt={node.value.alt || ''} />
+          return <img key={index} src={getStaticAssetUrl(node.value.url)} alt={node.value.alt || ''} />
         }
         return null
       default:

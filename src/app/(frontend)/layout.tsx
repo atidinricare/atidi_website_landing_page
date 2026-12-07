@@ -6,6 +6,7 @@ import WhatsAppFloat from '@/components/WhatsAppFloat'
 import BookAppointmentFloat from '@/components/BookAppointmentFloat'
 import TrackingScriptsWrapper from '@/components/TrackingScriptsWrapper'
 import { getNavigation } from '@/lib/data'
+import { getStaticAssetUrl } from '@/lib/static-asset-url'
 import './globals.css'
 
 const dmSerif = DM_Serif_Display({
@@ -36,7 +37,7 @@ export const metadata = {
     siteName: 'Atidi NRI Care',
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: getStaticAssetUrl('/favicon.ico'),
   },
   verification: {
     other: {

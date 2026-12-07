@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Calendar, Play, X } from 'lucide-react'
 import Image from 'next/image'
-import { getImageUrl } from '@/lib/image-url'
 
 // Components
 import SearchBar from './SearchBar'
@@ -137,7 +136,7 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         </div>
 
         <div className="hero-right">
-          <HeroMosaic backgroundImage={heroContent?.backgroundImage} assetBaseUrl={siteSettings?.assetBaseUrl} />
+          <HeroMosaic backgroundImage={heroContent?.backgroundImage} />
           <div className="hero-scroll">
             <span>Scroll</span>
             <div className="hero-scroll-line" />
@@ -156,7 +155,7 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
       />
 
       {/* HOW IT WORKS */}
-      <HowItWorks data={howItWorks} assetBaseUrl={siteSettings?.assetBaseUrl} />
+      <HowItWorks data={howItWorks} />
 
       {/* LOCATIONS */}
       <Locations
@@ -178,7 +177,7 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
       {/* JOURNEY CTA - Mobile App Showcase */}
       <JourneyCTA
         ctaBlock={ctaBlock}
-        assetBaseUrl={siteSettings?.assetBaseUrl}
+       
       />
 
       {/* SLIDE PANEL - Treatment Detail */}
