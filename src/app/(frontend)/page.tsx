@@ -34,6 +34,8 @@ export async function generateMetadata() {
 
   const title = meta.title || FALLBACK_TITLE
   const description = meta.description || FALLBACK_DESCRIPTION
+  const ogTitle = meta.ogTitle || title
+  const ogDescription = meta.ogDescription || description
   const imageUrl = typeof meta.image === 'object' && meta.image !== null ? meta.image.url : undefined
 
   return {
@@ -41,8 +43,8 @@ export async function generateMetadata() {
     description,
     keywords: meta.keywords || FALLBACK_KEYWORDS,
     openGraph: {
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       siteName: 'Atidi NRI Care',
       ...(imageUrl ? { images: [{ url: imageUrl }] } : {}),
     },
@@ -73,8 +75,12 @@ export default async function HomePage() {
   let heroContent: any = null
   if (heroBlock) {
     let backgroundImage = ''
+    let backgroundImageAlt = heroBlock.backgroundImageAlt || ''
     if (typeof heroBlock.backgroundImage === 'object' && heroBlock.backgroundImage !== null && heroBlock.backgroundImage.url) {
       backgroundImage = heroBlock.backgroundImage.url
+      if (!backgroundImageAlt && heroBlock.backgroundImage.alt) {
+        backgroundImageAlt = heroBlock.backgroundImage.alt
+      }
     } else if (typeof heroBlock.backgroundImage === 'string') {
       backgroundImage = heroBlock.backgroundImage
     }
@@ -88,6 +94,7 @@ export default async function HomePage() {
     heroContent = {
       headline: heroBlock.headline,
       subheadline: heroBlock.subheadline,
+      searchPlaceholder: heroBlock.searchPlaceholder || 'Search treatments, locations...',
       ctaPrimary: heroBlock.ctaPrimary || { label: 'Book an Appointment', link: 'https://app.atidinricare.com/' },
       ctaSecondary: heroBlock.ctaSecondary || { label: 'Watch Our Story', link: '' },
       stats: rawStats.map((stat: any) => ({
@@ -97,6 +104,7 @@ export default async function HomePage() {
         suffix: stat.suffix || '',
       })),
       backgroundImage,
+      backgroundImageAlt: backgroundImageAlt || 'Atidi NRI Care — patients, doctors, and clinics',
     }
   }
 

@@ -99,6 +99,7 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
               onSelectTreatment={handleSelectTreatment}
               onSelectLocation={handleSelectLocation}
               isPanelOpen={activePanel !== null}
+              placeholder={heroContent?.searchPlaceholder}
             />
           </motion.div>
 
@@ -136,7 +137,10 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         </div>
 
         <div className="hero-right">
-          <HeroMosaic backgroundImage={heroContent?.backgroundImage} />
+          <HeroMosaic
+            backgroundImage={heroContent?.backgroundImage}
+            backgroundImageAlt={heroContent?.backgroundImageAlt}
+          />
           <div className="hero-scroll">
             <span>Scroll</span>
             <div className="hero-scroll-line" />

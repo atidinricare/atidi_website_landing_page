@@ -405,11 +405,13 @@ export async function getNavigation() {
 
   const result = await payload.findGlobal({
     slug: 'navigation',
-    depth: 0,
+    depth: 1,
     overrideAccess: true,
   })
 
   return {
+    logo: typeof result.logo === 'object' && result.logo !== null ? result.logo?.url || null : null,
+    logoAlt: result.logoAlt || 'Atidi NRI Care',
     mainNav: (result.mainNav || []).map((item: any) => ({
       label: item.label,
       link: item.link || '',

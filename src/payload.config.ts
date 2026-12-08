@@ -225,6 +225,24 @@ export default buildConfig({
               'Optional schema.org JSON-LD for this page, pasted as a JSON object or an array of objects. Rendered verbatim in a <script type="application/ld+json"> tag. Leave empty to emit nothing.',
           },
         },
+        {
+          name: 'ogTitle',
+          type: 'text',
+          label: 'OG Title',
+          admin: {
+            description:
+              'Optional social share title (WhatsApp, LinkedIn, Facebook). Falls back to SEO Title when empty.',
+          },
+        },
+        {
+          name: 'ogDescription',
+          type: 'textarea',
+          label: 'OG Description',
+          admin: {
+            description:
+              'Optional social share description (WhatsApp, LinkedIn, Facebook). Falls back to Meta Description when empty.',
+          },
+        },
       ],
     }),
     // Cloudflare CDN Cache Purge - enabled/disabled via Site Settings > CDN Settings tab

@@ -49,6 +49,12 @@ export const Pages: CollectionConfig = {
             { name: 'headline', type: 'text', required: true },
             { name: 'subheadline', type: 'textarea' },
             {
+              name: 'searchPlaceholder',
+              type: 'text',
+              label: 'Search Placeholder',
+              defaultValue: 'Search treatments, locations...',
+            },
+            {
               name: 'ctaPrimary',
               type: 'group',
               fields: [
@@ -76,6 +82,15 @@ export const Pages: CollectionConfig = {
               ],
             },
             { name: 'backgroundImage', type: 'upload', relationTo: 'media' },
+            {
+              name: 'backgroundImageAlt',
+              type: 'text',
+              label: 'Collage / Background Image Alt Text',
+              defaultValue: 'Atidi NRI Care — patients, doctors, and clinics',
+              admin: {
+                description: 'Alt text for the hero collage/background image.',
+              },
+            },
             {
               name: 'background',
               type: 'select',

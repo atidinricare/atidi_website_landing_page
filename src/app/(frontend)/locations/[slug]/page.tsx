@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: PageProps) {
 
   const title = location.meta?.title || `${locationName} ${isIndia ? 'Dental Care' : 'Follow-up Care'} - Atidi NRI Care`
   const description = location.meta?.description || location.tagline || `Explore ${isIndia ? 'dental treatment' : 'follow-up care'} in ${locationName}.`
+  const ogTitle = location.meta?.ogTitle || title
+  const ogDescription = location.meta?.ogDescription || description
   const imageUrl = location.meta?.image?.url || location.image || undefined
 
   return {
@@ -34,8 +36,8 @@ export async function generateMetadata({ params }: PageProps) {
     description,
     keywords: location.meta?.keywords || undefined,
     openGraph: {
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       ...(imageUrl ? { images: [{ url: imageUrl }] } : {}),
     },
     alternates: { canonical: `/locations/${slug}` },

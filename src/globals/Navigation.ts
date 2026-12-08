@@ -10,6 +10,24 @@ export const Navigation: GlobalConfig = {
   hooks: createGlobalRevalidateHook('navigation'),
   fields: [
     {
+      name: 'logo',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Header Logo',
+      admin: {
+        description: 'Optional custom header logo. Leave empty to use the default /athidi.png logo.',
+      },
+    },
+    {
+      name: 'logoAlt',
+      type: 'text',
+      label: 'Logo Alt Text',
+      defaultValue: 'Atidi NRI Care',
+      admin: {
+        description: 'Alt text for the header logo image (e.g. "Atidi NRI Care — dental treatment for NRIs").',
+      },
+    },
+    {
       name: 'mainNav',
       type: 'array',
       label: 'Main Navigation',

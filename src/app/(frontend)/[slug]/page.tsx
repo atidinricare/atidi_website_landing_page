@@ -30,14 +30,16 @@ export async function generateMetadata({ params }: PageProps) {
   const meta = (page as any).meta || {}
   const title = meta.title || `${(page as any).title} - Atidi NRI Care`
   const description = meta.description || undefined
+  const ogTitle = meta.ogTitle || title
+  const ogDescription = meta.ogDescription || description
 
   return {
     title,
     description,
     keywords: meta.keywords || undefined,
     openGraph: {
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       ...(meta.image?.url ? { images: [{ url: meta.image.url }] } : {}),
     },
     alternates: { canonical: `/${slug}` },
