@@ -12,6 +12,7 @@ import * as migration_20261207_seo_og_fields from './20261207_seo_og_fields';
 import * as migration_20261207_navigation_logo from './20261207_navigation_logo';
 import * as migration_20261208_hero_search_placeholder from './20261208_hero_search_placeholder';
 import * as migration_20261208_hero_image_alt from './20261208_hero_image_alt';
+import * as migration_20261209_cost_guide_block from './20261209_cost_guide_block';
 
 export const migrations = [
   {
@@ -60,4 +61,5 @@ export const migrations = [
   { name: '20261207_navigation_logo', up: migration_20261207_navigation_logo.up, down: migration_20261207_navigation_logo.down },
   { name: '20261208_hero_search_placeholder', up: migration_20261208_hero_search_placeholder.up, down: migration_20261208_hero_search_placeholder.down },
   { name: '20261208_hero_image_alt', up: migration_20261208_hero_image_alt.up, down: migration_20261208_hero_image_alt.down },
+  { name: '20261209_cost_guide_block', up: migration_20261209_cost_guide_block.up, down: migration_20261209_cost_guide_block.down },
 ];

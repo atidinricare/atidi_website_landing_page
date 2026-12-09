@@ -112,6 +112,10 @@ export default async function HomePage() {
     (b: any) => b.blockType === 'treatmentsBlock'
   )
 
+  const costGuideBlock: any = (homePage?.layout || []).find(
+    (b: any) => b.blockType === 'costGuideBlock'
+  )
+
   const locationsBlock: any = (homePage?.layout || []).find(
     (b: any) => b.blockType === 'locationsBlock'
   )
@@ -182,6 +186,7 @@ export default async function HomePage() {
       heroContent={heroContent}
       siteSettings={siteSettings}
       treatmentsHeader={treatmentsBlock}
+      costGuide={costGuideBlock}
       locationsHeader={locationsBlock}
       testimonialsHeader={testimonialsBlock}
       ctaBlock={ctaBlock}

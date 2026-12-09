@@ -12,6 +12,7 @@ import TreatmentDetail from './TreatmentDetail'
 import LocationDetail from './LocationDetail'
 import TrustBanner from './TrustBanner'
 import Treatments from './Treatments'
+import CostGuide from './CostGuide'
 import HowItWorks from './HowItWorks'
 import Locations from './Locations'
 import Testimonials from './Testimonials'
@@ -19,7 +20,7 @@ import FAQ from './FAQ'
 import JourneyCTA from './JourneyCTA'
 import HeroMosaic from './HeroMosaic'
 
-const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usLocations, allLocations, faqs, testimonials, heroContent, siteSettings, treatmentsHeader, locationsHeader, testimonialsHeader, ctaBlock, trustBanner, howItWorks, faqBlock }) => {
+const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usLocations, allLocations, faqs, testimonials, heroContent, siteSettings, treatmentsHeader, costGuide, locationsHeader, testimonialsHeader, ctaBlock, trustBanner, howItWorks, faqBlock }) => {
   // Hero content with fallbacks
   const headline = heroContent?.headline || "Premium dental care for NRI's, without the premium price."
   const subheadline = heroContent?.subheadline || "ATIDI NRI CARE connects NRIs to verified top premium dental hospitals in India & USA. We provide world-class treatment in India with seamless follow-up care when you return to the USA. At Atidi dental treatments are 70–90% cheaper than in USA without compromising quality."
@@ -157,6 +158,9 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         treatmentsHeader={treatmentsHeader}
         onSelectTreatment={handleSelectTreatment}
       />
+
+      {/* COST GUIDE */}
+      <CostGuide data={costGuide} />
 
       {/* HOW IT WORKS */}
       <HowItWorks data={howItWorks} />

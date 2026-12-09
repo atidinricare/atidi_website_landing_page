@@ -284,6 +284,74 @@ export const Pages: CollectionConfig = {
           ],
         },
 
+        // Dental Treatment Cost / Cost Guide block
+        {
+          slug: 'costGuideBlock',
+          labels: { singular: 'Cost Guide Section', plural: 'Cost Guide Sections' },
+          fields: [
+            {
+              name: 'eyebrow',
+              type: 'text',
+              label: 'Eyebrow / Badge',
+              defaultValue: 'Transparent Pricing',
+            },
+            {
+              name: 'heading',
+              type: 'text',
+              label: 'Heading',
+              defaultValue: 'Dental treatment cost in India, a clear guide for NRIs',
+            },
+            {
+              name: 'intro',
+              type: 'textarea',
+              label: 'Intro Text',
+              defaultValue:
+                'Treatment at an Atidi partner dental clinic costs a fraction of US fees, for the same materials and implant brands. The ranges below show typical costs across our partner clinics. Your final quote depends on your X-rays, the materials you choose and how many teeth are treated, and you get it in writing before treatment starts.',
+            },
+            {
+              name: 'rows',
+              type: 'array',
+              label: 'Cost Comparison Rows',
+              labels: { singular: 'Treatment Cost Row', plural: 'Treatment Cost Rows' },
+              fields: [
+                { name: 'treatment', type: 'text', label: 'Treatment', required: true },
+                { name: 'indiaCost', type: 'text', label: 'Indicative Cost at Partner Clinics (INR)', required: true },
+                { name: 'usaCost', type: 'text', label: 'Approx. Cost in USA (USD)', required: true },
+                { name: 'link', type: 'text', label: 'Treatment Link (Optional)' },
+              ],
+            },
+            {
+              name: 'disclaimer',
+              type: 'text',
+              label: 'Disclaimer Note',
+              defaultValue:
+                'Indicative ranges only. Prices vary slightly by city and clinic; US figures vary by state and insurance.',
+            },
+            {
+              name: 'notes',
+              type: 'array',
+              label: 'Pricing Notes / Guides',
+              labels: { singular: 'Note', plural: 'Notes' },
+              fields: [
+                { name: 'title', type: 'text', label: 'Heading', required: true },
+                { name: 'description', type: 'textarea', label: 'Description', required: true },
+              ],
+            },
+            {
+              name: 'ctaLabel',
+              type: 'text',
+              label: 'CTA Button Label',
+              defaultValue: 'Get My Free Treatment Estimate',
+            },
+            {
+              name: 'ctaLink',
+              type: 'text',
+              label: 'CTA Button Link',
+              defaultValue: 'https://app.atidinricare.com/',
+            },
+          ],
+        },
+
         // Process / How It Works block
         {
           slug: 'howItWorksBlock',
