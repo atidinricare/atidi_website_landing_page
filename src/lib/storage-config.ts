@@ -188,7 +188,7 @@ export function getEnvAssetBaseUrl(env: NodeJS.ProcessEnv = process.env): string
   return (env.CDN_URL || env.CLOUDFRONT_URL || env.S3_ASSET_BASE_URL || '').trim()
 }
 
-/** Public origin shared by the Next build, media configuration and publisher. */
+/** Resolve the configured CDN origin for runtime static-file redirects. */
 export function getStaticCdnOrigin(config: StorageConfig): string {
   if (!config.s3.enabled || config.cdn.provider !== 'cloudfront') return ''
   let url: URL
