@@ -14,6 +14,7 @@ import * as migration_20261208_hero_search_placeholder from './20261208_hero_sea
 import * as migration_20261208_hero_image_alt from './20261208_hero_image_alt';
 import * as migration_20261209_cost_guide_block from './20261209_cost_guide_block';
 import * as migration_20261210_locations_block_fields from './20261210_locations_block_fields';
+import * as migration_20261210_why_clinics_block from './20261210_why_clinics_block';
 
 export const migrations = [
   {
@@ -64,4 +65,5 @@ export const migrations = [
   { name: '20261208_hero_image_alt', up: migration_20261208_hero_image_alt.up, down: migration_20261208_hero_image_alt.down },
   { name: '20261209_cost_guide_block', up: migration_20261209_cost_guide_block.up, down: migration_20261209_cost_guide_block.down },
   { name: '20261210_locations_block_fields', up: migration_20261210_locations_block_fields.up, down: migration_20261210_locations_block_fields.down },
+  { name: '20261210_why_clinics_block', up: migration_20261210_why_clinics_block.up, down: migration_20261210_why_clinics_block.down },
 ];

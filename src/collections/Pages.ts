@@ -479,6 +479,103 @@ export const Pages: CollectionConfig = {
           ],
         },
 
+        // Why Atidi Clinics block
+        {
+          slug: 'whyClinicsBlock',
+          labels: { singular: 'Why Atidi Clinics Section', plural: 'Why Atidi Clinics Sections' },
+          fields: [
+            {
+              name: 'eyebrow',
+              type: 'text',
+              label: 'Eyebrow / Badge',
+              defaultValue: 'Dental Tourism in India',
+            },
+            {
+              name: 'heading',
+              type: 'text',
+              label: 'Heading',
+              defaultValue: 'Why NRIs choose India for dental treatment',
+            },
+            {
+              name: 'intro',
+              type: 'textarea',
+              label: 'Intro Text',
+              defaultValue:
+                'India has become one of the world’s leading destinations for dental tourism. Our partner clinics across South India have specialist dentists, modern equipment such as digital X-rays and 3D CBCT scanning, and are close to international airports with direct and one-stop flights from the USA. Many NRIs also get their dental work done during a trip home to see family.',
+            },
+            {
+              name: 'highlights',
+              type: 'array',
+              label: 'Key Benefits / Highlights',
+              labels: { singular: 'Highlight', plural: 'Highlights' },
+              fields: [
+                { name: 'title', type: 'text', label: 'Title', required: true },
+                { name: 'description', type: 'textarea', label: 'Description', required: true },
+              ],
+            },
+            {
+              name: 'vettingHeading',
+              type: 'text',
+              label: 'Vetting Heading',
+              defaultValue: 'How we choose the best dental clinic and the best dentist for you',
+            },
+            {
+              name: 'vettingIntro',
+              type: 'textarea',
+              label: 'Vetting Intro',
+              defaultValue:
+                '“Best” means the right specialist for your treatment, not the biggest billboard. Every Atidi partner clinic is checked on:',
+            },
+            {
+              name: 'vettingChecklist',
+              type: 'array',
+              label: 'Vetting Checklist',
+              labels: { singular: 'Checklist Item', plural: 'Checklist Items' },
+              fields: [
+                { name: 'item', type: 'text', label: 'Checklist Item', required: true },
+              ],
+            },
+            {
+              name: 'emergencyTitle',
+              type: 'text',
+              label: 'Emergency Dentist Heading',
+              defaultValue: 'Need an emergency dentist?',
+            },
+            {
+              name: 'emergencyText',
+              type: 'textarea',
+              label: 'Emergency Dentist Description',
+              defaultValue:
+                'A broken tooth or sudden toothache during your India trip? Call or WhatsApp the Atidi desk and we will find you an emergency dentist in your city, usually the same day.',
+            },
+            {
+              name: 'nearMeTitle',
+              type: 'text',
+              label: 'Dentist Near Me Heading',
+              defaultValue: 'Searching for a “dentist near me”?',
+            },
+            {
+              name: 'nearMeText',
+              type: 'textarea',
+              label: 'Dentist Near Me Description',
+              defaultValue:
+                'Whether you are visiting family or live in one of our partner cities, type your area into the search bar. We show the nearest certified dental clinic, its specialists and open appointment slots, so a “dental clinic near me” search ends with a confirmed booking.',
+            },
+            {
+              name: 'ctaLabel',
+              type: 'text',
+              label: 'CTA Button Label',
+              defaultValue: 'Find a Dental Clinic Near Me',
+            },
+            {
+              name: 'ctaLink',
+              type: 'text',
+              label: 'CTA Button Link',
+              defaultValue: '#locations',
+            },
+          ],
+        },
+
         // Clinics reference block
         {
           slug: 'clinicsBlock',

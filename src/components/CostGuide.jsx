@@ -49,6 +49,7 @@ const CostGuide = ({ data }) => {
   const ctaLabel = data?.ctaLabel || 'Get My Free Treatment Estimate'
   const ctaLink = data?.ctaLink || 'https://app.atidinricare.com/'
   const isExternal = ctaLink.startsWith('http')
+  const isHash = ctaLink.startsWith('#')
 
   return (
     <section id="cost-guide" className={styles.section}>
@@ -129,6 +130,11 @@ const CostGuide = ({ data }) => {
                 rel="noopener noreferrer"
                 className={styles.ctaButton}
               >
+                <span>{ctaLabel}</span>
+                <ArrowRight size={18} />
+              </a>
+            ) : isHash ? (
+              <a href={ctaLink} className={styles.ctaButton}>
                 <span>{ctaLabel}</span>
                 <ArrowRight size={18} />
               </a>
