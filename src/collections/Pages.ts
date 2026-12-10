@@ -71,6 +71,23 @@ export const Pages: CollectionConfig = {
               ],
             },
             {
+              name: 'floatingCta',
+              type: 'group',
+              label: 'Floating CTA (Image Collage)',
+              fields: [
+                {
+                  name: 'label',
+                  type: 'text',
+                  defaultValue: 'Book an Appointment',
+                },
+                {
+                  name: 'link',
+                  type: 'text',
+                  defaultValue: 'https://app.atidinricare.com/',
+                },
+              ],
+            },
+            {
               name: 'stats',
               type: 'array',
               label: 'Hero Stats',
@@ -595,6 +612,49 @@ export const Pages: CollectionConfig = {
             { name: 'heading', type: 'text', label: 'Heading', defaultValue: 'Their words,\ntheir journey.' },
             { name: 'subheading', type: 'textarea', label: 'Subheading / Description', defaultValue: 'Patients who travelled for treatment, in their own words' },
             { name: 'showFeaturedOnly', type: 'checkbox', label: 'Show Featured Testimonials Only', defaultValue: false },
+          ],
+        },
+
+        // About / Why Atidi block (Section 10 on Homepage)
+        {
+          slug: 'aboutAtidiBlock',
+          labels: { singular: 'About Atidi Section', plural: 'About Atidi Sections' },
+          fields: [
+            {
+              name: 'eyebrow',
+              type: 'text',
+              label: 'Eyebrow / Badge',
+              defaultValue: 'About Atidi',
+            },
+            {
+              name: 'heading',
+              type: 'text',
+              label: 'Heading',
+              defaultValue: 'Built for NRIs. Open to everyone.',
+            },
+            {
+              name: 'paragraph1',
+              type: 'textarea',
+              label: 'First Paragraph',
+              defaultValue:
+                'Atidi started with one goal: make trusted, high-quality dental care in India simple for NRIs. We soon saw that patients across India face the same problems: knowing which clinic to trust, getting clear prices and getting consistent quality.',
+            },
+            {
+              name: 'paragraph2',
+              type: 'textarea',
+              label: 'Second Paragraph',
+              defaultValue:
+                'So Atidi was built to close those gaps for everyone. We bring together vetted clinics, transparent pricing and organised digital records, and for NRIs we add one more thing: follow-up care in the USA. Whether you live in India or fly in from New Jersey, you get the same standard of care.',
+            },
+            {
+              name: 'pillars',
+              type: 'array',
+              label: 'Key Pillars / Bullet Points',
+              labels: { singular: 'Pillar', plural: 'Pillars' },
+              fields: [
+                { name: 'text', type: 'text', label: 'Pillar Text', required: true },
+              ],
+            },
           ],
         },
 

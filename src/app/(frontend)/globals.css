@@ -547,6 +547,41 @@ body.panel-open {
   pointer-events: none;
 }
 
+.hero-floating-cta {
+  position: absolute;
+  bottom: var(--space-md);
+  right: var(--space-md);
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.5rem;
+  background: var(--terracotta);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.16);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-floating-cta:hover {
+  background: var(--terracotta-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+.hero-floating-cta-arrow {
+  transition: transform 0.25s ease;
+}
+
+.hero-floating-cta:hover .hero-floating-cta-arrow {
+  transform: translate(2px, -2px);
+}
+
 .hero-scroll {
   position: absolute;
   bottom: var(--space-md);
@@ -919,6 +954,13 @@ body.panel-open {
   .hero-buttons .btn {
     width: 100%;
     justify-content: center;
+  }
+
+  .hero-floating-cta {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.72rem 1.15rem;
+    font-size: 0.8rem;
   }
 
   .footer-grid {

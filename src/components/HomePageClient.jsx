@@ -18,11 +18,12 @@ import HowItWorks from './HowItWorks'
 import Locations from './Locations'
 import WhyAtidiClinics from './WhyAtidiClinics'
 import Testimonials from './Testimonials'
+import AboutAtidi from './AboutAtidi'
 import FAQ from './FAQ'
 import JourneyCTA from './JourneyCTA'
 import HeroMosaic from './HeroMosaic'
 
-const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usLocations, allLocations, faqs, testimonials, heroContent, siteSettings, treatmentsHeader, costGuide, locationsHeader, whyClinics, testimonialsHeader, ctaBlock, trustBanner, howItWorks, faqBlock }) => {
+const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usLocations, allLocations, faqs, testimonials, heroContent, siteSettings, treatmentsHeader, costGuide, locationsHeader, whyClinics, testimonialsHeader, aboutAtidi, ctaBlock, trustBanner, howItWorks, faqBlock }) => {
   // Hero content with fallbacks
   const headline = heroContent?.headline || "Premium dental care for NRI's, without the premium price."
   const subheadline = heroContent?.subheadline || "ATIDI NRI CARE connects NRIs to verified top premium dental hospitals in India & USA. We provide world-class treatment in India with seamless follow-up care when you return to the USA. At Atidi dental treatments are 70–90% cheaper than in USA without compromising quality."
@@ -143,6 +144,7 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
           <HeroMosaic
             backgroundImage={heroContent?.backgroundImage}
             backgroundImageAlt={heroContent?.backgroundImageAlt}
+            floatingCta={heroContent?.floatingCta}
           />
           <div className="hero-scroll">
             <span>Scroll</span>
@@ -183,6 +185,9 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         testimonials={testimonials}
         testimonialsHeader={testimonialsHeader}
       />
+
+      {/* ABOUT / WHY ATIDI */}
+      <AboutAtidi data={aboutAtidi} />
 
       {/* FAQ */}
       <FAQ faqs={faqs} faqBlock={faqBlock} />

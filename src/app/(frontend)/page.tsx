@@ -97,6 +97,7 @@ export default async function HomePage() {
       searchPlaceholder: heroBlock.searchPlaceholder || 'Search treatments, locations...',
       ctaPrimary: heroBlock.ctaPrimary || { label: 'Book an Appointment', link: 'https://app.atidinricare.com/' },
       ctaSecondary: heroBlock.ctaSecondary || { label: 'Watch Our Story', link: '' },
+      floatingCta: heroBlock.floatingCta || { label: 'Book an Appointment', link: 'https://app.atidinricare.com/' },
       stats: rawStats.map((stat: any) => ({
         value: stat.value,
         label: stat.label,
@@ -126,6 +127,10 @@ export default async function HomePage() {
 
   const testimonialsBlock: any = (homePage?.layout || []).find(
     (b: any) => b.blockType === 'testimonialsBlock'
+  )
+
+  const aboutAtidiBlock: any = (homePage?.layout || []).find(
+    (b: any) => b.blockType === 'aboutAtidiBlock'
   )
 
   const trustBannerBlock: any = (homePage?.layout || []).find(
@@ -194,6 +199,7 @@ export default async function HomePage() {
       locationsHeader={locationsBlock}
       whyClinics={whyClinicsBlock}
       testimonialsHeader={testimonialsBlock}
+      aboutAtidi={aboutAtidiBlock}
       ctaBlock={ctaBlock}
       trustBanner={trustBannerBlock}
       howItWorks={howItWorksBlock}
