@@ -12,7 +12,8 @@ import TreatmentDetail from './TreatmentDetail'
 import LocationDetail from './LocationDetail'
 import TrustBanner from './TrustBanner'
 import Treatments from './Treatments'
-import CostGuide from './CostGuide'
+// Temporarily hidden from homepage UI until ready to publish:
+// import CostGuide from './CostGuide'
 import HowItWorks from './HowItWorks'
 import Locations from './Locations'
 import Testimonials from './Testimonials'
@@ -159,8 +160,8 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         onSelectTreatment={handleSelectTreatment}
       />
 
-      {/* COST GUIDE */}
-      <CostGuide data={costGuide} />
+      {/* COST GUIDE (temporarily hidden on UI) */}
+      {/* <CostGuide data={costGuide} /> */}
 
       {/* HOW IT WORKS */}
       <HowItWorks data={howItWorks} />

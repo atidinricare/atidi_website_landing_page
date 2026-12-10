@@ -451,6 +451,31 @@ export const Pages: CollectionConfig = {
                 { name: 'usLabel', type: 'text', label: 'USA Stat Label', defaultValue: 'USA States' },
               ],
             },
+            {
+              type: 'row',
+              fields: [
+                { name: 'indiaTabLabel', type: 'text', label: 'India Tab Subtitle', defaultValue: 'Treatment Hospitals' },
+                { name: 'usaTabLabel', type: 'text', label: 'USA Tab Subtitle', defaultValue: 'Follow-up Hospitals' },
+              ],
+            },
+            {
+              name: 'stateOrder',
+              type: 'text',
+              label: 'State Groups Order (comma-separated)',
+              defaultValue: 'Andhra Pradesh, Telangana, Karnataka, Tamil Nadu',
+              admin: {
+                description: 'Comma-separated order for India state groups. Any additional states appear afterward.',
+              },
+            },
+            {
+              name: 'cardLinkLabel',
+              type: 'text',
+              label: 'City Card Link Label',
+              defaultValue: 'View dental clinics in [City]',
+              admin: {
+                description: 'Label shown on each city card. Use [City] as a placeholder for the city name.',
+              },
+            },
           ],
         },
 
