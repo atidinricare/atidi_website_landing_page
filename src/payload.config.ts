@@ -181,7 +181,7 @@ export default buildConfig({
 
   plugins: [
     atidiMCP,
-    ...(process.env.DISABLE_ADMIN_TOTP === 'true' ? [] : [adminTotpPlugin()]),
+    adminTotpPlugin(),
     seoPlugin({
       collections: ['treatments', 'locations', 'posts', 'pages'],
       uploadsCollection: 'media',

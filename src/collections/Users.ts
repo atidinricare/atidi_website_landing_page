@@ -25,7 +25,7 @@ export const Users: CollectionConfig = {
   },
   hooks: {
     afterChange: [async ({ operation, req, doc }) => {
-      if (operation === 'create' && process.env.DISABLE_ADMIN_TOTP !== 'true') {
+      if (operation === 'create') {
         const id = await req.transactionID
         const tx = id != null ? req.payload.db.sessions[String(id)]?.db : undefined
         if (!tx || !('execute' in tx)) throw new Error('User creation requires a native transaction.')

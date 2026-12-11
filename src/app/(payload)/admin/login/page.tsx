@@ -19,11 +19,9 @@ export default async function LoginPage({
     typeof requested === 'string' && /^\/api\/mcp\/oauth\/authorize\/?\?/.test(requested)
       ? requested
       : undefined
-  const disableTotp = process.env.DISABLE_ADMIN_TOTP === 'true'
   const payload = await getPayload({ config })
   const { user } = await payload.auth({ headers: await headers() })
   if (user) {
-    if (disableTotp) redirect(continueTo ?? '/admin')
     const pending = (
       await database(payload).query(
         'SELECT recovery_delivery IS NOT NULL AS pending FROM admin_totp.factors WHERE user_id=$1',
@@ -32,7 +30,7 @@ export default async function LoginPage({
     ).rows[0]?.pending
     redirect(pending ? '/secure-admin-setup' : (continueTo ?? '/admin'))
   }
-  if (!disableTotp && !(await database(payload).query('SELECT 1 FROM users LIMIT 1')).rowCount)
+  if (!(await database(payload).query('SELECT 1 FROM users LIMIT 1')).rowCount)
     redirect('/secure-admin-setup')
-  return <AdminLogin continueTo={continueTo} disableTotp={disableTotp} />
+  return <AdminLogin continueTo={continueTo} />
 }
