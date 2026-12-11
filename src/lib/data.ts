@@ -1,7 +1,7 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { adaptTreatment, adaptLocation, adaptFAQ, adaptTestimonial } from './adapters'
-import { getStaticAssetBaseUrl } from './static-asset-url'
+import { getEnvAssetBaseUrl } from './storage-config'
 
 /**
  * Get all treatments from Payload CMS via Local API.
@@ -341,7 +341,7 @@ export async function getSiteSettings() {
       text: result.announcement?.text || '',
       link: result.announcement?.link || '',
     },
-    assetBaseUrl: getStaticAssetBaseUrl(),
+    assetBaseUrl: getEnvAssetBaseUrl() || (result as any).storageSettings?.s3?.assetBaseUrl || '',
   }
 }
 

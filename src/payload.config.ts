@@ -7,7 +7,7 @@ import { seoPlugin } from '@payloadcms/plugin-seo'
 import { cloudflarePurgePlugin } from './plugins/cloudflare-purge'
 import { cloudfrontPurgePlugin } from './plugins/cloudfront-purge'
 import { s3Storage } from '@payloadcms/storage-s3'
-import { readStorageConfig, getStaticCdnOrigin } from './lib/storage-config'
+import { readStorageConfig } from './lib/storage-config'
 import { mediaPublicURL, mediaInvalidationPaths, mediaPublicPathFromKey, mediaOriginPrefix } from './lib/media-url'
 import { getStaticAssetUrl } from './lib/static-asset-url'
 import { atidiMCP } from './plugins/mcp'
@@ -15,13 +15,6 @@ import { migrations } from './migrations'
 import { adminTotpPlugin } from './plugins/adminTotp'
 
 const storageConfig = readStorageConfig()
-// Next inlines this value into production bundles. A different runtime CDN
-// needs a matching rebuild/publication, rather than mixed old/new asset URLs.
-const builtStaticCdn = process.env.NEXT_PUBLIC_STATIC_CDN_URL
-if (process.env.NODE_ENV === 'production' && builtStaticCdn !== undefined && builtStaticCdn !== getStaticCdnOrigin(storageConfig)) {
-  throw new Error('CDN configuration differs from this build. Rebuild and publish static assets before starting the application.')
-}
-
 // Collections
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'

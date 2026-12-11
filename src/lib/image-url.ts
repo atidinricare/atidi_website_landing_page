@@ -1,6 +1,6 @@
 import { getStaticAssetUrl } from './static-asset-url'
 
-/** Resolve public images using the same build-time CDN origin as JS and CSS. */
+/** Resolve public image paths; Proxy selects the configured CDN at runtime. */
 export function getImageUrl(localPath: string): string {
   return getStaticAssetUrl(localPath)
 }
