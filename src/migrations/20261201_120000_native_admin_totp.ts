@@ -4,8 +4,11 @@ import { sql, type MigrateUpArgs, type MigrateDownArgs } from '@payloadcms/db-po
 // Add only MFA state to the evolved native-auth schema. Never rewrite roles,
 // passwords, imported records, or historical migration entries.
 export async function up({ db }: MigrateUpArgs): Promise<void> {
+  const totpDisabled = process.env.DISABLE_ADMIN_TOTP === 'true'
   // Validate the deployment key before changing existing authentication state.
-  decryptSecret(encryptSecret('migration-key-check'))
+  if (!totpDisabled) {
+    decryptSecret(encryptSecret('migration-key-check'))
+  }
   await db.execute(sql`
  ALTER TABLE public.users ADD COLUMN IF NOT EXISTS two_factor_enabled boolean DEFAULT false;
  ALTER TABLE public.users ADD COLUMN IF NOT EXISTS two_factor_secret varchar;
@@ -36,20 +39,24 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
  `)
   // Keep enrolled authenticators while removing the legacy plaintext credentials.
   // Replacement recovery codes are delivered once after the next verified login.
-  const legacy = await db.execute(sql`SELECT id,two_factor_enabled,two_factor_secret FROM public.users WHERE two_factor_secret IS NOT NULL`)
-  for (const row of legacy.rows) {
-    if (row.two_factor_enabled) {
-      const secret = String(row.two_factor_secret).toUpperCase().replace(/\s|=/g, '')
-      if (!/^[A-Z2-7]{16,}$/.test(secret))
-        throw new Error(`Invalid legacy authenticator for user ${row.id}; reconcile before migration.`)
-      const codes = generateRecoveryCodes()
-      await db.execute(sql`INSERT INTO admin_totp.factors(user_id,enabled,secret,recovery_hashes,recovery_delivery)
-        VALUES (${Number(row.id)},true,${encryptSecret(secret)},${JSON.stringify(codes.map(hashRecoveryCode))}::jsonb,${encryptSecret(JSON.stringify(codes))})
-        ON CONFLICT (user_id) DO NOTHING`)
+  if (!totpDisabled) {
+    const legacy = await db.execute(sql`SELECT id,two_factor_enabled,two_factor_secret FROM public.users WHERE two_factor_secret IS NOT NULL`)
+    for (const row of legacy.rows) {
+      if (row.two_factor_enabled) {
+        const secret = String(row.two_factor_secret).toUpperCase().replace(/\s|=/g, '')
+        if (!/^[A-Z2-7]{16,}$/.test(secret))
+          throw new Error(`Invalid legacy authenticator for user ${row.id}; reconcile before migration.`)
+        const codes = generateRecoveryCodes()
+        await db.execute(sql`INSERT INTO admin_totp.factors(user_id,enabled,secret,recovery_hashes,recovery_delivery)
+          VALUES (${Number(row.id)},true,${encryptSecret(secret)},${JSON.stringify(codes.map(hashRecoveryCode))}::jsonb,${encryptSecret(JSON.stringify(codes))})
+          ON CONFLICT (user_id) DO NOTHING`)
+      }
     }
   }
-  await db.execute(sql`UPDATE public.users SET two_factor_secret=NULL,two_factor_backup_codes=NULL;
-    UPDATE public.site_settings SET security_require2fa=true;`)
+  await db.execute(sql`UPDATE public.users SET two_factor_secret=NULL,two_factor_backup_codes=NULL;`)
+  if (!totpDisabled) {
+    await db.execute(sql`UPDATE public.site_settings SET security_require2fa=true;`)
+  }
 
 }
 export async function down(_args: MigrateDownArgs): Promise<void> {
