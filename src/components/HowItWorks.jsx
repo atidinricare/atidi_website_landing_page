@@ -20,6 +20,7 @@ import {
   Award,
 } from 'lucide-react';
 import { getImageUrl } from '@/lib/image-url';
+import { getStaticAssetUrl } from '@/lib/static-asset-url';
 import styles from './HowItWorks.module.css';
 
 const ICON_MAP = {
@@ -330,7 +331,7 @@ const AnimatedStep = ({ step, index, isInView }) => {
   );
 };
 
-const HowItWorks = ({ data, assetBaseUrl } = {}) => {
+const HowItWorks = ({ data } = {}) => {
   const sectionRef = useRef(null);
   const stepsRef = useRef(null);
   const isInView = useInView(stepsRef, { once: true, margin: "-100px" });
@@ -342,13 +343,13 @@ const HowItWorks = ({ data, assetBaseUrl } = {}) => {
 
   const lineWidth = useTransform(scrollYProgress, [0.1, 0.5], ["0%", "100%"]);
 
-  let iconSrc = getImageUrl('/Suitcase_flight.png', assetBaseUrl);
+  let iconSrc = getImageUrl('/Suitcase_flight.png');
   if (data?.iconImage && typeof data.iconImage === 'object' && data.iconImage.url) {
     iconSrc = data.iconImage.url;
   } else if (typeof data?.iconImage === 'string') {
-    iconSrc = data.iconImage;
+    iconSrc = getStaticAssetUrl(data.iconImage);
   } else if (data?.iconImageUrl) {
-    iconSrc = getImageUrl(data.iconImageUrl, assetBaseUrl);
+    iconSrc = getStaticAssetUrl(data.iconImageUrl);
   }
 
   const eyebrow = data?.eyebrow || 'Process';
@@ -380,7 +381,7 @@ const HowItWorks = ({ data, assetBaseUrl } = {}) => {
           <motion.img
             src={iconSrc}
             alt="Travel icon"
-            onError={(e) => { e.target.src = '/Suitcase_flight.png' }}
+            onError={(e) => { e.target.src = getStaticAssetUrl('/Suitcase_flight.png') }}
             className={styles.icon}
             initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
             whileInView={{ opacity: 1, scale: 1, rotate: 0 }}

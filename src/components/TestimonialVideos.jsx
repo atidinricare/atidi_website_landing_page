@@ -132,7 +132,7 @@ const VideoCard = ({ testimonial, onPlay, onHover, onTouchStart, onTouchEnd }) =
     >
       <div className={styles.videoThumbnail}>
         <img
-          src={getImageUrl(testimonial.thumbnail, assetBaseUrl)}
+          src={getImageUrl(testimonial.thumbnail)}
           onError={(e) => { e.target.src = testimonial.thumbnail }}
           alt={`${testimonial.name}'s testimonial`}
           loading="lazy"
@@ -185,7 +185,7 @@ const ScrollColumn = ({ testimonials, direction = 'up', speed = 'normal', onPlay
   );
 };
 
-const TestimonialVideos = ({ assetBaseUrl } = {}) => {
+const TestimonialVideos = ({} = {}) => {
   const [activeQuoteIndex, setActiveQuoteIndex] = useState(0);
   const [playingVideo, setPlayingVideo] = useState(null);
   const [hoveredTestimonial, setHoveredTestimonial] = useState(null);
@@ -419,7 +419,7 @@ const TestimonialVideos = ({ assetBaseUrl } = {}) => {
                 controls
                 playsInline
               >
-                <source src={playingVideo.video} type="video/mp4" />
+                <source src={getImageUrl(playingVideo.video)} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
               <div className={styles.modalInfo}>

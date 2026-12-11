@@ -13,6 +13,7 @@ async function migrateLocationSlugs() {
   const result = await payload.find({
     collection: 'locations',
     limit: 200,
+    overrideAccess: true,
   })
 
   const usedSlugs = new Set<string>()
@@ -39,6 +40,7 @@ async function migrateLocationSlugs() {
       collection: 'locations',
       id: doc.id,
       data: { slug },
+      overrideAccess: true,
     })
 
     updated++

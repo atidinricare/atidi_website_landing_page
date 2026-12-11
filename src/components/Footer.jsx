@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import SmartLink from '@/components/SmartLink'
 import { getFooter } from '@/lib/data'
+import { getStaticAssetUrl } from '@/lib/static-asset-url'
 
 const Footer = async () => {
   const footerData = await getFooter()
@@ -65,7 +66,7 @@ const Footer = async () => {
         <div className="footer-grid">
           <div className="footer-brand">
             <img
-              src="/athidi.png"
+              src={getStaticAssetUrl('/athidi.png')}
               alt="Atidi"
               className="footer-logo"
             />

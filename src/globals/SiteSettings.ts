@@ -7,7 +7,7 @@ export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site Settings',
   access: {
-    read: () => true,
+    read: ({ req }) => Boolean(req.user),
   },
   hooks: {
     afterChange: [
@@ -15,7 +15,7 @@ export const SiteSettings: GlobalConfig = {
         // Persist storage settings to JSON config file
         if (doc?.storageSettings) {
           const s3 = doc.storageSettings.s3 || {}
-          const cdn = doc.storageSettings.cdn || {}
+          const cdn = doc.cdnSettings || {}
           const config: StorageConfig = {
             s3: {
               enabled: s3.enabled || false,
@@ -38,6 +38,7 @@ export const SiteSettings: GlobalConfig = {
                 region: cdn.cloudfrontRegion || 'us-east-1',
                 accessKeyId: cdn.cloudfrontAccessKeyId || '',
                 secretAccessKey: cdn.cloudfrontSecretAccessKey || '',
+                originPath: '/media',
               },
             },
           }
@@ -153,9 +154,11 @@ export const SiteSettings: GlobalConfig = {
                   name: 'require2FA',
                   type: 'checkbox',
                   label: 'Require Two-Factor Authentication',
-                  defaultValue: false,
+                  defaultValue: true,
+                  access: { create: () => false, update: () => false },
                   admin: {
-                    description: 'When enabled, all users must set up 2FA (Google Authenticator) to access the admin panel',
+                    readOnly: true,
+                    description: 'Two-factor authentication is enforced for every CMS account by the server.',
                   },
                 },
               ],
@@ -220,6 +223,7 @@ export const SiteSettings: GlobalConfig = {
                       name: 'accessKeyId',
                       type: 'text',
                       label: 'Access Key ID',
+                      access: { read: ({ req }) => req.user?.role === 'admin', update: ({ req }) => req.user?.role === 'admin' },
                       admin: {
                         condition: (data) => data?.storageSettings?.s3?.enabled,
                       },
@@ -228,6 +232,7 @@ export const SiteSettings: GlobalConfig = {
                       name: 'secretAccessKey',
                       type: 'text',
                       label: 'Secret Access Key',
+                      access: { read: ({ req }) => req.user?.role === 'admin', update: ({ req }) => req.user?.role === 'admin' },
                       admin: {
                         condition: (data) => data?.storageSettings?.s3?.enabled,
                       },
@@ -256,7 +261,7 @@ export const SiteSettings: GlobalConfig = {
                       type: 'text',
                       label: 'Asset Base URL',
                       admin: {
-                        description: 'Base URL for serving static assets from S3/CloudFront/CDN. Example: https://your-bucket.s3.ap-south-1.amazonaws.com or https://d1234.cloudfront.net or https://cdn.yourdomain.com. Leave empty to auto-generate from bucket and region.',
+                        description: 'Public HTTPS CDN origin for media and static assets. Deployment CDN_URL overrides this value. CloudFront requires an explicit origin. Changing it requires a rebuild, static publication and restart.',
                         condition: (data) => data?.storageSettings?.s3?.enabled,
                         placeholder: 'https://your-bucket.s3.region.amazonaws.com',
                       },
@@ -275,7 +280,7 @@ export const SiteSettings: GlobalConfig = {
               type: 'group',
               label: ' ',
               admin: {
-                description: 'Configure CDN cache purging. When content is updated, the CDN cache will be automatically invalidated. Changes require a server restart.',
+                description: 'Configure CDN cache purging. Deployment environment values override these settings. Distribution/storage changes require a restart; changing the public CDN origin also requires a rebuild and static publication.',
               },
               fields: [
                 {
@@ -294,6 +299,7 @@ export const SiteSettings: GlobalConfig = {
                   name: 'cloudflareApiToken',
                   type: 'text',
                   label: 'Cloudflare API Token',
+                  access: { read: ({ req }) => req.user?.role === 'admin', update: ({ req }) => req.user?.role === 'admin' },
                   admin: {
                     condition: (data) => data?.cdnSettings?.provider === 'cloudflare',
                   },
@@ -302,6 +308,7 @@ export const SiteSettings: GlobalConfig = {
                   name: 'cloudflareZoneId',
                   type: 'text',
                   label: 'Cloudflare Zone ID',
+                  access: { read: ({ req }) => req.user?.role === 'admin', update: ({ req }) => req.user?.role === 'admin' },
                   admin: {
                     condition: (data) => data?.cdnSettings?.provider === 'cloudflare',
                   },
@@ -329,6 +336,7 @@ export const SiteSettings: GlobalConfig = {
                   name: 'cloudfrontAccessKeyId',
                   type: 'text',
                   label: 'AWS Access Key ID',
+                  access: { read: ({ req }) => req.user?.role === 'admin', update: ({ req }) => req.user?.role === 'admin' },
                   admin: {
                     condition: (data) => data?.cdnSettings?.provider === 'cloudfront',
                   },
@@ -337,6 +345,7 @@ export const SiteSettings: GlobalConfig = {
                   name: 'cloudfrontSecretAccessKey',
                   type: 'text',
                   label: 'AWS Secret Access Key',
+                  access: { read: ({ req }) => req.user?.role === 'admin', update: ({ req }) => req.user?.role === 'admin' },
                   admin: {
                     condition: (data) => data?.cdnSettings?.provider === 'cloudfront',
                   },
@@ -348,4 +357,6 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
   ],
+  versions: false,
+  authorship: false,
 }

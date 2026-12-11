@@ -11,7 +11,7 @@ async function migrate() {
   const payload = await getPayload({ config })
 
   // Get current footer data
-  const footer = await payload.findGlobal({ slug: 'footer' })
+  const footer = await payload.findGlobal({ slug: 'footer', overrideAccess: true })
 
   const columns = footer.columns || []
   const companyColumn = columns.find((col: any) => col.title === 'Company')
@@ -44,6 +44,7 @@ async function migrate() {
   await payload.updateGlobal({
     slug: 'footer',
     data: { columns },
+    overrideAccess: true,
   })
 
   console.log('Footer updated. Company links:')

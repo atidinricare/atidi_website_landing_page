@@ -7,6 +7,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Calendar } from 'lucide-react'
 
 import SmartLink from './SmartLink'
+import { getImageUrl } from '@/lib/image-url'
+import { getStaticAssetUrl } from '@/lib/static-asset-url'
 
 const Header = ({ navigation }) => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -53,6 +55,10 @@ const Header = ({ navigation }) => {
     label: 'Book an Appointment',
     link: 'https://app.atidinricare.com/',
   }
+  const logoSrc = navigation?.logo
+    ? getImageUrl(navigation.logo)
+    : getStaticAssetUrl('/athidi.png')
+  const logoAlt = navigation?.logoAlt || 'Atidi NRI Care'
 
   // Set transparent header mode
   useEffect(() => {
@@ -89,7 +95,7 @@ const Header = ({ navigation }) => {
     <>
       <header className={`header ${isScrolled || !isHomePage ? 'scrolled' : ''}`}>
         <Link href="/" className="logo">
-          <img src="/athidi.png" alt="Atidi NRI Care" />
+          <img src={logoSrc} alt={logoAlt} />
         </Link>
 
         <nav className="nav desktop-nav">

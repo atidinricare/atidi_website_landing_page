@@ -11,6 +11,7 @@ interface SyncResult {
   s3BaseUrl: string
   bucketPublic: boolean
   totalFiles: number
+  invalidation?: { requested: string[]; ids: string[]; error?: string }
 }
 
 const S3SyncButton: React.FC = () => {
@@ -59,7 +60,7 @@ const S3SyncButton: React.FC = () => {
           `S3 Status:\n` +
           `Bucket: ${data.bucket}\n` +
           `Region: ${data.region}\n` +
-          `Public Access: ${data.bucketPublic ? 'Yes' : 'No (images may not load directly)'}\n` +
+          `Public Access: ${data.bucketPublic ? 'Yes' : 'Private (expected with CloudFront OAC)'}\n` +
           `Asset Base URL: ${data.assetBaseUrl}`
         )
       }
@@ -80,9 +81,10 @@ const S3SyncButton: React.FC = () => {
         Sync Assets to S3
       </h4>
       <p style={{ margin: '0 0 16px 0', fontSize: '13px', color: '#666' }}>
-        Upload static images and videos from the application to your S3 bucket.
-        Files like logo and favicon are excluded and always served locally.
-        The sync is incremental — only new files are uploaded.
+        Upload the application&apos;s public files (logos, icons, images and videos)
+        to the S3-backed CDN. The sync compares file content, updates changed
+        files with revalidating browser caching, and invalidates their exact CDN
+        paths. Unchanged files are skipped.
       </p>
 
       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -150,9 +152,9 @@ const S3SyncButton: React.FC = () => {
           <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 12px' }}>
             <span style={{ color: '#666' }}>Uploaded:</span>
             <span style={{ fontWeight: 500 }}>{result.uploaded.length} files</span>
-            <span style={{ color: '#666' }}>Skipped (already in S3):</span>
+            <span style={{ color: '#666' }}>Skipped (unchanged):</span>
             <span>{result.skipped.length} files</span>
-            <span style={{ color: '#666' }}>Excluded (local-only):</span>
+            <span style={{ color: '#666' }}>Excluded:</span>
             <span>{result.excluded.length} files</span>
             <span style={{ color: '#666' }}>Bucket Public:</span>
             <span>{result.bucketPublic ? 'Yes' : 'No'}</span>

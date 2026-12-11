@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, MapPin, Stethoscope, ChevronRight } from 'lucide-react';
 import styles from './SearchBar.module.css';
 
-const SearchBar = ({ treatments, allLocations, onSelectTreatment, onSelectLocation, isPanelOpen }) => {
+const SearchBar = ({ treatments, allLocations, onSelectTreatment, onSelectLocation, isPanelOpen, placeholder = 'Search a treatment or city, e.g. dental implants' }) => {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('all');
@@ -84,7 +84,7 @@ const SearchBar = ({ treatments, allLocations, onSelectTreatment, onSelectLocati
         <input
           ref={inputRef}
           type="text"
-          placeholder="Search treatments, locations..."
+          placeholder={placeholder}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -133,7 +133,7 @@ const SearchBar = ({ treatments, allLocations, onSelectTreatment, onSelectLocati
                 <input
                   ref={mobileInputRef}
                   type="text"
-                  placeholder="Search treatments, locations..."
+                  placeholder={placeholder}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   className={styles.mobileSearchInput}

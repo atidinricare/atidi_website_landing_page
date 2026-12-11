@@ -1,0 +1,220 @@
+/* WhyAtidiClinics - Dental Tourism & Vetting Standards Section */
+
+.section {
+  position: relative;
+  padding: 5.5rem 0;
+  background: #faf8f5;
+  border-top: 1px solid var(--mist, #e6e2dc);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+.header {
+  max-width: 780px;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta, #c46b48);
+  margin-bottom: 1rem;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--charcoal, #1e2421);
+  margin: 0 0 1.25rem;
+}
+
+.intro {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--slate, #4a524d);
+  margin: 0;
+}
+
+.highlightsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.highlightCard {
+  background: #ffffff;
+  border: 1px solid rgba(30, 36, 33, 0.1);
+  border-radius: 12px;
+  padding: 1.4rem 1.5rem;
+}
+
+.highlightTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: #1a241f;
+  margin: 0 0 0.5rem;
+}
+
+.highlightDesc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #4a524d;
+  margin: 0;
+}
+
+.lowerGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.vettingCard {
+  background: #1a241f;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 2rem;
+}
+
+.vettingHeading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0 0 0.75rem;
+}
+
+.vettingIntro {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 1.25rem;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.checklistItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--terracotta, #c46b48);
+}
+
+.sideCards {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.infoCard {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid rgba(30, 36, 33, 0.1);
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.infoIconWrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(196, 107, 72, 0.12);
+  color: var(--terracotta, #c46b48);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.infoTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: #1a241f;
+  margin: 0 0 0.5rem;
+}
+
+.infoText {
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #4a524d;
+  margin: 0;
+}
+
+.ctaWrap {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.75rem;
+  border-radius: 999px;
+  background: var(--terracotta, #c46b48);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+@media (max-width: 900px) {
+  .lowerGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .highlightsGrid {
+    grid-template-columns: 1fr;
+  }
+}

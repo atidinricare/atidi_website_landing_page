@@ -1,21 +1,18 @@
 version: '3.8'
 services:
   app:
-    build: .
+    build:
+      context: .
+      args:
+        S3_ENABLED: ${S3_ENABLED:-false}
+        CDN_PROVIDER: ${CDN_PROVIDER:-none}
+        CDN_URL: ${CDN_URL:-}
     ports:
       - "3000:3000"
     env_file: .env
     environment:
       - NODE_ENV=production
-      # CDN Cache Purge (uncomment the one you use)
-      # Cloudflare
-      # - CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN}
-      # - CLOUDFLARE_ZONE_ID=${CLOUDFLARE_ZONE_ID}
-      # AWS CloudFront
-      # - AWS_CLOUDFRONT_DISTRIBUTION_ID=${AWS_CLOUDFRONT_DISTRIBUTION_ID}
-      # - AWS_REGION=${AWS_REGION}
-      # - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
-      # - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      # Runtime credentials stay in .env; only public CDN settings enter the build.
       # Site URL
       - SITE_URL=${SITE_URL:-https://dev1.atidinricare.com}
     restart: unless-stopped

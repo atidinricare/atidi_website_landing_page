@@ -28,7 +28,7 @@ const force = process.argv.includes('--force')
 
 const payload = await getPayload({ config })
 
-const existing = await payload.find({ collection: 'pages', where: { slug: { equals: SLUG } }, limit: 5 })
+const existing = await payload.find({ collection: 'pages', where: { slug: { equals: SLUG } }, limit: 5, overrideAccess: true })
 
 if (existing.docs.length > 0 && !force) {
   console.log(`Page "${SLUG}" already exists (id ${existing.docs[0].id}). Pass --force to replace it.`)
@@ -36,7 +36,7 @@ if (existing.docs.length > 0 && !force) {
 }
 
 for (const doc of existing.docs) {
-  await payload.delete({ collection: 'pages', id: doc.id })
+  await payload.delete({ collection: 'pages', id: doc.id, overrideAccess: true })
   console.log(`Removed existing page id ${doc.id}`)
 }
 
@@ -92,6 +92,7 @@ const doc = await payload.create({
       },
     ],
   } as any,
+  overrideAccess: true,
 })
 
 console.log(`Created page "${SLUG}" (id ${doc.id}) — visit /${SLUG}`)

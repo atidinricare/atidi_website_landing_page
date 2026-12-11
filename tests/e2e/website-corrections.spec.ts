@@ -61,7 +61,9 @@ test.describe('Website corrections v2', () => {
     const popup = await pagePromise
     expect(popup, 'clicking a non-featured treatment must not open a new tab').toBeNull()
 
-    await expect(page.getByText('Dental Veneers')).toBeVisible()
+    // Multiple elements contain this title (card, slide panel, detail hero).
+    // The second heading is the slide-panel title.
+    await expect(page.getByRole('heading', { name: 'Dental Veneers' }).nth(1)).toBeVisible()
   })
 
   test('empaneled clinic line is removed from India LocationDetail', async ({ page }) => {

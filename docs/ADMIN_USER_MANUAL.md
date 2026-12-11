@@ -31,16 +31,20 @@
 ## Getting Started
 
 ### Accessing the Admin Panel
-1. Navigate to your website URL followed by `/admin` (e.g., `https://yoursite.com/admin`)
+1. Navigate to your CMS URL followed by `/admin/login` (e.g., `https://yoursite.com/admin/login`)
 2. Enter your email and password
-3. If Two-Factor Authentication is enabled, enter the 6-digit code from your Google Authenticator app
+3. Enter the current 6-digit code from your authenticator app and click **Sign in**. Two-factor authentication is required for every CMS account.
+4. If you cannot use your authenticator, select **Use a one-time recovery code** and enter an unused recovery code instead.
 
-**Screenshot Placeholder:** Login screen showing email and password fields
+**Screenshot Placeholder:** Login screen showing email, password, authenticator code and recovery-code option
 
 ### First Time Login
-1. Your administrator will provide you with login credentials
-2. Change your password immediately after first login
-3. Set up Two-Factor Authentication if required
+1. Your administrator will provide you with login credentials.
+2. On the login page, choose **Set up your authenticator**, or open `/secure-admin-setup` on the same CMS origin.
+3. Follow the [authenticator setup steps](#setting-up-your-authenticator) before accessing the admin panel.
+4. Change any temporary password after your first verified login.
+
+On a new installation with no users and initial setup still open, `/secure-admin-setup` allows the installation owner to create the first administrator and enroll an authenticator. After initial setup, an existing admin must create additional accounts.
 
 ---
 
@@ -281,7 +285,7 @@ Core configuration for the entire website.
 - Set announcement text and link
 
 **Security Settings:**
-- **Require 2FA:** Force all users to enable Two-Factor Authentication
+- **Require 2FA:** Read-only indicator. The server requires two-factor authentication for all CMS accounts; this setting cannot disable it.
 
 **Screenshot Placeholder:** Site Settings form with all sections visible
 
@@ -322,12 +326,15 @@ Customize footer content and links.
 ## User Management
 
 ### Creating New Users
+
+Only an admin can create accounts or assign roles. Every new account must enroll an authenticator before accessing the CMS.
+
 1. Go to **Users** section
 2. Click **Create New User**
 3. Enter user details:
    - **Email:** User's email (used for login)
    - **Password:** Set initial password
-   - **Name:** Display name
+   - **First Name / Last Name:** User's name
    - **Role:** Admin, Editor, or Viewer
 4. Save user
 
@@ -342,22 +349,30 @@ Customize footer content and links.
 
 ## Two-Factor Authentication
 
-### Enabling 2FA (User Level)
-1. Click your profile icon (top right)
-2. Select **Two-Factor Setup**
-3. Scan QR code with Google Authenticator app
-4. Enter the 6-digit code to verify
-5. Save backup codes securely
+### Setting Up Your Authenticator
 
-**Screenshot Placeholder:** 2FA setup screen with QR code
+1. Open **Set up your authenticator** from `/admin/login`, or visit `/secure-admin-setup`.
+2. Enter your account email and password, then click **Continue**. Confirming these details does not sign you in.
+3. In Google Authenticator or Microsoft Authenticator, add a time-based account manually using the displayed **Authenticator setup key**. Keep this key private. The current setup screen uses a setup key rather than a QR code.
+4. Enter the current 6-digit code and click **Verify and enable 2FA**.
+5. Save the ten recovery codes privately. You can use **Download recovery codes**. Codes are shown only once and each code works once.
+6. Select **I have saved my recovery codes**, then **Continue to admin**.
 
-### Enforcing 2FA (System Level)
-1. Go to **Site Settings**
-2. Under **Security Settings**
-3. Check **Require Two-Factor Authentication**
-4. Save changes
+### Existing Accounts After the 2FA Upgrade
 
-All users will be required to set up 2FA on next login.
+Existing sessions are revoked during the transition. If your account already had 2FA enabled, keep using the same authenticator. After your next verified login, save the replacement recovery codes when prompted; old backup codes no longer work. Accounts without an enrolled authenticator must complete setup first.
+
+### Recovery and Password Reset
+
+- At login, select **Use a one-time recovery code** to use an unused recovery code instead of the authenticator code. Your email and password are still required.
+- Use **Forgot password?** on the login page if needed. Completing the reset requires your authenticator code or an unused recovery code in addition to the reset link.
+- If you lose both the authenticator and all recovery codes, contact the installation owner for account recovery. Creating another setup does not replace an already enrolled authenticator.
+- Keep your device time set automatically. An accepted authenticator code cannot be reused; wait for the next code when signing in again.
+- Repeated failed codes temporarily block further verification. Wait before retrying or contact your administrator.
+
+### Mandatory Enforcement
+
+2FA is enforced on the server for admin, editor and viewer accounts, including MCP authorization. It cannot be turned off through Site Settings or your profile. MCP clients must reconnect through OAuth using a verified CMS login when their old sessions are revoked.
 
 ---
 
@@ -427,10 +442,11 @@ Each page, post, treatment, and location has SEO fields:
 - Ensure proper permissions
 
 #### Login Issues
-- Reset password if forgotten
-- Check 2FA code is current (refreshes every 30 seconds)
-- Verify account is active
-- Contact admin if locked out
+- Confirm you are using the CMS origin supplied by your administrator.
+- Check the authenticator code is current (refreshes every 30 seconds) and device time is automatic. Wait for a fresh code if the previous one was already accepted.
+- Use an unused recovery code if the authenticator is unavailable.
+- Reset a forgotten password using **Forgot password?**; the reset also requires a second factor.
+- Wait after repeated failed attempts. Contact the installation owner if you have lost both your authenticator and recovery codes.
 
 #### Rich Text Editor Problems
 - Refresh the page

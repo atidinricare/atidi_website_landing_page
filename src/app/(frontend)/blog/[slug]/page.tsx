@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: PageProps) {
 
   const title = post.meta?.title || `${post.title} - Atidi NRI Care Blog`
   const description = post.meta?.description || post.excerpt || `Read ${post.title} on the Atidi NRI Care blog.`
+  const ogTitle = post.meta?.ogTitle || title
+  const ogDescription = post.meta?.ogDescription || description
   const metaImage = post.meta?.image
   const imageUrl = (typeof metaImage === 'object' && metaImage !== null ? metaImage.url : undefined) || post.heroImage || undefined
 
@@ -30,8 +32,8 @@ export async function generateMetadata({ params }: PageProps) {
     description,
     keywords: post.meta?.keywords || undefined,
     openGraph: {
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       ...(imageUrl ? { images: [{ url: imageUrl }] } : {}),
     },
     alternates: { canonical: `/blog/${slug}` },

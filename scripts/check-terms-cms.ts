@@ -7,6 +7,7 @@ async function check() {
   const payload = await getPayload({ config });
   const page = await payload.find({
     collection: 'pages',
+    overrideAccess: true,
     where: { slug: { equals: 'terms-of-service' } },
     draft: true, // check if there is a draft vs published!
     limit: 10,
@@ -31,6 +32,7 @@ for (const doc of page.docs) {
   // Also check if there are multiple pages with slug 'terms-of-service' or similar!
   const allPages = await payload.find({
     collection: 'pages',
+    overrideAccess: true,
     limit: 100,
   });
   console.log('ALL PAGE SLUGS IN CMS:', allPages.docs.map(p => ({ id: p.id, title: p.title, slug: p.slug, status: p.status, updated: p.updatedAt })));

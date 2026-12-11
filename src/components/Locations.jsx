@@ -7,10 +7,10 @@ import styles from './Locations.module.css';
 const INITIAL_COUNT = 4;
 const LOAD_MORE_COUNT = 4;
 
-// Group locations by state with Andhra Pradesh first
-const STATE_ORDER = ['Andhra Pradesh', 'Telangana', 'Karnataka', 'Tamil Nadu'];
+// Default state group order when not configured in CMS
+const DEFAULT_STATE_ORDER = ['Andhra Pradesh', 'Telangana', 'Karnataka', 'Tamil Nadu'];
 
-const groupByState = (locations) => {
+const groupByState = (locations, stateOrder = DEFAULT_STATE_ORDER) => {
   const stateMap = {};
 
   locations.forEach(loc => {
@@ -20,10 +20,10 @@ const groupByState = (locations) => {
     stateMap[loc.state].push(loc);
   });
 
-  // Use defined order, then any remaining states
+  // Use configured order, then any remaining states
   const orderedStates = [
-    ...STATE_ORDER.filter(s => stateMap[s]),
-    ...Object.keys(stateMap).filter(s => !STATE_ORDER.includes(s))
+    ...stateOrder.filter(s => stateMap[s]),
+    ...Object.keys(stateMap).filter(s => !stateOrder.includes(s))
   ];
 
   return orderedStates.map(state => ({
@@ -36,7 +36,12 @@ const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocat
   const [activeTab, setActiveTab] = useState('india');
   const [usaVisibleCount, setUsaVisibleCount] = useState(INITIAL_COUNT);
 
-  const indiaGrouped = groupByState(indiaLocations);
+  const rawStateOrder = locationsHeader?.stateOrder || locationsHeader?.state_order || '';
+  const parsedStateOrder = rawStateOrder
+    ? rawStateOrder.split(',').map((s) => s.trim()).filter(Boolean)
+    : DEFAULT_STATE_ORDER;
+
+  const indiaGrouped = groupByState(indiaLocations, parsedStateOrder.length > 0 ? parsedStateOrder : DEFAULT_STATE_ORDER);
 
   const usaLocations = usLocations.slice(0, usaVisibleCount);
   const usaHasMore = usaVisibleCount < usLocations.length;
@@ -73,6 +78,21 @@ const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocat
     locationsHeader?.usLabel ||
     locationsHeader?.us_label ||
     'USA States';
+
+  const indiaTabLabel =
+    locationsHeader?.indiaTabLabel ||
+    locationsHeader?.india_tab_label ||
+    'Treatment Hospitals';
+  const usaTabLabel =
+    locationsHeader?.usaTabLabel ||
+    locationsHeader?.usa_tab_label ||
+    'Follow-up Hospitals';
+  const cardLinkTemplate =
+    locationsHeader?.cardLinkLabel ||
+    locationsHeader?.card_link_label ||
+    'View dental clinics in [City]';
+  const formatCardLinkLabel = (city) =>
+    cardLinkTemplate ? cardLinkTemplate.replace(/\[City\]/gi, city || '') : '';
 
   const renderTitle = () => {
     if (headingText && headingText.trim()) {
@@ -185,7 +205,7 @@ const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocat
             >
               <Plane size={16} className={styles.tabIcon} />
               <span className={styles.tabFlag}>India</span>
-              <span className={styles.tabLabel}>Empaneled Hospitals</span>
+              <span className={styles.tabLabel}>{indiaTabLabel}</span>
             </button>
             <button
               className={`${styles.tab} ${activeTab === 'usa' ? styles.active : ''}`}
@@ -193,7 +213,7 @@ const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocat
             >
               <Stethoscope size={16} className={styles.tabIcon} />
               <span className={styles.tabFlag}>USA</span>
-              <span className={styles.tabLabel}>Empaneled Hospitals</span>
+              <span className={styles.tabLabel}>{usaTabLabel}</span>
             </button>
             <div
               className={styles.tabIndicator}
@@ -249,6 +269,9 @@ const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocat
                           <div className={styles.cardContent}>
                             <h3 className={styles.cardCity}>{location.city}</h3>
                             <p className={styles.cardTagline}>{location.tagline}</p>
+                            {cardLinkTemplate && (
+                              <span className={styles.cardLinkLabel}>{formatCardLinkLabel(location.city)}</span>
+                            )}
                           </div>
                         </div>
                         <div className={styles.cardHoverLine} />
@@ -295,6 +318,9 @@ const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocat
                         )}
                       </h3>
                       <p className={styles.cardTagline}>{location.tagline}</p>
+                      {cardLinkTemplate && (
+                        <span className={styles.cardLinkLabel}>{formatCardLinkLabel(location.city)}</span>
+                      )}
                     </div>
                   </div>
                   <div className={styles.cardHoverLine} />

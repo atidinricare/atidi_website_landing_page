@@ -1,8 +1,9 @@
 import 'dotenv/config'
+import type { LexicalRichText } from '@/payload-types'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 
-function toRichText(text: string) {
+function toRichText(text: string): LexicalRichText<any> {
   return {
     root: {
       type: 'root',
@@ -21,7 +22,7 @@ function toRichText(text: string) {
       indent: 0,
       version: 1,
     },
-  }
+  } as LexicalRichText<any>
 }
 
 const correctFAQs = [
@@ -101,12 +102,14 @@ async function seedFAQs() {
   const existing = await payload.find({
     collection: 'faqs',
     limit: 100,
+    overrideAccess: true,
   })
 
   for (const faq of existing.docs) {
     await payload.delete({
       collection: 'faqs',
       id: faq.id,
+      overrideAccess: true,
     })
     console.log(`  --> Deleted FAQ: "${faq.question.substring(0, 40)}..."`)
   }
@@ -125,6 +128,7 @@ async function seedFAQs() {
         answer: toRichText(answerText),
         order: faq.order,
       },
+      overrideAccess: true,
     })
     console.log(`  --> Created FAQ #${faq.order}: "${faq.question.substring(0, 40)}..."`)
   }

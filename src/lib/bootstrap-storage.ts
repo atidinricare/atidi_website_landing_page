@@ -32,16 +32,23 @@ async function bootstrap() {
         storage_settings_s3_secret_access_key as secret_access_key,
         storage_settings_s3_endpoint as endpoint,
         storage_settings_s3_force_path_style as force_path_style,
-        storage_settings_s3_asset_base_url as asset_base_url
+        storage_settings_s3_asset_base_url as asset_base_url,
+        cdn_settings_provider as cdn_provider,
+        cdn_settings_cloudflare_api_token as cf_token,
+        cdn_settings_cloudflare_zone_id as cf_zone,
+        cdn_settings_cloudfront_distribution_id as cf_dist,
+        cdn_settings_cloudfront_region as cf_region,
+        cdn_settings_cloudfront_access_key_id as cf_access_key,
+        cdn_settings_cloudfront_secret_access_key as cf_secret
       FROM site_settings
       LIMIT 1
     `)
 
-    if (rows.length > 0 && rows[0].enabled) {
+    if (rows.length > 0 && (rows[0].enabled || (rows[0].cdn_provider && rows[0].cdn_provider !== 'none'))) {
       const row = rows[0]
       const config = {
         s3: {
-          enabled: true,
+          enabled: !!row.enabled,
           bucket: row.bucket || '',
           region: row.region || 'us-east-1',
           accessKeyId: row.access_key_id || '',
@@ -51,13 +58,23 @@ async function bootstrap() {
           assetBaseUrl: row.asset_base_url || '',
         },
         cdn: {
-          provider: 'none',
-          cloudflare: { apiToken: '', zoneId: '' },
-          cloudfront: { distributionId: '', region: 'us-east-1', accessKeyId: '', secretAccessKey: '' },
+          provider: row.cdn_provider || 'none',
+          cloudflare: {
+            apiToken: row.cf_token || '',
+            zoneId: row.cf_zone || '',
+          },
+          cloudfront: {
+            distributionId: row.cf_dist || '',
+            region: row.cf_region || 'us-east-1',
+            accessKeyId: row.cf_access_key || '',
+            secretAccessKey: row.cf_secret || '',
+            originPath: '/media',
+          },
         },
       }
 
-      fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2), 'utf-8')
+      fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2), { encoding: 'utf-8', mode: 0o600 })
+      fs.chmodSync(CONFIG_FILE, 0o600)
       console.log('[Bootstrap] Wrote storage-config.json from database')
     }
   } catch (err) {

@@ -1,0 +1,193 @@
+/* CostGuide - Transparent Dental Treatment Pricing Section */
+
+.section {
+  position: relative;
+  padding: 5.5rem 0;
+  background: #faf8f5;
+  border-top: 1px solid var(--mist, #e6e2dc);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+.header {
+  max-width: 760px;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terracotta, #c46b48);
+  margin-bottom: 1rem;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--charcoal, #1e2421);
+  margin: 0 0 1.25rem;
+}
+
+.intro {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--slate, #4a524d);
+  margin: 0;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid rgba(30, 36, 33, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(26, 36, 31, 0.05);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: var(--font-body);
+  min-width: 640px;
+}
+
+.table thead {
+  background: #1a241f;
+  color: #ffffff;
+}
+
+.table th {
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.table td {
+  padding: 0.95rem 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  border-bottom: 1px solid rgba(30, 36, 33, 0.08);
+  color: #242b27;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background: rgba(196, 107, 72, 0.04);
+}
+
+.treatmentCell {
+  font-weight: 500;
+  color: #1a241f;
+}
+
+.treatmentLink {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(196, 107, 72, 0.45);
+  text-underline-offset: 3px;
+}
+
+.treatmentLink:hover {
+  color: var(--terracotta, #c46b48);
+}
+
+.indiaCell {
+  font-weight: 600;
+  color: #1f5c42;
+}
+
+.usaCell {
+  color: #5b635f;
+}
+
+.disclaimer {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-style: italic;
+  color: #5b635f;
+}
+
+.notesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.noteCard {
+  background: #ffffff;
+  border: 1px solid rgba(30, 36, 33, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.noteTitle {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: #1a241f;
+  margin: 0 0 0.75rem;
+}
+
+.noteBody {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #4a524d;
+  margin: 0;
+}
+
+.ctaWrap {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.75rem;
+  border-radius: 999px;
+  background: var(--terracotta, #c46b48);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 0;
+  }
+
+  .notesGrid {
+    grid-template-columns: 1fr;
+  }
+}

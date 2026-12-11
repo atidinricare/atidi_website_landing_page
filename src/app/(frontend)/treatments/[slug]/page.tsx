@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: PageProps) {
 
   const title = treatment.meta?.title || `${treatment.name} - Atidi NRI Care`
   const description = treatment.meta?.description || treatment.tagline || `Learn about ${treatment.name} at Atidi NRI Care.`
+  const ogTitle = treatment.meta?.ogTitle || title
+  const ogDescription = treatment.meta?.ogDescription || description
   const imageUrl = treatment.meta?.image?.url || treatment.image || undefined
 
   return {
@@ -29,8 +31,8 @@ export async function generateMetadata({ params }: PageProps) {
     description,
     keywords: treatment.meta?.keywords || undefined,
     openGraph: {
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       ...(imageUrl ? { images: [{ url: imageUrl }] } : {}),
     },
     alternates: { canonical: `/treatments/${slug}` },

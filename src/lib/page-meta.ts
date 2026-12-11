@@ -32,6 +32,8 @@ export async function buildPageMetadata(slug: string, fallback: Fallback) {
 
   const title = meta.title || fallback.title
   const description = meta.description || fallback.description
+  const ogTitle = meta.ogTitle || title
+  const ogDescription = meta.ogDescription || description
   const imageUrl =
     typeof meta.image === 'object' && meta.image !== null ? meta.image.url : undefined
 
@@ -40,8 +42,8 @@ export async function buildPageMetadata(slug: string, fallback: Fallback) {
     description,
     keywords: meta.keywords || fallback.keywords || undefined,
     openGraph: {
-      title,
-      description,
+      title: ogTitle,
+      description: ogDescription,
       ...(imageUrl ? { images: [{ url: imageUrl }] } : {}),
     },
     alternates: { canonical: fallback.canonical },

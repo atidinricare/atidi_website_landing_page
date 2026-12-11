@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react';
 import { Palette, X, Check } from 'lucide-react';
+import { getStaticAssetUrl } from '@/lib/static-asset-url';
 
 /*
   Logo colors: Blue #3944BC, Orange #F58220 / #F26522
@@ -921,7 +922,7 @@ const ThemeSwitcher = () => {
 
           {/* Logo-based section */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-            <img src="/athidi.png" alt="Atidi" style={{ height: '20px' }} />
+            <img src={getStaticAssetUrl('/athidi.png')} alt="Atidi" style={{ height: '20px' }} />
             <p style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#3944BC' }}>
               Based on Logo
             </p>

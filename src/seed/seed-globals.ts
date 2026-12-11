@@ -40,6 +40,7 @@ async function seedGlobals() {
           link: '',
         },
       },
+      overrideAccess: true,
     })
     console.log('  --> Site Settings updated.\n')
   } catch (error: any) {
@@ -67,6 +68,7 @@ async function seedGlobals() {
           link: 'https://app.atidinricare.com/',
         },
       },
+      overrideAccess: true,
     })
     console.log('  --> Navigation updated.\n')
   } catch (error: any) {
@@ -116,6 +118,7 @@ async function seedGlobals() {
           { label: 'Terms of Service', url: '/terms-of-service' },
         ],
       },
+      overrideAccess: true,
     })
     console.log('  --> Footer updated.\n')
   } catch (error: any) {
@@ -137,6 +140,7 @@ async function seedGlobals() {
         bodyStartScripts: '',
         bodyEndScripts: '',
       },
+      overrideAccess: true,
     })
     console.log('  --> Tracking Settings updated.\n')
   } catch (error: any) {

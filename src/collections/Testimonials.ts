@@ -63,4 +63,6 @@ export const Testimonials: CollectionConfig = {
       defaultValue: false,
     },
   ],
+  versions: false,
+  authorship: false,
 }

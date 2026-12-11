@@ -90,4 +90,6 @@ export const HeroContent: GlobalConfig = {
       label: 'Background Image',
     },
   ],
+  versions: false,
+  authorship: false,
 }

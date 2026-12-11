@@ -142,6 +142,7 @@ async function seedPosts() {
   const usersResult = await payload.find({
     collection: 'users',
     limit: 1,
+    overrideAccess: true,
   })
 
   if (usersResult.docs.length === 0) {
@@ -159,12 +160,14 @@ async function seedPosts() {
       collection: 'posts',
       where: { slug: { equals: post.slug } },
       limit: 1,
+      overrideAccess: true,
     })
 
     if (existing.docs.length > 0) {
       await payload.delete({
         collection: 'posts',
         id: existing.docs[0].id,
+        overrideAccess: true,
       })
       console.log(`  --> Deleted existing post: "${post.title.substring(0, 40)}..."`)
     }
@@ -185,6 +188,7 @@ async function seedPosts() {
         author: adminUser.id,
         status: 'published',
       },
+      overrideAccess: true,
     })
     count++
     console.log(`  --> Created post: "${post.title.substring(0, 50)}..."`)
