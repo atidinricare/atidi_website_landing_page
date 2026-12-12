@@ -3,7 +3,6 @@ import { DM_Serif_Display, Space_Grotesk } from 'next/font/google'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import WhatsAppFloat from '@/components/WhatsAppFloat'
-import BookAppointmentFloat from '@/components/BookAppointmentFloat'
 import TrackingScriptsWrapper from '@/components/TrackingScriptsWrapper'
 import { getNavigation } from '@/lib/data'
 import { getStaticAssetUrl } from '@/lib/static-asset-url'
@@ -58,7 +57,6 @@ export default async function FrontendLayout({ children }: { children: React.Rea
           <main>{children}</main>
           <Footer />
           <WhatsAppFloat />
-          <BookAppointmentFloat />
         </div>
       </body>
     </html>

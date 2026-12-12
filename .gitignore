@@ -11,4 +11,12 @@ generated-schema.graphql
 .superpowers/
 test-results/
 .env.example
+PROD_DATABASE_QUERIES.md
+PROD_DATABASE_UPDATE_NO_2FA.sql
+PROD_DATABASE_UPDATE_WITH_2FA.sql
+RECENT_CHANGES.md
+SERVER_SCHEMA_UPDATES.md
+PROD_DATABASE_UPDATE_QUERIES.pdf
+
+
 
