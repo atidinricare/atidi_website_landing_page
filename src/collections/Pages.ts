@@ -333,7 +333,7 @@ export const Pages: CollectionConfig = {
               fields: [
                 { name: 'treatment', type: 'text', label: 'Treatment', required: true },
                 { name: 'indiaCost', type: 'text', label: 'Indicative Cost at Partner Clinics (INR)', required: true },
-                { name: 'usaCost', type: 'text', label: 'Approx. Cost in USA (USD)', required: true },
+                { name: 'usaCost', type: 'text', label: 'Approx. Cost in USA (USD)' },
                 { name: 'link', type: 'text', label: 'Treatment Link (Optional)' },
               ],
             },

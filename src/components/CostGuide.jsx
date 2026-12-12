@@ -6,20 +6,20 @@ import { ArrowRight } from 'lucide-react'
 import styles from './CostGuide.module.css'
 
 const DEFAULT_ROWS = [
-  { treatment: 'Single dental implant (implant + crown)', indiaCost: '₹25,000 – ₹60,000', usaCost: '$3,000 – $6,000', link: '' },
-  { treatment: 'All-on-4 dental implants (per arch)', indiaCost: '₹1,25,000 – ₹4,50,000', usaCost: '$15,000 – $30,000', link: '' },
-  { treatment: 'Full mouth dental implants (both arches)', indiaCost: '₹2,50,000 – ₹10,00,000+', usaCost: '$30,000 – $60,000+', link: '' },
-  { treatment: 'Root canal treatment (per tooth)', indiaCost: '₹3,500 – ₹10,000', usaCost: '$700 – $1,500', link: '' },
-  { treatment: 'Root canal + crown', indiaCost: '₹8,000 – ₹25,000', usaCost: '$1,700 – $3,500', link: '' },
-  { treatment: 'Dental crown — PFM / Zirconia / E-max', indiaCost: '₹4,000 – ₹8,000 / ₹10,000 – ₹20,000 / ₹14,000 – ₹25,000', usaCost: '$1,000 – $2,500', link: '' },
-  { treatment: 'Dental veneers (per tooth) — composite / porcelain', indiaCost: '₹5,000 – ₹10,000 / ₹12,000 – ₹30,000', usaCost: '$400 – $2,500', link: '' },
-  { treatment: 'Smile makeover (6–10 teeth)', indiaCost: '₹60,000 – ₹3,00,000', usaCost: '$8,000 – $25,000', link: '' },
-  { treatment: 'Clear aligners (full course)', indiaCost: '₹60,000 – ₹2,50,000', usaCost: '$2,500 – $6,000', link: '' },
-  { treatment: 'Invisalign (full course)', indiaCost: '₹1,50,000 – ₹4,00,000', usaCost: '$3,500 – $8,000', link: '' },
-  { treatment: 'Metal braces / ceramic braces', indiaCost: '₹25,000 – ₹45,000 / ₹40,000 – ₹70,000', usaCost: '$3,000 – $7,000', link: '' },
-  { treatment: 'Teeth whitening (in-clinic)', indiaCost: '₹6,000 – ₹20,000', usaCost: '$500 – $1,000', link: '' },
-  { treatment: 'Complete dentures (per set)', indiaCost: '₹15,000 – ₹50,000', usaCost: '$1,500 – $4,000', link: '' },
-  { treatment: 'Wisdom tooth extraction — simple / impacted', indiaCost: '₹2,000 – ₹5,000 / ₹5,000 – ₹15,000', usaCost: '$250 – $800', link: '' },
+  { treatment: 'Single dental implant (implant + crown)', indiaCost: '₹25,000 – ₹60,000', link: '' },
+  { treatment: 'All-on-4 dental implants (per arch)', indiaCost: '₹1,25,000 – ₹4,50,000', link: '' },
+  { treatment: 'Full mouth dental implants (both arches)', indiaCost: '₹2,50,000 – ₹10,00,000+', link: '' },
+  { treatment: 'Root canal treatment (per tooth)', indiaCost: '₹3,500 – ₹10,000', link: '' },
+  { treatment: 'Root canal + crown', indiaCost: '₹8,000 – ₹25,000', link: '' },
+  { treatment: 'Dental crown — PFM / Zirconia / E-max', indiaCost: '₹4,000 – ₹8,000 / ₹10,000 – ₹20,000 / ₹14,000 – ₹25,000', link: '' },
+  { treatment: 'Dental veneers (per tooth) — composite / porcelain', indiaCost: '₹5,000 – ₹10,000 / ₹12,000 – ₹30,000', link: '' },
+  { treatment: 'Smile makeover (6–10 teeth)', indiaCost: '₹60,000 – ₹3,00,000', link: '' },
+  { treatment: 'Clear aligners (full course)', indiaCost: '₹60,000 – ₹2,50,000', link: '' },
+  { treatment: 'Invisalign (full course)', indiaCost: '₹1,50,000 – ₹4,00,000', link: '' },
+  { treatment: 'Metal braces / ceramic braces', indiaCost: '₹25,000 – ₹45,000 / ₹40,000 – ₹70,000', link: '' },
+  { treatment: 'Teeth whitening (in-clinic)', indiaCost: '₹6,000 – ₹20,000', link: '' },
+  { treatment: 'Complete dentures (per set)', indiaCost: '₹15,000 – ₹50,000', link: '' },
+  { treatment: 'Wisdom tooth extraction — simple / impacted', indiaCost: '₹2,000 – ₹5,000 / ₹5,000 – ₹15,000', link: '' },
 ]
 
 const DEFAULT_NOTES = [
@@ -42,6 +42,7 @@ const CostGuide = ({ data }) => {
     data?.intro ||
     'Treatment at an Atidi partner dental clinic costs a fraction of US fees, for the same materials and implant brands. The ranges below show typical costs across our partner clinics. Your final quote depends on your X-rays, the materials you choose and how many teeth are treated, and you get it in writing before treatment starts.'
   const rows = Array.isArray(data?.rows) && data.rows.length > 0 ? data.rows : DEFAULT_ROWS
+  const hasUsaCost = rows.some((row) => Boolean(row?.usaCost && String(row.usaCost).trim()))
   const disclaimer =
     data?.disclaimer ||
     'Indicative ranges only. Prices vary slightly by city and clinic; US figures vary by state and insurance.'
@@ -78,7 +79,7 @@ const CostGuide = ({ data }) => {
               <tr>
                 <th>Treatment</th>
                 <th>Indicative cost at partner clinics (INR)</th>
-                <th>Approx. cost in USA (USD)</th>
+                {hasUsaCost && <th>Approx. cost in USA (USD)</th>}
               </tr>
             </thead>
             <tbody>
@@ -94,7 +95,7 @@ const CostGuide = ({ data }) => {
                     )}
                   </td>
                   <td className={styles.indiaCell}>{row.indiaCost}</td>
-                  <td className={styles.usaCell}>{row.usaCost}</td>
+                  {hasUsaCost && <td className={styles.usaCell}>{row.usaCost || ''}</td>}
                 </tr>
               ))}
             </tbody>

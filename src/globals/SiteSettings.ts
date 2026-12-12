@@ -261,7 +261,7 @@ export const SiteSettings: GlobalConfig = {
                       type: 'text',
                       label: 'Asset Base URL',
                       admin: {
-                        description: 'Public HTTPS CDN origin for media and static assets. Deployment CDN_URL overrides this value. CloudFront requires an explicit origin. Changing it requires a rebuild, static publication and restart.',
+                        description: 'Public HTTPS CDN origin for media and static assets. Deployment CDN_URL overrides this value. CloudFront requires an explicit origin. Changing it requires a server restart. IT must make the matching static files available at the new CDN.',
                         condition: (data) => data?.storageSettings?.s3?.enabled,
                         placeholder: 'https://your-bucket.s3.region.amazonaws.com',
                       },
@@ -280,7 +280,7 @@ export const SiteSettings: GlobalConfig = {
               type: 'group',
               label: ' ',
               admin: {
-                description: 'Configure CDN cache purging. Deployment environment values override these settings. Distribution/storage changes require a restart; changing the public CDN origin also requires a rebuild and static publication.',
+                description: 'Configure CDN cache purging. Deployment environment values override these settings. Distribution/storage changes require a restart; IT must make the matching static files available when changing the public CDN origin.',
               },
               fields: [
                 {

@@ -1,18 +1,13 @@
 version: '3.8'
 services:
   app:
-    build:
-      context: .
-      args:
-        S3_ENABLED: ${S3_ENABLED:-false}
-        CDN_PROVIDER: ${CDN_PROVIDER:-none}
-        CDN_URL: ${CDN_URL:-}
+    build: .
     ports:
       - "3000:3000"
     env_file: .env
     environment:
       - NODE_ENV=production
-      # Runtime credentials stay in .env; only public CDN settings enter the build.
+      # Storage and CDN credentials are configured in CMS Site Settings.
       # Site URL
       - SITE_URL=${SITE_URL:-https://dev1.atidinricare.com}
     restart: unless-stopped

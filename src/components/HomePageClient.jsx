@@ -12,8 +12,7 @@ import TreatmentDetail from './TreatmentDetail'
 import LocationDetail from './LocationDetail'
 import TrustBanner from './TrustBanner'
 import Treatments from './Treatments'
-// Temporarily hidden from homepage UI until ready to publish:
-// import CostGuide from './CostGuide'
+import CostGuide from './CostGuide'
 import HowItWorks from './HowItWorks'
 import Locations from './Locations'
 import WhyAtidiClinics from './WhyAtidiClinics'
@@ -163,8 +162,8 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         onSelectTreatment={handleSelectTreatment}
       />
 
-      {/* COST GUIDE (temporarily hidden on UI) */}
-      {/* <CostGuide data={costGuide} /> */}
+      {/* COST GUIDE */}
+      <CostGuide data={costGuide} />
 
       {/* HOW IT WORKS */}
       <HowItWorks data={howItWorks} />
