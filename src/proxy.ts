@@ -30,9 +30,8 @@ export function proxy(request: NextRequest) {
 
   let assetPath: string
   if (pathname.startsWith('/_next/static/')) {
-    // Development chunks change on every edit and must stay on the dev server.
-    if (process.env.NODE_ENV !== 'production') return NextResponse.next()
-    assetPath = pathname
+    // Serve build-specific Next.js chunks directly from the app server instead of S3/CloudFront.
+    return NextResponse.next()
   } else if (publicFiles.has(publicPath)) {
     assetPath = `/assets${pathname}`
   } else if (pathname.startsWith('/assets/') && publicFiles.has(publicPath.slice('/assets'.length))) {
@@ -53,5 +52,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api(?:/|$)|admin(?:/|$)|secure-admin-setup(?:/|$)|_next/(?:image|webpack-hmr)).*)'],
+  matcher: ['/((?!api(?:/|$)|admin(?:/|$)|secure-admin-setup(?:/|$)|_next/(?:static|image|webpack-hmr)).*)'],
 }
