@@ -1,21 +1,56 @@
 'use client'
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { ArrowUpRight, Plus, Minus } from 'lucide-react';
 import styles from './Treatments.module.css';
 
-const INITIAL_COUNT = 20;
+const INITIAL_COUNT = 16;
 const LOAD_MORE_COUNT = 4;
 
-const Treatments = ({ treatments, treatmentsHeader, onSelectTreatment }) => {
+const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) => {
   const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
+  const sectionRef = useRef(null);
+  const loadMoreRef = useRef(null);
+  const shouldScrollOnCollapseRef = useRef(false);
 
   const visibleTreatments = treatments.slice(0, visibleCount);
   const hasMore = visibleCount < treatments.length;
-  const remaining = treatments.length - visibleCount;
+  const isExpanded = visibleCount > INITIAL_COUNT;
+  const remaining = Math.max(treatments.length - visibleCount, 0);
+  const batchStart = Math.max(INITIAL_COUNT, visibleCount - LOAD_MORE_COUNT);
 
   const handleLoadMore = () => {
     setVisibleCount(prev => Math.min(prev + LOAD_MORE_COUNT, treatments.length));
+  };
+
+  const handleShowLess = () => {
+    shouldScrollOnCollapseRef.current = true;
+    setVisibleCount(INITIAL_COUNT);
+  };
+
+  const handleExitComplete = () => {
+    if (!shouldScrollOnCollapseRef.current) return;
+    shouldScrollOnCollapseRef.current = false;
+
+    requestAnimationFrame(() => {
+      if (!loadMoreRef.current) return;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const buttonRect = loadMoreRef.current.getBoundingClientRect();
+      const buttonBottom = window.scrollY + buttonRect.bottom;
+      const sectionTop = sectionRef.current
+        ? window.scrollY + sectionRef.current.getBoundingClientRect().top
+        : 0;
+      const bottomPadding = 100;
+      const targetY = Math.max(
+        sectionTop - 80,
+        buttonBottom - window.innerHeight + bottomPadding,
+      );
+
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    });
   };
 
   const labelText = treatmentsHeader?.eyebrow || 'Treatments';
@@ -87,7 +122,7 @@ const Treatments = ({ treatments, treatmentsHeader, onSelectTreatment }) => {
   };
 
   return (
-    <section className={styles.section} id="treatments">
+    <section ref={sectionRef} className={styles.section} id="treatments">
       <div className={styles.bg} />
       <div className={styles.bgGradient} />
 
@@ -136,16 +171,21 @@ const Treatments = ({ treatments, treatmentsHeader, onSelectTreatment }) => {
 
         {/* Cards Grid */}
         <div className={styles.grid}>
-          <AnimatePresence>
+          <AnimatePresence onExitComplete={handleExitComplete}>
             {visibleTreatments.map((treatment, index) => (
               <motion.article
                 key={treatment.id}
                 className={styles.card}
                 onClick={() => onSelectTreatment(treatment)}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: index < INITIAL_COUNT ? 40 : 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5, delay: index < INITIAL_COUNT ? index * 0.1 : (index - visibleCount + LOAD_MORE_COUNT) * 0.1 }}
+                exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
+                transition={{
+                  duration: index < INITIAL_COUNT ? 0.5 : 0.4,
+                  delay: index < INITIAL_COUNT
+                    ? Math.min(index * 0.04, 0.5)
+                    : Math.max(0, index - batchStart) * 0.06,
+                }}
               >
                 <div className={styles.cardInner}>
                   <div className={styles.cardTop}>
@@ -179,33 +219,38 @@ const Treatments = ({ treatments, treatmentsHeader, onSelectTreatment }) => {
           </AnimatePresence>
         </div>
 
-        {/* Load More Button */}
-        {hasMore && (
+        {/* Load More / Show Less Buttons */}
+        {(hasMore || isExpanded) && (
           <motion.div
+            ref={loadMoreRef}
             className={styles.loadMoreWrapper}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
           >
-            <button className={styles.loadMoreBtn} onClick={handleLoadMore}>
-              <Plus size={18} />
-              <span>Load More Treatments</span>
-              <span className={styles.loadMoreCount}>{remaining}</span>
-            </button>
+            {hasMore ? (
+              <button
+                type="button"
+                className={styles.loadMoreBtn}
+                onClick={handleLoadMore}
+              >
+                <Plus size={18} />
+                <span>Load More Treatments</span>
+                <span className={styles.loadMoreCount}>{remaining}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={`${styles.loadMoreBtn} ${styles.showLessBtn}`}
+                onClick={handleShowLess}
+              >
+                <Minus size={18} />
+                <span>Show Less Treatments</span>
+              </button>
+            )}
           </motion.div>
         )}
       </div>
-
-      {/* Background text */}
-      <motion.span
-        className={styles.bgText}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 0.02 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.5 }}
-      >
-        CARE
-      </motion.span>
     </section>
   );
 };
