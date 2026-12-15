@@ -344,6 +344,8 @@
 .loadMoreWrapper {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   margin-top: 3rem;
 }
 
@@ -378,6 +380,10 @@
   transform: rotate(90deg);
 }
 
+.showLessBtn:hover svg {
+  transform: scale(1.1);
+}
+
 .loadMoreCount {
   display: inline-flex;
   align-items: center;
@@ -396,25 +402,6 @@
 .loadMoreBtn:hover .loadMoreCount {
   background: var(--terracotta);
   color: var(--section-text);
-}
-
-/* ============================================
-   BACKGROUND TEXT
-   ============================================ */
-
-.bgText {
-  position: absolute;
-  bottom: -8%;
-  left: -3%;
-  font-family: var(--font-display);
-  font-size: clamp(12rem, 25vw, 20rem);
-  font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: var(--section-text);
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
 }
 
 /* ============================================
@@ -483,11 +470,6 @@
 
   .cardTitle {
     font-size: 1.25rem;
-  }
-
-  .bgText {
-    font-size: 18vw;
-    bottom: -5%;
   }
 }
 
@@ -578,10 +560,6 @@
   .loadMoreBtn {
     padding: 0.875rem 1.5rem;
     font-size: 0.85rem;
-  }
-
-  .bgText {
-    display: none;
   }
 }
 

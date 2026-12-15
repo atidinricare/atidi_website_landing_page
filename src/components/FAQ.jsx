@@ -1,8 +1,10 @@
 'use client'
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Plus, Minus } from 'lucide-react';
 import styles from './FAQ.module.css';
+
+const INITIAL_COUNT = 5;
 
 const fallbackFaqs = [
   {
@@ -64,9 +66,52 @@ const fallbackFaqs = [
   },
 ];
 
+const formatNumber = (num) => String(num).padStart(2, '0');
+
 const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
   const [expandedIndex, setExpandedIndex] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+  const sectionRef = useRef(null);
+  const loadMoreRef = useRef(null);
+  const shouldScrollOnCollapseRef = useRef(false);
+
   const activeFaqs = faqsProp && faqsProp.length > 0 ? faqsProp : fallbackFaqs;
+  const visibleFaqs = showAll ? activeFaqs : activeFaqs.slice(0, INITIAL_COUNT);
+  const hasMore = activeFaqs.length > INITIAL_COUNT;
+  const remaining = Math.max(activeFaqs.length - INITIAL_COUNT, 0);
+
+  const handleToggleShowAll = () => {
+    if (showAll) {
+      shouldScrollOnCollapseRef.current = true;
+      setExpandedIndex((prev) => (prev >= INITIAL_COUNT ? 0 : prev));
+    }
+    setShowAll((prev) => !prev);
+  };
+
+  const handleExitComplete = () => {
+    if (!shouldScrollOnCollapseRef.current) return;
+    shouldScrollOnCollapseRef.current = false;
+
+    requestAnimationFrame(() => {
+      if (!loadMoreRef.current) return;
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const buttonRect = loadMoreRef.current.getBoundingClientRect();
+      const buttonBottom = window.scrollY + buttonRect.bottom;
+      const sectionTop = sectionRef.current
+        ? window.scrollY + sectionRef.current.getBoundingClientRect().top
+        : 0;
+      const bottomPadding = 100;
+      const targetY = Math.max(
+        sectionTop - 80,
+        buttonBottom - window.innerHeight + bottomPadding,
+      );
+
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    });
+  };
 
   const eyebrow = faqBlock?.eyebrow || 'FAQ';
   const subtitle = faqBlock?.subheading || 'Everything you need to know about your dental journey with us';
@@ -101,7 +146,7 @@ const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
   const bannerSubtitle = faqBlock?.bannerSubtitle || 'From consultation to return, our Care Manager will coordinate your entire dental journey so you can focus on what matters.';
 
   return (
-    <section className={styles.section} id="faq">
+    <section ref={sectionRef} className={styles.section} id="faq">
       <div className={styles.bg} />
       <div className={styles.bgGradient} />
 
@@ -140,67 +185,105 @@ const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
               {subtitle}
             </p>
             <div className={styles.counter}>
-              <span className={styles.counterCurrent}>0{expandedIndex + 1}</span>
+              <span className={styles.counterCurrent}>{formatNumber(expandedIndex + 1)}</span>
               <span className={styles.counterDivider}>/</span>
-              <span className={styles.counterTotal}>0{activeFaqs.length}</span>
+              <span className={styles.counterTotal}>{formatNumber(activeFaqs.length)}</span>
             </div>
           </motion.div>
         </div>
 
         {/* FAQ Items */}
         <div className={styles.faqList}>
-          {activeFaqs.map((faq, index) => (
-            <motion.div
-              key={index}
-              className={`${styles.item} ${expandedIndex === index ? styles.active : ''}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-            >
-              <button
-                className={styles.question}
-                onClick={() => setExpandedIndex(expandedIndex === index ? -1 : index)}
-                aria-expanded={expandedIndex === index}
+          <AnimatePresence initial={false} onExitComplete={handleExitComplete}>
+            {visibleFaqs.map((faq, index) => (
+              <motion.div
+                key={faq.question || index}
+                className={`${styles.item} ${expandedIndex === index ? styles.active : ''}`}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
+                transition={{
+                  duration: 0.4,
+                  delay: index < INITIAL_COUNT
+                    ? index * 0.06
+                    : Math.min((index - INITIAL_COUNT) * 0.04, 0.3),
+                }}
               >
-                <span className={styles.questionNum}>0{index + 1}</span>
-                <span className={styles.questionText}>{faq.question}</span>
-                <span className={styles.questionIcon}>
-                  <ArrowUpRight size={18} />
-                </span>
-              </button>
+                <button
+                  className={styles.question}
+                  onClick={() => setExpandedIndex(expandedIndex === index ? -1 : index)}
+                  aria-expanded={expandedIndex === index}
+                >
+                  <span className={styles.questionNum}>{formatNumber(index + 1)}</span>
+                  <span className={styles.questionText}>{faq.question}</span>
+                  <span className={styles.questionIcon}>
+                    <ArrowUpRight size={18} />
+                  </span>
+                </button>
 
-              <AnimatePresence>
-                {expandedIndex === index && (
-                  <motion.div
-                    className={styles.answer}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-                  >
-                    <div className={styles.answerInner}>
-                      {faq.answer.map((point, i) => (
-                        <motion.div
-                          key={i}
-                          className={styles.answerPoint}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: i * 0.08 }}
-                        >
-                          <span className={styles.pointMarker} />
-                          <span>{point}</span>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                <AnimatePresence>
+                  {expandedIndex === index && (
+                    <motion.div
+                      className={styles.answer}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+                    >
+                      <div className={styles.answerInner}>
+                        {faq.answer.map((point, i) => (
+                          <motion.div
+                            key={i}
+                            className={styles.answerPoint}
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: i * 0.08 }}
+                          >
+                            <span className={styles.pointMarker} />
+                            <span>{point}</span>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
-              <div className={styles.itemLine} />
-            </motion.div>
-          ))}
+                <div className={styles.itemLine} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
+
+        {/* Load More / Show Less Toggle Button */}
+        {hasMore && (
+          <motion.div
+            ref={loadMoreRef}
+            className={styles.loadMoreWrapper}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <button
+              type="button"
+              className={`${styles.loadMoreBtn} ${showAll ? styles.showLessBtn : ''}`}
+              onClick={handleToggleShowAll}
+              aria-expanded={showAll}
+            >
+              {showAll ? (
+                <>
+                  <Minus size={18} />
+                  <span>Show Less FAQs</span>
+                </>
+              ) : (
+                <>
+                  <Plus size={18} />
+                  <span>Load More FAQs</span>
+                  <span className={styles.loadMoreCount}>{remaining}</span>
+                </>
+              )}
+            </button>
+          </motion.div>
+        )}
 
         {/* Banner */}
         <motion.div
