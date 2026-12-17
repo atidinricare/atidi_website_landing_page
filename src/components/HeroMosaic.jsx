@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Calendar, ArrowUpRight } from 'lucide-react'
 import { getImageUrl } from '@/lib/image-url'
 import { getStaticAssetUrl } from '@/lib/static-asset-url'
@@ -17,7 +17,7 @@ const MOSAIC_TILES = [
     id: 'tile-2',
     areaClass: 'hero-mosaic-tile-2',
     image: '/hero-mosaic-2.png',
-    video: '/videos/3761533-uhd_3840_2160_25fps.mp4',
+    video: '/videos/5356608-uhd_2160_3840_25fps.mp4',
     alt: 'Atidi NRI Care — consultation',
   },
   {
@@ -31,7 +31,7 @@ const MOSAIC_TILES = [
     id: 'tile-4',
     areaClass: 'hero-mosaic-tile-4',
     image: '/hero-mosaic-4.png',
-    video: '/videos/3761533-uhd_3840_2160_25fps.mp4',
+    video: '/videos/5356608-uhd_2160_3840_25fps.mp4',
     alt: 'Atidi NRI Care — modern dental clinic',
   },
   {
@@ -52,7 +52,7 @@ const MOSAIC_TILES = [
     id: 'tile-7',
     areaClass: 'hero-mosaic-tile-7',
     image: '/hero-mosaic-7.png',
-    video: '/videos/3761533-uhd_3840_2160_25fps.mp4',
+    video: '/videos/5356056-uhd_2160_3840_25fps.mp4',
     alt: 'Atidi NRI Care — patient care',
   },
   {
@@ -64,58 +64,189 @@ const MOSAIC_TILES = [
   },
 ]
 
-const MosaicTile = ({ tile }) => {
+const MosaicTile = ({
+  tile,
+  index,
+  isVisible,
+  isActive,
+  hasAnyActive,
+  onActivate,
+  onDeactivate,
+  onToggle,
+}) => {
   const videoRef = useRef(null)
-  const [isHovering, setIsHovering] = useState(false)
+  const [isReady, setIsReady] = useState(false)
+  const [shouldLoad, setShouldLoad] = useState(false)
 
-  const handleMouseEnter = () => {
-    setIsHovering(true)
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {})
-    }
-  }
+  // Stagger video loading so the browser doesn't open 8 large streams at once
+  useEffect(() => {
+    if (!isVisible) return
+    const timer = setTimeout(() => setShouldLoad(true), index * 350)
+    return () => clearTimeout(timer)
+  }, [index, isVisible])
 
-  const handleMouseLeave = () => {
-    setIsHovering(false)
-    if (videoRef.current) {
-      videoRef.current.pause()
+  const shouldPlay = isVisible && shouldLoad && (!hasAnyActive || isActive)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    if (!shouldPlay) {
+      if (!video.paused) video.pause()
+      return
     }
-  }
+
+    video.defaultMuted = true
+    video.muted = true
+    if (video.paused) {
+      video.play().catch(() => {})
+    }
+  }, [shouldPlay])
 
   return (
     <div
-      className={`hero-mosaic-tile ${tile.areaClass}`}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      className={`hero-mosaic-tile ${tile.areaClass}${isActive ? ' is-active' : ''}`}
+      onMouseEnter={() => {
+        setShouldLoad(true)
+        onActivate(tile.id)
+      }}
+      onMouseLeave={onDeactivate}
+      onClick={() => {
+        setShouldLoad(true)
+        onToggle(tile.id)
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={tile.alt}
+      aria-pressed={isActive}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          setShouldLoad(true)
+          onToggle(tile.id)
+        }
+      }}
     >
-      <img
-        className="hero-mosaic-img"
-        src={getImageUrl(tile.image)}
-        alt={tile.alt}
-        loading="eager"
-      />
-      <video
-        ref={videoRef}
-        className={`hero-mosaic-video${isHovering ? ' is-playing' : ''}`}
-        src={getStaticAssetUrl(tile.video)}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-      />
+      {tile.image && (
+        <img
+          className="hero-mosaic-img"
+          src={tile.image}
+          alt={tile.alt}
+          loading="eager"
+        />
+      )}
+      {tile.video && shouldLoad && (
+        <video
+          ref={videoRef}
+          className={`hero-mosaic-video${isReady ? ' is-playing' : ''}`}
+          src={tile.video}
+          poster={tile.image || undefined}
+          autoPlay
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          preload="auto"
+          onPlaying={() => setIsReady(true)}
+          onCanPlay={() => {
+            const v = videoRef.current
+            if (v && shouldPlay && v.paused) {
+              v.defaultMuted = true
+              v.muted = true
+              v.play().catch(() => {})
+            }
+          }}
+        />
+      )}
     </div>
   )
 }
 
-const HeroMosaic = ({ floatingCta } = {}) => {
+const resolveMediaSrc = (mediaField, fallbackUrl, isVideo = false) => {
+  if (mediaField && typeof mediaField === 'object' && mediaField.url) {
+    return getImageUrl(mediaField)
+  }
+  if (typeof mediaField === 'string' && mediaField.trim()) {
+    return isVideo ? getStaticAssetUrl(mediaField) : getImageUrl(mediaField)
+  }
+  if (typeof fallbackUrl === 'string' && fallbackUrl.trim()) {
+    return isVideo ? getStaticAssetUrl(fallbackUrl) : getImageUrl(fallbackUrl)
+  }
+  return ''
+}
+
+const HeroMosaic = ({ floatingCta, mosaicTiles } = {}) => {
+  const containerRef = useRef(null)
+  const [activeTileId, setActiveTileId] = useState(null)
+  const [isVisible, setIsVisible] = useState(true)
   const ctaLabel = floatingCta?.label || 'Book an Appointment'
   const ctaLink = floatingCta?.link || 'https://app.atidinricare.com/'
 
+  const tiles =
+    Array.isArray(mosaicTiles) && mosaicTiles.length > 0
+      ? mosaicTiles.slice(0, 8).map((item, idx) => ({
+          id: item.id || `cms-tile-${idx + 1}`,
+          areaClass: `hero-mosaic-tile-${idx + 1}`,
+          image: resolveMediaSrc(item.image, item.imageUrl, false),
+          video: resolveMediaSrc(item.video, item.videoUrl, true),
+          alt: item.alt || `Atidi NRI Care — tile ${idx + 1}`,
+        }))
+      : MOSAIC_TILES.map((item) => ({
+          ...item,
+          image: getImageUrl(item.image),
+          video: getStaticAssetUrl(item.video),
+        }))
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting && document.visibilityState === 'visible')
+      },
+      { threshold: 0.1 }
+    )
+    observer.observe(el)
+
+    const handleVisibility = () => {
+      if (document.visibilityState !== 'visible') {
+        setIsVisible(false)
+      } else {
+        setIsVisible(true)
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
+  }, [])
+
+  const handleToggle = (id) => {
+    setActiveTileId((prev) => (prev === id ? null : id))
+  }
+
   return (
     <>
-      <div className="hero-collage-wrap hero-mosaic-grid">
-        {MOSAIC_TILES.map((tile) => (
-          <MosaicTile key={tile.id} tile={tile} />
+      <div
+        ref={containerRef}
+        className={`hero-collage-wrap hero-mosaic-grid${activeTileId ? ' has-active-tile' : ''}`}
+      >
+        {tiles.map((tile, index) => (
+          <MosaicTile
+            key={tile.id}
+            tile={tile}
+            index={index}
+            isVisible={isVisible}
+            isActive={activeTileId === tile.id}
+            hasAnyActive={Boolean(activeTileId)}
+            onActivate={setActiveTileId}
+            onDeactivate={() => setActiveTileId(null)}
+            onToggle={handleToggle}
+          />
         ))}
         <div className="hero-mosaic-logo">
           <img

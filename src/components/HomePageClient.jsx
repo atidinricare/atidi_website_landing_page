@@ -122,21 +122,27 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
             </button>
           </motion.div>
 
-          <motion.div
-            className="hero-stats"
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.25 }}
-          >
+          <div className="hero-stats">
             {heroStats.map((stat, index) => (
-              <div key={index} className="hero-stat">
+              <motion.div
+                key={index}
+                className="hero-stat"
+                initial={{ opacity: 0, x: -18 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  duration: 0.45,
+                  delay: 0.25 + index * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={{ x: 6 }}
+              >
                 <span className="hero-stat-value">
                   {stat.prefix}{stat.value}{stat.suffix}
                 </span>
                 <span className="hero-stat-label">{stat.label}</span>
-              </div>
+              </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         <div className="hero-right">
@@ -144,11 +150,8 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
             backgroundImage={heroContent?.backgroundImage}
             backgroundImageAlt={heroContent?.backgroundImageAlt}
             floatingCta={heroContent?.floatingCta}
+            mosaicTiles={heroContent?.mosaicTiles}
           />
-          <div className="hero-scroll">
-            <span>Scroll</span>
-            <div className="hero-scroll-line" />
-          </div>
         </div>
       </section>
 
