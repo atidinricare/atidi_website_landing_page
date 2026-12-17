@@ -2,6 +2,10 @@
 
 ## 2026-12-17
 
+### 04:08 PM — Registered Payload Migration for Hero Mosaic Tiles (`prodMigrations`)
+- **Files:** `src/migrations/20261217_hero_mosaic_tiles.ts`, `src/migrations/index.ts`
+- Added and registered the idempotent Payload migration `20261217_hero_mosaic_tiles` so Jenkins/Docker deployments automatically create `pages_blocks_hero_mosaic_tiles` and `_pages_v_blocks_hero_mosaic_tiles` on startup via `prodMigrations`.
+
 ### 03:36 PM — Documented Database Schema Changes
 - **File:** `schema update.md`
 - Created `schema update.md` documenting the new `pages_blocks_hero_mosaic_tiles` and `_pages_v_blocks_hero_mosaic_tiles` tables (columns, foreign keys, indexes, and idempotent SQL script) along with the local `admin_totp` schema initialization.
