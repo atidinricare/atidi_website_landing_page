@@ -1,5 +1,45 @@
 # Recent Changes
 
+## 2026-12-18
+
+### 05:30 PM — Added "Explore More Locations" After 3 Cards for India & USA
+- **Files:** `src/components/Locations.jsx`, `src/components/Locations.module.css`
+- Updated both **India** and **USA** location tabs to show `3` location cards initially (`INITIAL_COUNT = 3`) with an **Explore More Locations** button loading `3` more per click and a **Show Less** button to collapse back.
+- Adjusted desktop `.grid` to `repeat(3, 1fr)` so 3 cards form a clean full row on desktop while staying responsive on tablet (`2` cols) and mobile (`1` col), with wrapping button layout in `.loadMoreWrapper`.
+
+### 04:30 PM — Added 20-Word Truncation & "View More / View Less" to Cost Guide Notes
+- **Files:** `src/components/CostGuide.jsx`, `src/components/CostGuide.module.css`
+- Truncated each Cost Guide note card paragraph after `20` words with an independent **View More / View Less** pill button, styled responsively for desktop, tablet, and mobile views.
+
+### 03:39 PM — Cost Guide Table "See More" (+4) & "Hide" Toggle
+- **Files:** `src/components/CostGuide.jsx`, `src/components/CostGuide.module.css`
+- Updated the Cost Guide pricing table to show `2` treatment price rows initially across desktop, tablet, and mobile.
+- Added a **See More** button that loads `4` additional rows per click and a **Hide** button that collapses the table back to `2` rows, styled responsively for desktop, tablet, and mobile views.
+
+### 03:23 PM — Made Cost Guide Table Fit Mobile & Tablet Without Horizontal Scroll
+- **File:** `src/components/CostGuide.module.css`
+- Removed the `min-width: 640px` horizontal scroll constraint on tablet (`≤ 1024px`) and mobile (`≤ 768px` / `≤ 480px`) by switching to `min-width: 0; table-layout: fixed; overflow-x: hidden;` with clean word wrapping and compact responsive font sizes/padding.
+
+### 12:55 PM — Desktop Treatments "Load More" After 3 Rows
+- **File:** `src/components/Treatments.jsx`
+- Updated desktop (`> 1200px`, 4 columns) initial visible treatments from `16` (4 rows) to `12` (**3 rows**), loading `4` more per click.
+
+### 11:27 AM — Responsive Treatments "Load More" Counts (Desktop, Tablet & Mobile)
+- **File:** `src/components/Treatments.jsx`
+- Adjusted initial visible treatments and load-more step by viewport:
+  - **Desktop (`> 1200px`, 4 columns):** 16 initially (4 rows), loads 4 more per click.
+  - **Tablet (`769px – 1200px`, 2 columns):** 4 initially (2 rows), loads 4 more per click.
+  - **Mobile (`≤ 768px`, 1 column):** 3 initially (3 rows), loads 3 more per click.
+- Updated Framer Motion card entrance/stagger thresholds to use the responsive `config.initial` value.
+
+### 10:55 AM — Fixed `localPath.trim is not a function` for Uploaded Hero Mosaic Media
+- **File:** `src/components/HeroMosaic.jsx`
+- Updated `resolveMediaSrc` to pass `mediaField.url` (string) instead of the raw Media object to `getStaticAssetUrl` / `getImageUrl`.
+
+### 10:52 AM — Wired `mosaicTiles` from `HomePage` Server Component
+- **File:** `src/app/(frontend)/page.tsx`
+- Passed `heroBlock.mosaicTiles` through `heroContent` so uploaded/edited Hero Mosaic Tiles from Payload CMS Admin render on the homepage.
+
 ## 2026-12-17
 
 ### 04:08 PM — Registered Payload Migration for Hero Mosaic Tiles (`prodMigrations`)
