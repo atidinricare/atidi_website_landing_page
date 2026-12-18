@@ -1,11 +1,11 @@
 'use client'
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, ArrowUpRight, Plane, Stethoscope, Plus } from 'lucide-react';
+import { MapPin, ArrowUpRight, Plane, Stethoscope, Plus, Minus } from 'lucide-react';
 import styles from './Locations.module.css';
 
-const INITIAL_COUNT = 4;
-const LOAD_MORE_COUNT = 4;
+const INITIAL_COUNT = 3;
+const LOAD_MORE_COUNT = 3;
 
 // Default state group order when not configured in CMS
 const DEFAULT_STATE_ORDER = ['Andhra Pradesh', 'Telangana', 'Karnataka', 'Tamil Nadu'];
@@ -32,8 +32,9 @@ const groupByState = (locations, stateOrder = DEFAULT_STATE_ORDER) => {
   }));
 };
 
-const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocation }) => {
+const Locations = ({ indiaLocations = [], usLocations = [], locationsHeader, onSelectLocation }) => {
   const [activeTab, setActiveTab] = useState('india');
+  const [indiaVisibleCount, setIndiaVisibleCount] = useState(INITIAL_COUNT);
   const [usaVisibleCount, setUsaVisibleCount] = useState(INITIAL_COUNT);
 
   const rawStateOrder = locationsHeader?.stateOrder || locationsHeader?.state_order || '';
@@ -41,14 +42,51 @@ const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocat
     ? rawStateOrder.split(',').map((s) => s.trim()).filter(Boolean)
     : DEFAULT_STATE_ORDER;
 
-  const indiaGrouped = groupByState(indiaLocations, parsedStateOrder.length > 0 ? parsedStateOrder : DEFAULT_STATE_ORDER);
+  const indiaGroupedAll = groupByState(
+    indiaLocations,
+    parsedStateOrder.length > 0 ? parsedStateOrder : DEFAULT_STATE_ORDER
+  );
+
+  // Slice India locations across ordered state groups up to indiaVisibleCount
+  let remainingBudget = indiaVisibleCount;
+  const indiaGrouped = [];
+  for (const group of indiaGroupedAll) {
+    if (remainingBudget <= 0) break;
+    const slice = group.locations.slice(0, remainingBudget);
+    if (slice.length > 0) {
+      indiaGrouped.push({
+        state: group.state,
+        totalCount: group.locations.length,
+        locations: slice,
+      });
+      remainingBudget -= slice.length;
+    }
+  }
+
+  const indiaTotal = indiaLocations.length;
+  const indiaHasMore = indiaVisibleCount < indiaTotal;
+  const indiaIsExpanded = indiaVisibleCount > INITIAL_COUNT;
+  const indiaRemaining = Math.max(indiaTotal - indiaVisibleCount, 0);
 
   const usaLocations = usLocations.slice(0, usaVisibleCount);
   const usaHasMore = usaVisibleCount < usLocations.length;
-  const usaRemaining = usLocations.length - usaVisibleCount;
+  const usaIsExpanded = usaVisibleCount > INITIAL_COUNT;
+  const usaRemaining = Math.max(usLocations.length - usaVisibleCount, 0);
 
-  const handleLoadMore = () => {
+  const handleLoadMoreIndia = () => {
+    setIndiaVisibleCount(prev => Math.min(prev + LOAD_MORE_COUNT, indiaTotal));
+  };
+
+  const handleShowLessIndia = () => {
+    setIndiaVisibleCount(INITIAL_COUNT);
+  };
+
+  const handleLoadMoreUsa = () => {
     setUsaVisibleCount(prev => Math.min(prev + LOAD_MORE_COUNT, usLocations.length));
+  };
+
+  const handleShowLessUsa = () => {
+    setUsaVisibleCount(INITIAL_COUNT);
   };
 
   const handleTabChange = (tab) => {
@@ -242,7 +280,7 @@ const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocat
                   >
                     <MapPin size={16} className={styles.stateIcon} />
                     <h3 className={styles.stateName}>{group.state}</h3>
-                    <span className={styles.stateCount}>{group.locations.length} {group.locations.length === 1 ? 'city' : 'cities'}</span>
+                    <span className={styles.stateCount}>{group.totalCount} {group.totalCount === 1 ? 'city' : 'cities'}</span>
                   </motion.div>
 
                   <div className={styles.grid}>
@@ -330,19 +368,58 @@ const Locations = ({ indiaLocations, usLocations, locationsHeader, onSelectLocat
           )}
         </AnimatePresence>
 
-        {/* Load More Button - USA only */}
-        {activeTab === 'usa' && usaHasMore && (
+        {/* Explore More / Show Less Buttons - India & USA */}
+        {activeTab === 'india' && (indiaHasMore || indiaIsExpanded) && (
           <motion.div
             className={styles.loadMoreWrapper}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.4 }}
           >
-            <button className={styles.loadMoreBtn} onClick={handleLoadMore}>
-              <Plus size={18} />
-              <span>Load More Locations</span>
-              <span className={styles.loadMoreCount}>{usaRemaining}</span>
-            </button>
+            {indiaHasMore && (
+              <button type="button" className={styles.loadMoreBtn} onClick={handleLoadMoreIndia}>
+                <Plus size={18} />
+                <span>Explore More Locations</span>
+                <span className={styles.loadMoreCount}>{indiaRemaining}</span>
+              </button>
+            )}
+            {indiaIsExpanded && (
+              <button
+                type="button"
+                className={`${styles.loadMoreBtn} ${styles.showLessBtn}`}
+                onClick={handleShowLessIndia}
+              >
+                <Minus size={18} />
+                <span>Show Less</span>
+              </button>
+            )}
+          </motion.div>
+        )}
+
+        {activeTab === 'usa' && (usaHasMore || usaIsExpanded) && (
+          <motion.div
+            className={styles.loadMoreWrapper}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4 }}
+          >
+            {usaHasMore && (
+              <button type="button" className={styles.loadMoreBtn} onClick={handleLoadMoreUsa}>
+                <Plus size={18} />
+                <span>Explore More Locations</span>
+                <span className={styles.loadMoreCount}>{usaRemaining}</span>
+              </button>
+            )}
+            {usaIsExpanded && (
+              <button
+                type="button"
+                className={`${styles.loadMoreBtn} ${styles.showLessBtn}`}
+                onClick={handleShowLessUsa}
+              >
+                <Minus size={18} />
+                <span>Show Less</span>
+              </button>
+            )}
           </motion.div>
         )}
       </div>
