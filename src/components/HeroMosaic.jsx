@@ -164,8 +164,8 @@ const MosaicTile = ({
 }
 
 const resolveMediaSrc = (mediaField, fallbackUrl, isVideo = false) => {
-  if (mediaField && typeof mediaField === 'object' && mediaField.url) {
-    return getImageUrl(mediaField)
+  if (mediaField && typeof mediaField === 'object' && typeof mediaField.url === 'string' && mediaField.url.trim()) {
+    return isVideo ? getStaticAssetUrl(mediaField.url) : getImageUrl(mediaField.url)
   }
   if (typeof mediaField === 'string' && mediaField.trim()) {
     return isVideo ? getStaticAssetUrl(mediaField) : getImageUrl(mediaField)
