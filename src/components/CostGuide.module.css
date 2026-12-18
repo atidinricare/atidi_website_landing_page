@@ -117,6 +117,62 @@
   color: #5b635f;
 }
 
+.tableActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.seeMoreBtn,
+.hideBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.seeMoreBtn {
+  background: #1a241f;
+  color: #ffffff;
+  border: 1px solid #1a241f;
+}
+
+.seeMoreBtn:hover {
+  background: var(--terracotta, #c46b48);
+  border-color: var(--terracotta, #c46b48);
+  transform: translateY(-1px);
+}
+
+.remainingBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.hideBtn {
+  background: #ffffff;
+  color: #1a241f;
+  border: 1px solid rgba(30, 36, 33, 0.22);
+}
+
+.hideBtn:hover {
+  border-color: var(--terracotta, #c46b48);
+  color: var(--terracotta, #c46b48);
+  transform: translateY(-1px);
+}
+
 .disclaimer {
   margin: 0.9rem 0 0;
   font-family: var(--font-body);
@@ -156,6 +212,29 @@
   margin: 0;
 }
 
+.noteToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(196, 107, 72, 0.35);
+  border-radius: 999px;
+  background: rgba(196, 107, 72, 0.06);
+  color: var(--terracotta, #c46b48);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.noteToggleBtn:hover {
+  background: var(--terracotta, #c46b48);
+  border-color: var(--terracotta, #c46b48);
+  color: #ffffff;
+}
+
 .ctaWrap {
   margin-top: 2.5rem;
   display: flex;
@@ -182,12 +261,92 @@
   opacity: 0.95;
 }
 
+@media (max-width: 1024px) {
+  .tableWrap {
+    overflow-x: hidden;
+  }
+
+  .table {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .table th,
+  .table td {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  .table th {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .table td {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.86rem;
+  }
+}
+
 @media (max-width: 768px) {
   .section {
     padding: 4rem 0;
   }
 
+  .container {
+    padding: 0 4%;
+  }
+
+  .table th {
+    padding: 0.7rem 0.6rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.01em;
+  }
+
+  .table td {
+    padding: 0.68rem 0.6rem;
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .seeMoreBtn,
+  .hideBtn {
+    padding: 0.58rem 1.05rem;
+    font-size: 0.8rem;
+  }
+
   .notesGrid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .noteCard {
+    padding: 1.15rem;
+  }
+
+  .noteTitle {
+    font-size: 1.1rem;
+  }
+
+  .noteBody {
+    font-size: 0.88rem;
+  }
+
+  .noteToggleBtn {
+    font-size: 0.78rem;
+    padding: 0.32rem 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .table th {
+    padding: 0.6rem 0.45rem;
+    font-size: 0.68rem;
+  }
+
+  .table td {
+    padding: 0.58rem 0.45rem;
+    font-size: 0.7rem;
   }
 }

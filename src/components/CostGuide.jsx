@@ -1,9 +1,21 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
 import styles from './CostGuide.module.css'
+
+const INITIAL_ROWS = 2
+const LOAD_MORE_STEP = 4
+const NOTE_WORD_LIMIT = 20
+
+const truncateWords = (text, limit) => {
+  if (!text || typeof text !== 'string') return { preview: '', isTruncated: false }
+  const words = text.trim().split(/\s+/)
+  if (words.length <= limit) return { preview: text, isTruncated: false }
+  return { preview: `${words.slice(0, limit).join(' ')}...`, isTruncated: true }
+}
 
 const DEFAULT_ROWS = [
   { treatment: 'Single dental implant (implant + crown)', indiaCost: '₹25,000 – ₹60,000', link: '' },
@@ -42,6 +54,15 @@ const CostGuide = ({ data }) => {
     data?.intro ||
     'Treatment at an Atidi partner dental clinic costs a fraction of US fees, for the same materials and implant brands. The ranges below show typical costs across our partner clinics. Your final quote depends on your X-rays, the materials you choose and how many teeth are treated, and you get it in writing before treatment starts.'
   const rows = Array.isArray(data?.rows) && data.rows.length > 0 ? data.rows : DEFAULT_ROWS
+  const [visibleCount, setVisibleCount] = useState(INITIAL_ROWS)
+  const [expandedNotes, setExpandedNotes] = useState({})
+  const toggleNote = (key) => {
+    setExpandedNotes((prev) => ({ ...prev, [key]: !prev[key] }))
+  }
+  const visibleRows = rows.slice(0, visibleCount)
+  const hasMore = visibleCount < rows.length
+  const isExpanded = visibleCount > INITIAL_ROWS
+  const remaining = Math.max(rows.length - visibleCount, 0)
   const hasUsaCost = rows.some((row) => Boolean(row?.usaCost && String(row.usaCost).trim()))
   const disclaimer =
     data?.disclaimer ||
@@ -83,7 +104,7 @@ const CostGuide = ({ data }) => {
               </tr>
             </thead>
             <tbody>
-              {rows.map((row, idx) => (
+              {visibleRows.map((row, idx) => (
                 <tr key={row.id || idx}>
                   <td className={styles.treatmentCell}>
                     {row.link ? (
@@ -102,23 +123,68 @@ const CostGuide = ({ data }) => {
           </table>
         </motion.div>
 
+        {(hasMore || isExpanded) && (
+          <div className={styles.tableActions}>
+            {hasMore && (
+              <button
+                type="button"
+                className={styles.seeMoreBtn}
+                onClick={() => setVisibleCount((prev) => Math.min(prev + LOAD_MORE_STEP, rows.length))}
+              >
+                <span>See More</span>
+                <span className={styles.remainingBadge}>+{Math.min(LOAD_MORE_STEP, remaining)}</span>
+                <ChevronDown size={16} />
+              </button>
+            )}
+            {isExpanded && (
+              <button
+                type="button"
+                className={styles.hideBtn}
+                onClick={() => setVisibleCount(INITIAL_ROWS)}
+              >
+                <span>Hide</span>
+                <ChevronUp size={16} />
+              </button>
+            )}
+          </div>
+        )}
+
         {disclaimer && <p className={styles.disclaimer}>{disclaimer}</p>}
 
         {notes.length > 0 && (
           <div className={styles.notesGrid}>
-            {notes.map((note, idx) => (
-              <motion.div
-                key={note.id || idx}
-                className={styles.noteCard}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-              >
-                <h3 className={styles.noteTitle}>{note.title}</h3>
-                <p className={styles.noteBody}>{note.description}</p>
-              </motion.div>
-            ))}
+            {notes.map((note, idx) => {
+              const noteKey = note.id || idx
+              const isNoteExpanded = Boolean(expandedNotes[noteKey])
+              const { preview, isTruncated } = truncateWords(note.description, NOTE_WORD_LIMIT)
+
+              return (
+                <motion.div
+                  key={noteKey}
+                  className={styles.noteCard}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: idx * 0.08 }}
+                >
+                  <h3 className={styles.noteTitle}>{note.title}</h3>
+                  <p className={styles.noteBody}>
+                    {isNoteExpanded || !isTruncated ? note.description : preview}
+                  </p>
+                  {isTruncated && (
+                    <button
+                      type="button"
+                      className={styles.noteToggleBtn}
+                      onClick={() => toggleNote(noteKey)}
+                      aria-expanded={isNoteExpanded}
+                    >
+                      <span>{isNoteExpanded ? 'View Less' : 'View More'}</span>
+                      {isNoteExpanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+                    </button>
+                  )}
+                </motion.div>
+              )
+            })}
           </div>
         )}
 

@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Plus, Minus } from 'lucide-react';
 import styles from './Treatments.module.css';
 
-const DESKTOP_CONFIG = { initial: 16, step: 4 }; // 4 cols × 4 rows
+const DESKTOP_CONFIG = { initial: 12, step: 4 }; // 4 cols × 3 rows
 const TABLET_CONFIG = { initial: 4, step: 4 };   // 2 cols × 2 rows
 const MOBILE_CONFIG = { initial: 3, step: 3 };   // 1 col × 3 rows
 
