@@ -1,31 +1,56 @@
 'use client'
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Plus, Minus } from 'lucide-react';
 import styles from './Treatments.module.css';
 
-const INITIAL_COUNT = 16;
-const LOAD_MORE_COUNT = 4;
+const DESKTOP_CONFIG = { initial: 12, step: 4 }; // 4 cols × 3 rows
+const TABLET_CONFIG = { initial: 4, step: 4 };   // 2 cols × 2 rows
+const MOBILE_CONFIG = { initial: 3, step: 3 };   // 1 col × 3 rows
+
+const getResponsiveConfig = (width) => {
+  if (width <= 768) return MOBILE_CONFIG;
+  if (width <= 1200) return TABLET_CONFIG;
+  return DESKTOP_CONFIG;
+};
 
 const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) => {
-  const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
+  const [config, setConfig] = useState(DESKTOP_CONFIG);
+  const [visibleCount, setVisibleCount] = useState(DESKTOP_CONFIG.initial);
   const sectionRef = useRef(null);
   const loadMoreRef = useRef(null);
   const shouldScrollOnCollapseRef = useRef(false);
 
+  useEffect(() => {
+    const updateForViewport = () => {
+      const next = getResponsiveConfig(window.innerWidth);
+      setConfig((prev) => {
+        if (prev.initial !== next.initial || prev.step !== next.step) {
+          setVisibleCount(next.initial);
+          return next;
+        }
+        return prev;
+      });
+    };
+
+    updateForViewport();
+    window.addEventListener('resize', updateForViewport);
+    return () => window.removeEventListener('resize', updateForViewport);
+  }, []);
+
   const visibleTreatments = treatments.slice(0, visibleCount);
   const hasMore = visibleCount < treatments.length;
-  const isExpanded = visibleCount > INITIAL_COUNT;
+  const isExpanded = visibleCount > config.initial;
   const remaining = Math.max(treatments.length - visibleCount, 0);
-  const batchStart = Math.max(INITIAL_COUNT, visibleCount - LOAD_MORE_COUNT);
+  const batchStart = Math.max(config.initial, visibleCount - config.step);
 
   const handleLoadMore = () => {
-    setVisibleCount(prev => Math.min(prev + LOAD_MORE_COUNT, treatments.length));
+    setVisibleCount(prev => Math.min(prev + config.step, treatments.length));
   };
 
   const handleShowLess = () => {
     shouldScrollOnCollapseRef.current = true;
-    setVisibleCount(INITIAL_COUNT);
+    setVisibleCount(config.initial);
   };
 
   const handleExitComplete = () => {
@@ -177,12 +202,12 @@ const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) =>
                 key={treatment.id}
                 className={styles.card}
                 onClick={() => onSelectTreatment(treatment)}
-                initial={{ opacity: 0, y: index < INITIAL_COUNT ? 40 : 24 }}
+                initial={{ opacity: 0, y: index < config.initial ? 40 : 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
                 transition={{
-                  duration: index < INITIAL_COUNT ? 0.5 : 0.4,
-                  delay: index < INITIAL_COUNT
+                  duration: index < config.initial ? 0.5 : 0.4,
+                  delay: index < config.initial
                     ? Math.min(index * 0.04, 0.5)
                     : Math.max(0, index - batchStart) * 0.06,
                 }}

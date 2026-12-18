@@ -223,17 +223,6 @@ const JourneyCTA = ({ ctaBlock } = {}) => {
           <div className={styles.phoneGlow} />
         </motion.div>
       </div>
-
-      {/* Background text */}
-      <motion.span
-        className={styles.bgText}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 0.02 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.5 }}
-      >
-        APP
-      </motion.span>
     </section>
   );
 };

@@ -106,6 +106,7 @@ export default async function HomePage() {
       })),
       backgroundImage,
       backgroundImageAlt: backgroundImageAlt || 'Atidi NRI Care — patients, doctors, and clinics',
+      mosaicTiles: Array.isArray(heroBlock.mosaicTiles) ? heroBlock.mosaicTiles : [],
     }
   }
 

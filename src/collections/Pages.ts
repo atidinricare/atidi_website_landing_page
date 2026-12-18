@@ -109,6 +109,52 @@ export const Pages: CollectionConfig = {
               },
             },
             {
+              name: 'mosaicTiles',
+              type: 'array',
+              label: 'Hero Mosaic Tiles (Images & Videos)',
+              maxRows: 8,
+              admin: {
+                description:
+                  'Add, reorder, or delete up to 8 mosaic tiles displayed around the center logo. Leave empty to use the built-in default tiles.',
+              },
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Poster / Tile Image (Upload)',
+                },
+                {
+                  name: 'imageUrl',
+                  type: 'text',
+                  label: 'Or Image Path / URL',
+                  admin: {
+                    description: 'Optional fallback path (e.g. /hero-mosaic-1.png) if not uploading an image.',
+                  },
+                },
+                {
+                  name: 'video',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Video (Upload)',
+                },
+                {
+                  name: 'videoUrl',
+                  type: 'text',
+                  label: 'Or Video Path / URL',
+                  admin: {
+                    description: 'Optional video path (e.g. /videos/5356056-uhd_2160_3840_25fps.mp4) if not uploading a video.',
+                  },
+                },
+                {
+                  name: 'alt',
+                  type: 'text',
+                  label: 'Alt Text',
+                  defaultValue: 'Atidi NRI Care',
+                },
+              ],
+            },
+            {
               name: 'background',
               type: 'select',
               label: 'Background',

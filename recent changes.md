@@ -1,0 +1,132 @@
+# Recent Changes
+
+## 2026-12-18
+
+### 05:30 PM — Added "Explore More Locations" After 3 Cards for India & USA
+- **Files:** `src/components/Locations.jsx`, `src/components/Locations.module.css`
+- Updated both **India** and **USA** location tabs to show `3` location cards initially (`INITIAL_COUNT = 3`) with an **Explore More Locations** button loading `3` more per click and a **Show Less** button to collapse back.
+- Adjusted desktop `.grid` to `repeat(3, 1fr)` so 3 cards form a clean full row on desktop while staying responsive on tablet (`2` cols) and mobile (`1` col), with wrapping button layout in `.loadMoreWrapper`.
+
+### 04:30 PM — Added 20-Word Truncation & "View More / View Less" to Cost Guide Notes
+- **Files:** `src/components/CostGuide.jsx`, `src/components/CostGuide.module.css`
+- Truncated each Cost Guide note card paragraph after `20` words with an independent **View More / View Less** pill button, styled responsively for desktop, tablet, and mobile views.
+
+### 03:39 PM — Cost Guide Table "See More" (+4) & "Hide" Toggle
+- **Files:** `src/components/CostGuide.jsx`, `src/components/CostGuide.module.css`
+- Updated the Cost Guide pricing table to show `2` treatment price rows initially across desktop, tablet, and mobile.
+- Added a **See More** button that loads `4` additional rows per click and a **Hide** button that collapses the table back to `2` rows, styled responsively for desktop, tablet, and mobile views.
+
+### 03:23 PM — Made Cost Guide Table Fit Mobile & Tablet Without Horizontal Scroll
+- **File:** `src/components/CostGuide.module.css`
+- Removed the `min-width: 640px` horizontal scroll constraint on tablet (`≤ 1024px`) and mobile (`≤ 768px` / `≤ 480px`) by switching to `min-width: 0; table-layout: fixed; overflow-x: hidden;` with clean word wrapping and compact responsive font sizes/padding.
+
+### 12:55 PM — Desktop Treatments "Load More" After 3 Rows
+- **File:** `src/components/Treatments.jsx`
+- Updated desktop (`> 1200px`, 4 columns) initial visible treatments from `16` (4 rows) to `12` (**3 rows**), loading `4` more per click.
+
+### 11:27 AM — Responsive Treatments "Load More" Counts (Desktop, Tablet & Mobile)
+- **File:** `src/components/Treatments.jsx`
+- Adjusted initial visible treatments and load-more step by viewport:
+  - **Desktop (`> 1200px`, 4 columns):** 16 initially (4 rows), loads 4 more per click.
+  - **Tablet (`769px – 1200px`, 2 columns):** 4 initially (2 rows), loads 4 more per click.
+  - **Mobile (`≤ 768px`, 1 column):** 3 initially (3 rows), loads 3 more per click.
+- Updated Framer Motion card entrance/stagger thresholds to use the responsive `config.initial` value.
+
+### 10:55 AM — Fixed `localPath.trim is not a function` for Uploaded Hero Mosaic Media
+- **File:** `src/components/HeroMosaic.jsx`
+- Updated `resolveMediaSrc` to pass `mediaField.url` (string) instead of the raw Media object to `getStaticAssetUrl` / `getImageUrl`.
+
+### 10:52 AM — Wired `mosaicTiles` from `HomePage` Server Component
+- **File:** `src/app/(frontend)/page.tsx`
+- Passed `heroBlock.mosaicTiles` through `heroContent` so uploaded/edited Hero Mosaic Tiles from Payload CMS Admin render on the homepage.
+
+## 2026-12-17
+
+### 04:08 PM — Registered Payload Migration for Hero Mosaic Tiles (`prodMigrations`)
+- **Files:** `src/migrations/20261217_hero_mosaic_tiles.ts`, `src/migrations/index.ts`
+- Added and registered the idempotent Payload migration `20261217_hero_mosaic_tiles` so Jenkins/Docker deployments automatically create `pages_blocks_hero_mosaic_tiles` and `_pages_v_blocks_hero_mosaic_tiles` on startup via `prodMigrations`.
+
+### 03:36 PM — Documented Database Schema Changes
+- **File:** `schema update.md`
+- Created `schema update.md` documenting the new `pages_blocks_hero_mosaic_tiles` and `_pages_v_blocks_hero_mosaic_tiles` tables (columns, foreign keys, indexes, and idempotent SQL script) along with the local `admin_totp` schema initialization.
+
+### 03:33 PM — Smooth Staggered Loading & Zero-Stutter Hover Playback for Hero Mosaic
+- **Files:** `src/components/HeroMosaic.jsx`, `src/app/(frontend)/globals.css`
+- Deferred mounting of each `<video>` in a staggered wave (`350ms` apart) while showing the crisp tile image immediately, fading each video in smoothly (`opacity: 0 → 1`) once `onPlaying` fires so there are no frozen frames on load.
+- Automatically pauses the other 7 background tiles while a tile is hovered/tapped so the zoomed-in video gets full GPU decoding bandwidth and plays smoothly without stuttering.
+
+### 03:29 PM — Replaced Close-Up Teeth Video in Hero Mosaic
+- **File:** `src/components/HeroMosaic.jsx`
+- Removed `/videos/3761533-uhd_3840_2160_25fps.mp4` from `tile-2`, `tile-4`, and `tile-7` and replaced it with the other project videos (`/videos/5356608-uhd_2160_3840_25fps.mp4` and `/videos/5356056-uhd_2160_3840_25fps.mp4`).
+
+### 03:25 PM — Made Hero Mosaic Tiles Editable in Payload CMS Admin
+- **Files:** `src/collections/Pages.ts`, `src/components/HomePageClient.jsx`, `src/components/HeroMosaic.jsx`
+- Added a `mosaicTiles` array field (up to 8 tiles) to the Hero block in `Pages.ts` so admins can add, edit, reorder, or delete hero mosaic images and videos directly from **Admin → Pages → Home → Hero Block → Hero Mosaic Tiles**.
+- Created the PostgreSQL tables `pages_blocks_hero_mosaic_tiles` and `_pages_v_blocks_hero_mosaic_tiles`.
+- Updated `HeroMosaic.jsx` and `HomePageClient.jsx` to render CMS-configured tiles (supporting both Media uploads and static paths, video or image-only), falling back to the built-in default tiles when empty.
+
+### 03:13 PM — Center-Focused Zoom-In on Hero Mosaic Videos
+- **File:** `src/app/(frontend)/globals.css`
+- Changed active mosaic tile zoom to pull smoothly toward the center of the mosaic (`translate(...) scale(...)` with `transform-origin: center center`) across desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`) so the zoomed video stays fully visible without edge clipping.
+- Centered video framing (`object-position: center center`) and removed redundant inner video scaling so the subject stays clearly visible while zoomed in.
+
+### 03:12 PM — Optimized Hero Mosaic Video Playback & Loading
+- **File:** `src/components/HeroMosaic.jsx`
+- Added `IntersectionObserver` + `visibilitychange` handling so mosaic videos automatically pause when scrolled out of view or when the browser tab is hidden.
+- Switched to `preload="metadata"`, staggered start (`250ms` per tile), added `disablePictureInPicture` / `disableRemotePlayback`, and removed the redundant overlapping `<img>` behind each `<video>` (relying on `poster`) to reduce GPU/network load.
+
+### 12:09 PM — Fixed All Hero Mosaic Videos Autoplaying Reliably
+- **File:** `src/components/HeroMosaic.jsx`
+- Explicitly set `video.defaultMuted = true` and `video.muted = true` before calling `play()`, staggered initial playback (`120ms` per tile) to avoid browser connection stalls, and added `onLoadedData` / `onCanPlay` playback triggers so all 8 tiles play continuously.
+
+### 12:07 PM — Autoplay All Hero Mosaic Videos + Stronger Hover/Tap Zoom
+- **Files:** `src/components/HeroMosaic.jsx`, `src/app/(frontend)/globals.css`
+- Set all hero mosaic tiles to autoplay continuously (`autoPlay muted loop playsInline`) with `poster` fallback images even without hovering.
+- Increased the active zoom-in on hover (desktop) and tap (tablet/mobile) to `scale(1.22)` on desktop, `scale(1.15)` on tablet (`≤ 1024px`), and `scale(1.12)` on mobile (`≤ 768px`), with an inner `scale(1.06)` video zoom for extra depth.
+
+### 11:59 AM — Hero Mosaic Zoom-In Video Playback (Desktop, Tablet & Mobile)
+- **Files:** `src/components/HeroMosaic.jsx`, `src/app/(frontend)/globals.css`
+- Updated `HeroMosaic` so hovering (desktop) or tapping (mobile/tablet) a tile zooms the tile forward (`scale(1.14)` desktop, `scale(1.1)` tablet, `scale(1.08)` mobile) above neighboring tiles while playing its video, with edge-aware `transform-origin` so tiles zoom inward cleanly without clipping.
+- Subtly dims non-active tiles while a tile is zoomed in and playing, and ensures only one video plays at a time on touch devices.
+- Tuned `.hero-right` and `.hero-mosaic-grid` spacing/height for tablet (`≤ 1024px`) and mobile (`≤ 768px`).
+
+### 11:45 AM — Modern Animated Hero Stats
+- **Files:** `src/components/HomePageClient.jsx`, `src/app/(frontend)/globals.css`
+- Added staggered Framer Motion slide-in entrance animations and smooth hover slide (`whileHover={{ x: 6 }}`) to each `.hero-stat` item.
+- Upgraded `.hero-stat` styling with frosted glass gradient surfaces (`backdrop-filter: blur(8px)`, `border-radius: 12px`), a hover light-shimmer sweep (`::after`), terracotta accent highlight on hover, and cleaner modern typography (removed all-caps uppercase styling on `.hero-stat-label`).
+
+### 11:43 AM — Increased Hero Stat Label Font Size
+- **File:** `src/app/(frontend)/globals.css`
+- Increased `.hero-stat-label` font size from `0.8rem` to `1rem` on desktop/tablet (and `0.72rem` to `0.9rem` on mobile) with `letter-spacing: 0.4px` for clearer readability.
+
+### 11:19 AM — Tightened Hero Stats Value-to-Label Alignment
+- **File:** `src/app/(frontend)/globals.css`
+- Replaced `justify-content: space-between` on `.hero-stat` with `justify-content: flex-start; gap: 1.25rem;` and a fixed `min-width` on `.hero-stat-value` (`4.8rem` desktop/tablet, `4rem` mobile) so values sit close to their labels and all labels line up along the same vertical axis.
+
+### 11:18 AM — Hero Stats Column-Wise Design (Desktop, Tablet & Mobile)
+- **File:** `src/app/(frontend)/globals.css`
+- Changed `.hero-stats` from a horizontal row to a vertical column-wise stack across desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`).
+- Styled each `.hero-stat` item as a clean card row with a subtle background, sage-light left accent border, bold metric value on the left, and aligned uppercase label on the right, with compact padding/typography on mobile.
+
+### 11:12 AM — Responsive Navbar (Desktop, Tablet & Mobile)
+- **File:** `src/app/(frontend)/globals.css`
+- Made desktop nav spacing fluid (`gap: clamp(1.25rem, 2.5vw, 2.75rem)`) with `white-space: nowrap` and `flex-shrink: 0` on the logo and CTA so links never wrap or collide.
+- Added tablet (`769px – 1024px`) navbar layout: switches to the menu drawer while keeping a compact CTA button aligned next to the menu icon.
+- Refined mobile (`≤ 768px`) navbar: scaled logo to `44px`, full-width drawer links, and scrollable drawer height.
+
+### 11:10 AM — Hero Content Justified & Responsive Alignment
+- **File:** `src/app/(frontend)/globals.css`
+- Applied justified text alignment (`text-align: justify; text-justify: inter-word; hyphens: auto;`) to `.hero-description` across desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`).
+- Aligned `.hero-description`, `.hero-search`, `.hero-buttons`, and `.hero-stats` to a consistent `540px` width on desktop and full width on tablet/mobile, with a clean 3-column stats grid on mobile.
+
+### 11:06 AM — Removed Watermarks & Hero Scroll Indicator
+- **Files:** `src/components/JourneyCTA.jsx`, `src/components/Testimonials.jsx`, `src/components/HomePageClient.jsx`
+- Removed the `APP` background watermark (`bgText`) from the Mobile App CTA section (`JourneyCTA.jsx`).
+- Removed the `Stories` background watermark (`bgText`) from the Testimonials section (`Testimonials.jsx`).
+- Removed the `Scroll` label and vertical line (`.hero-scroll` / `.hero-scroll-line`) from the hero background image (`HomePageClient.jsx`).
+
+### 10:05 AM — Hero Background Mosaic — Zigzag Layout
+- **File:** `src/app/(frontend)/globals.css`
+- Replaced the uniform 3×3 equal grid (`.hero-mosaic-grid`) with an asymmetric **12-column × 6-row** staggered zigzag mosaic around the centered Atidi logo.
+- Updated tile spans (`.hero-mosaic-tile-1` through `.hero-mosaic-tile-8`) and `.hero-mosaic-logo` so vertical joints shift across rows (`5 / 3 / 4` → `4 / 4 / 4` → `3 / 5 / 4`) and horizontal breaks on the right column are offset from the left and middle rows.
+- Updated tile and logo `border-radius` from `6px` to `8px`.

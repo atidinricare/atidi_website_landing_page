@@ -1,0 +1,78 @@
+# Database Schema Updates
+
+## 2026-12-17 — 03:25 PM
+
+### Hero Mosaic Tiles (`mosaicTiles` array on `Pages` → `hero` block)
+- **Payload Config:** `src/collections/Pages.ts` (`mosaicTiles` array field, max 8 rows)
+- **New Tables:**
+  1. `public.pages_blocks_hero_mosaic_tiles`
+  2. `public._pages_v_blocks_hero_mosaic_tiles` (draft/versioning table)
+
+#### Columns Added
+| Column | Type | Notes |
+| --- | --- | --- |
+| `_order` | `integer NOT NULL` | Tile display order |
+| `_parent_id` | `varchar` / `integer NOT NULL` | FK → `pages_blocks_hero(id)` / `_pages_v_blocks_hero(id)` (`ON DELETE CASCADE`) |
+| `id` | `varchar` / `serial PRIMARY KEY` | Row identifier |
+| `image_id` | `integer` | FK → `media(id)` (`ON DELETE SET NULL`) — uploaded poster/tile image |
+| `image_url` | `varchar` | Optional static path or URL fallback |
+| `video_id` | `integer` | FK → `media(id)` (`ON DELETE SET NULL`) — uploaded video |
+| `video_url` | `varchar` | Optional static path or URL fallback |
+| `alt` | `varchar DEFAULT 'Atidi NRI Care'` | Alt text |
+| `_uuid` | `varchar` | Present on `_pages_v_blocks_hero_mosaic_tiles` |
+
+#### SQL Migration Script
+```sql
+CREATE TABLE IF NOT EXISTS "pages_blocks_hero_mosaic_tiles" (
+  "_order" integer NOT NULL,
+  "_parent_id" varchar NOT NULL,
+  "id" varchar PRIMARY KEY NOT NULL,
+  "image_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "image_url" varchar,
+  "video_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "video_url" varchar,
+  "alt" varchar DEFAULT 'Atidi NRI Care'
+);
+CREATE INDEX IF NOT EXISTS "pages_blocks_hero_mosaic_tiles_order_idx" ON "pages_blocks_hero_mosaic_tiles" ("_order");
+CREATE INDEX IF NOT EXISTS "pages_blocks_hero_mosaic_tiles_parent_id_idx" ON "pages_blocks_hero_mosaic_tiles" ("_parent_id");
+CREATE INDEX IF NOT EXISTS "pages_blocks_hero_mosaic_tiles_image_idx" ON "pages_blocks_hero_mosaic_tiles" ("image_id");
+CREATE INDEX IF NOT EXISTS "pages_blocks_hero_mosaic_tiles_video_idx" ON "pages_blocks_hero_mosaic_tiles" ("video_id");
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'pages_blocks_hero_mosaic_tiles_parent_id_fk') THEN
+    ALTER TABLE "pages_blocks_hero_mosaic_tiles"
+      ADD CONSTRAINT "pages_blocks_hero_mosaic_tiles_parent_id_fk"
+      FOREIGN KEY ("_parent_id") REFERENCES "pages_blocks_hero"("id") ON DELETE CASCADE;
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" serial PRIMARY KEY NOT NULL,
+  "image_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "image_url" varchar,
+  "video_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "video_url" varchar,
+  "alt" varchar DEFAULT 'Atidi NRI Care',
+  "_uuid" varchar
+);
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles_order_idx" ON "_pages_v_blocks_hero_mosaic_tiles" ("_order");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles_parent_id_idx" ON "_pages_v_blocks_hero_mosaic_tiles" ("_parent_id");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles_image_idx" ON "_pages_v_blocks_hero_mosaic_tiles" ("image_id");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles_video_idx" ON "_pages_v_blocks_hero_mosaic_tiles" ("video_id");
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = '_pages_v_blocks_hero_mosaic_tiles_parent_id_fk') THEN
+    ALTER TABLE "_pages_v_blocks_hero_mosaic_tiles"
+      ADD CONSTRAINT "_pages_v_blocks_hero_mosaic_tiles_parent_id_fk"
+      FOREIGN KEY ("_parent_id") REFERENCES "_pages_v_blocks_hero"("id") ON DELETE CASCADE;
+  END IF;
+END $$;
+```
+
+---
+
+## 2026-12-16 — Local Database Initialization
+
+### Base Payload Schema + `admin_totp` Schema
+- Pushed initial Payload CMS `public.*` tables to `atidi_dev`.
+- Created the `admin_totp` schema and tables (`policy`, `factors`, `verified_sessions`, `attempts`, `audit`) matching `src/migrations/20261201_120000_native_admin_totp.ts`.

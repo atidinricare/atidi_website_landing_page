@@ -1,27 +1,260 @@
 'use client'
 
+import { useEffect, useRef, useState } from 'react'
 import { Calendar, ArrowUpRight } from 'lucide-react'
 import { getImageUrl } from '@/lib/image-url'
 import { getStaticAssetUrl } from '@/lib/static-asset-url'
 
-const HeroMosaic = ({ backgroundImage, backgroundImageAlt, floatingCta } = {}) => {
-  const imgSrc = backgroundImage
-    ? getStaticAssetUrl(backgroundImage)
-    : getImageUrl('/athidi_care_life2.webp')
-  const imgAlt = backgroundImageAlt || 'Atidi NRI Care — patients, doctors, and clinics'
+const MOSAIC_TILES = [
+  {
+    id: 'tile-1',
+    areaClass: 'hero-mosaic-tile-1',
+    image: '/hero-mosaic-1.png',
+    video: '/videos/5356056-uhd_2160_3840_25fps.mp4',
+    alt: 'Atidi NRI Care — patient smile',
+  },
+  {
+    id: 'tile-2',
+    areaClass: 'hero-mosaic-tile-2',
+    image: '/hero-mosaic-2.png',
+    video: '/videos/5356608-uhd_2160_3840_25fps.mp4',
+    alt: 'Atidi NRI Care — consultation',
+  },
+  {
+    id: 'tile-3',
+    areaClass: 'hero-mosaic-tile-3',
+    image: '/hero-mosaic-3.png',
+    video: '/videos/5356608-uhd_2160_3840_25fps.mp4',
+    alt: 'Atidi NRI Care — dental aligner care',
+  },
+  {
+    id: 'tile-4',
+    areaClass: 'hero-mosaic-tile-4',
+    image: '/hero-mosaic-4.png',
+    video: '/videos/5356608-uhd_2160_3840_25fps.mp4',
+    alt: 'Atidi NRI Care — modern dental clinic',
+  },
+  {
+    id: 'tile-5',
+    areaClass: 'hero-mosaic-tile-5',
+    image: '/hero-mosaic-5.png',
+    video: '/videos/5356056-uhd_2160_3840_25fps.mp4',
+    alt: 'Atidi NRI Care — care team',
+  },
+  {
+    id: 'tile-6',
+    areaClass: 'hero-mosaic-tile-6',
+    image: '/hero-mosaic-6.png',
+    video: '/videos/5356608-uhd_2160_3840_25fps.mp4',
+    alt: 'Atidi NRI Care — teleconsultation',
+  },
+  {
+    id: 'tile-7',
+    areaClass: 'hero-mosaic-tile-7',
+    image: '/hero-mosaic-7.png',
+    video: '/videos/5356056-uhd_2160_3840_25fps.mp4',
+    alt: 'Atidi NRI Care — patient care',
+  },
+  {
+    id: 'tile-8',
+    areaClass: 'hero-mosaic-tile-8',
+    image: '/hero-mosaic-8.png',
+    video: '/videos/5356056-uhd_2160_3840_25fps.mp4',
+    alt: 'Atidi NRI Care — dental specialists',
+  },
+]
+
+const MosaicTile = ({
+  tile,
+  index,
+  isVisible,
+  isActive,
+  hasAnyActive,
+  onActivate,
+  onDeactivate,
+  onToggle,
+}) => {
+  const videoRef = useRef(null)
+  const [isReady, setIsReady] = useState(false)
+  const [shouldLoad, setShouldLoad] = useState(false)
+
+  // Stagger video loading so the browser doesn't open 8 large streams at once
+  useEffect(() => {
+    if (!isVisible) return
+    const timer = setTimeout(() => setShouldLoad(true), index * 350)
+    return () => clearTimeout(timer)
+  }, [index, isVisible])
+
+  const shouldPlay = isVisible && shouldLoad && (!hasAnyActive || isActive)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    if (!shouldPlay) {
+      if (!video.paused) video.pause()
+      return
+    }
+
+    video.defaultMuted = true
+    video.muted = true
+    if (video.paused) {
+      video.play().catch(() => {})
+    }
+  }, [shouldPlay])
+
+  return (
+    <div
+      className={`hero-mosaic-tile ${tile.areaClass}${isActive ? ' is-active' : ''}`}
+      onMouseEnter={() => {
+        setShouldLoad(true)
+        onActivate(tile.id)
+      }}
+      onMouseLeave={onDeactivate}
+      onClick={() => {
+        setShouldLoad(true)
+        onToggle(tile.id)
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label={tile.alt}
+      aria-pressed={isActive}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          setShouldLoad(true)
+          onToggle(tile.id)
+        }
+      }}
+    >
+      {tile.image && (
+        <img
+          className="hero-mosaic-img"
+          src={tile.image}
+          alt={tile.alt}
+          loading="eager"
+        />
+      )}
+      {tile.video && shouldLoad && (
+        <video
+          ref={videoRef}
+          className={`hero-mosaic-video${isReady ? ' is-playing' : ''}`}
+          src={tile.video}
+          poster={tile.image || undefined}
+          autoPlay
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          preload="auto"
+          onPlaying={() => setIsReady(true)}
+          onCanPlay={() => {
+            const v = videoRef.current
+            if (v && shouldPlay && v.paused) {
+              v.defaultMuted = true
+              v.muted = true
+              v.play().catch(() => {})
+            }
+          }}
+        />
+      )}
+    </div>
+  )
+}
+
+const resolveMediaSrc = (mediaField, fallbackUrl, isVideo = false) => {
+  if (mediaField && typeof mediaField === 'object' && typeof mediaField.url === 'string' && mediaField.url.trim()) {
+    return isVideo ? getStaticAssetUrl(mediaField.url) : getImageUrl(mediaField.url)
+  }
+  if (typeof mediaField === 'string' && mediaField.trim()) {
+    return isVideo ? getStaticAssetUrl(mediaField) : getImageUrl(mediaField)
+  }
+  if (typeof fallbackUrl === 'string' && fallbackUrl.trim()) {
+    return isVideo ? getStaticAssetUrl(fallbackUrl) : getImageUrl(fallbackUrl)
+  }
+  return ''
+}
+
+const HeroMosaic = ({ floatingCta, mosaicTiles } = {}) => {
+  const containerRef = useRef(null)
+  const [activeTileId, setActiveTileId] = useState(null)
+  const [isVisible, setIsVisible] = useState(true)
   const ctaLabel = floatingCta?.label || 'Book an Appointment'
   const ctaLink = floatingCta?.link || 'https://app.atidinricare.com/'
 
+  const tiles =
+    Array.isArray(mosaicTiles) && mosaicTiles.length > 0
+      ? mosaicTiles.slice(0, 8).map((item, idx) => ({
+          id: item.id || `cms-tile-${idx + 1}`,
+          areaClass: `hero-mosaic-tile-${idx + 1}`,
+          image: resolveMediaSrc(item.image, item.imageUrl, false),
+          video: resolveMediaSrc(item.video, item.videoUrl, true),
+          alt: item.alt || `Atidi NRI Care — tile ${idx + 1}`,
+        }))
+      : MOSAIC_TILES.map((item) => ({
+          ...item,
+          image: getImageUrl(item.image),
+          video: getStaticAssetUrl(item.video),
+        }))
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting && document.visibilityState === 'visible')
+      },
+      { threshold: 0.1 }
+    )
+    observer.observe(el)
+
+    const handleVisibility = () => {
+      if (document.visibilityState !== 'visible') {
+        setIsVisible(false)
+      } else {
+        setIsVisible(true)
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibility)
+
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', handleVisibility)
+    }
+  }, [])
+
+  const handleToggle = (id) => {
+    setActiveTileId((prev) => (prev === id ? null : id))
+  }
+
   return (
     <>
-      <div className="hero-collage-wrap">
-        <img
-          className="hero-collage-bg"
-          src={imgSrc}
-          alt={imgAlt}
-          loading="eager"
-          onError={(e) => { e.target.src = getImageUrl('/athidi_care_life2.webp') }}
-        />
+      <div
+        ref={containerRef}
+        className={`hero-collage-wrap hero-mosaic-grid${activeTileId ? ' has-active-tile' : ''}`}
+      >
+        {tiles.map((tile, index) => (
+          <MosaicTile
+            key={tile.id}
+            tile={tile}
+            index={index}
+            isVisible={isVisible}
+            isActive={activeTileId === tile.id}
+            hasAnyActive={Boolean(activeTileId)}
+            onActivate={setActiveTileId}
+            onDeactivate={() => setActiveTileId(null)}
+            onToggle={handleToggle}
+          />
+        ))}
+        <div className="hero-mosaic-logo">
+          <img
+            src={getImageUrl('/AthidiLogo.webp')}
+            alt="Atidi NRI Care"
+            loading="eager"
+          />
+        </div>
       </div>
       <a
         href={ctaLink}
