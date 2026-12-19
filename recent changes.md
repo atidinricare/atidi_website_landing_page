@@ -1,5 +1,12 @@
 # Recent Changes
 
+## 2026-12-19
+
+### 10:11 AM — Simplified Dental Tourism Section with "Read More / Read Less" After 2 Cards
+- **Files:** `src/components/WhyAtidiClinics.jsx`, `src/components/WhyAtidiClinics.module.css`
+- Simplified the Dental Tourism (`WhyAtidiClinics`) section to display only the first `2` highlight cards initially, hiding the remaining highlight cards and vetting/emergency details behind a smooth **Read More / Read Less** toggle button alongside the primary CTA.
+- Tuned responsive spacing, card padding, and full-width mobile buttons for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`).
+
 ## 2026-12-18
 
 ### 05:30 PM — Added "Explore More Locations" After 3 Cards for India & USA
