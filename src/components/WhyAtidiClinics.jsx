@@ -1,9 +1,12 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { ArrowRight, CheckCircle2, PhoneCall, MapPin } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowRight, CheckCircle2, PhoneCall, MapPin, ChevronDown, ChevronUp } from 'lucide-react'
 import styles from './WhyAtidiClinics.module.css'
+
+const INITIAL_HIGHLIGHTS = 2
 
 const DEFAULT_HIGHLIGHTS = [
   {
@@ -37,6 +40,7 @@ const DEFAULT_CHECKLIST = [
 ]
 
 const WhyAtidiClinics = ({ data }) => {
+  const [isExpanded, setIsExpanded] = useState(false)
   const eyebrow = data?.eyebrow || 'Dental Tourism in India'
   const heading = data?.heading || 'Why NRIs choose India for dental treatment'
   const intro =
@@ -47,6 +51,7 @@ const WhyAtidiClinics = ({ data }) => {
     Array.isArray(data?.highlights) && data.highlights.length > 0
       ? data.highlights
       : DEFAULT_HIGHLIGHTS
+  const visibleHighlights = isExpanded ? highlights : highlights.slice(0, INITIAL_HIGHLIGHTS)
 
   const vettingHeading =
     data?.vettingHeading || 'How we choose the best dental clinic and the best dentist for you'
@@ -90,14 +95,13 @@ const WhyAtidiClinics = ({ data }) => {
         </motion.div>
 
         <div className={styles.highlightsGrid}>
-          {highlights.map((item, idx) => (
+          {visibleHighlights.map((item, idx) => (
             <motion.div
               key={item.id || idx}
               className={styles.highlightCard}
               initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: idx >= INITIAL_HIGHLIGHTS ? (idx - INITIAL_HIGHLIGHTS) * 0.06 : 0 }}
             >
               <h3 className={styles.highlightTitle}>{item.title}</h3>
               <p className={styles.highlightDesc}>{item.description}</p>
@@ -105,60 +109,65 @@ const WhyAtidiClinics = ({ data }) => {
           ))}
         </div>
 
-        <div className={styles.lowerGrid}>
-          <motion.div
-            className={styles.vettingCard}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+        <AnimatePresence initial={false}>
+          {isExpanded && (
+            <motion.div
+              key="why-atidi-details"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className={styles.expandableWrap}
+            >
+              <div className={styles.lowerGrid}>
+                <div className={styles.vettingCard}>
+                  <h3 className={styles.vettingHeading}>{vettingHeading}</h3>
+                  <p className={styles.vettingIntro}>{vettingIntro}</p>
+                  <ul className={styles.checklist}>
+                    {checklist.map((text, idx) => (
+                      <li key={idx} className={styles.checklistItem}>
+                        <CheckCircle2 size={18} className={styles.checkIcon} />
+                        <span>{text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className={styles.sideCards}>
+                  <div className={styles.infoCard}>
+                    <div className={styles.infoIconWrap}>
+                      <PhoneCall size={18} />
+                    </div>
+                    <h3 className={styles.infoTitle}>{emergencyTitle}</h3>
+                    <p className={styles.infoText}>{emergencyText}</p>
+                  </div>
+
+                  <div className={styles.infoCard}>
+                    <div className={styles.infoIconWrap}>
+                      <MapPin size={18} />
+                    </div>
+                    <h3 className={styles.infoTitle}>{nearMeTitle}</h3>
+                    <p className={styles.infoText}>{nearMeText}</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className={styles.actionsRow}>
+          <button
+            type="button"
+            className={styles.readMoreBtn}
+            onClick={() => setIsExpanded((prev) => !prev)}
+            aria-expanded={isExpanded}
           >
-            <h3 className={styles.vettingHeading}>{vettingHeading}</h3>
-            <p className={styles.vettingIntro}>{vettingIntro}</p>
-            <ul className={styles.checklist}>
-              {checklist.map((text, idx) => (
-                <li key={idx} className={styles.checklistItem}>
-                  <CheckCircle2 size={18} className={styles.checkIcon} />
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
+            <span>{isExpanded ? 'Read Less' : 'Read More'}</span>
+            {isExpanded ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
+          </button>
 
-          <div className={styles.sideCards}>
-            <motion.div
-              className={styles.infoCard}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.08 }}
-            >
-              <div className={styles.infoIconWrap}>
-                <PhoneCall size={18} />
-              </div>
-              <h3 className={styles.infoTitle}>{emergencyTitle}</h3>
-              <p className={styles.infoText}>{emergencyText}</p>
-            </motion.div>
-
-            <motion.div
-              className={styles.infoCard}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.14 }}
-            >
-              <div className={styles.infoIconWrap}>
-                <MapPin size={18} />
-              </div>
-              <h3 className={styles.infoTitle}>{nearMeTitle}</h3>
-              <p className={styles.infoText}>{nearMeText}</p>
-            </motion.div>
-          </div>
-        </div>
-
-        {ctaLabel && (
-          <div className={styles.ctaWrap}>
-            {isExternal ? (
+          {ctaLabel && (
+            isExternal ? (
               <a
                 href={ctaLink}
                 target="_blank"
@@ -178,9 +187,9 @@ const WhyAtidiClinics = ({ data }) => {
                 <span>{ctaLabel}</span>
                 <ArrowRight size={18} />
               </Link>
-            )}
-          </div>
-        )}
+            )
+          )}
+        </div>
       </div>
     </section>
   )

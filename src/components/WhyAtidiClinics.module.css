@@ -51,7 +51,12 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.expandableWrap {
+  overflow: hidden;
+  margin-bottom: 1.5rem;
 }
 
 .highlightCard {
@@ -177,10 +182,35 @@
   margin: 0;
 }
 
-.ctaWrap {
-  margin-top: 2.25rem;
+.actionsRow {
+  margin-top: 1.75rem;
   display: flex;
-  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.readMoreBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.9rem 1.5rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1a241f;
+  border: 1px solid rgba(30, 36, 33, 0.22);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.readMoreBtn:hover {
+  border-color: var(--terracotta, #c46b48);
+  color: var(--terracotta, #c46b48);
+  transform: translateY(-2px);
 }
 
 .ctaButton {
@@ -203,7 +233,11 @@
   opacity: 0.95;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .section {
+    padding: 4.5rem 0;
+  }
+
   .lowerGrid {
     grid-template-columns: 1fr;
   }
@@ -211,10 +245,30 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: 4rem 0;
+    padding: 3.75rem 0;
   }
 
   .highlightsGrid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .highlightCard,
+  .vettingCard,
+  .infoCard {
+    padding: 1.2rem;
+  }
+
+  .actionsRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .readMoreBtn,
+  .ctaButton {
+    width: 100%;
+    justify-content: center;
+    padding: 0.82rem 1.25rem;
+    font-size: 0.9rem;
   }
 }
