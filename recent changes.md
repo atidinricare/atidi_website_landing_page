@@ -2,6 +2,15 @@
 
 ## 2026-12-19
 
+### 04:22 PM — Simplified Standalone 404 Page Not Found
+- **Files:** `src/app/(frontend)/not-found.tsx`, `src/app/(frontend)/not-found.module.css`
+- Simplified the standalone full-screen 404 page to a clean, minimal static white screen showing only `404`, **Page Not Found**, and the message (removed glow/card effects and removed the **Back to Home** button).
+
+### 04:18 PM — Designed Standalone Full-Screen 404 Page Not Found
+- **Files:** `src/app/(frontend)/not-found.tsx`, `src/app/(frontend)/not-found.module.css`
+- Replaced the unstyled Tailwind-based 404 fallback with a clean, standalone full-screen **404 Page Not Found** view (`position: fixed; inset: 0; z-index: 9999;`) that hides the navbar, footer, logo, and floating buttons completely.
+- Styled responsively for desktop, tablet, and mobile with a dark editorial card, sculptural `404` display number, message, and **Back to Home** button.
+
 ### 03:34 PM — Removed Scrollable Track on About Atidi & Dental Tourism Galleries
 - **Files:** `src/components/AboutAtidi.jsx`, `src/components/AboutAtidi.module.css`, `src/components/WhyAtidiClinics.module.css`
 - Replaced the horizontal scrollable gallery in `AboutAtidi` with a clean, non-scrollable responsive grid (1, 2, 3 bento, or 4 columns on desktop; 2 columns on tablet; 1 column on mobile).
