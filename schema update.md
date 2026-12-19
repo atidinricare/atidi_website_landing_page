@@ -1,5 +1,50 @@
 # Database Schema Updates
 
+## 2026-12-19 — 03:30 PM
+
+### Dental Tourism Showcase Images (`images` array on `Pages` → `whyClinicsBlock`)
+- **Payload Config:** `src/collections/Pages.ts` (`images` array field, max 8 rows)
+- **Migration:** `src/migrations/20261219_why_clinics_images.ts` (registered in `src/migrations/index.ts`)
+- **New Tables:**
+  1. `public.pages_blocks_why_clinics_block_images`
+  2. `public._pages_v_blocks_why_clinics_block_images` (draft/versioning table)
+
+#### Columns Added
+| Column | Type | Notes |
+| --- | --- | --- |
+| `_order` | `integer NOT NULL` | Image display order |
+| `_parent_id` | `varchar` / `integer NOT NULL` | FK → `pages_blocks_why_clinics_block(id)` / `_pages_v_blocks_why_clinics_block(id)` (`ON DELETE CASCADE`) |
+| `id` | `varchar` / `serial PRIMARY KEY` | Row identifier |
+| `image_id` | `integer` | FK → `media(id)` (`ON DELETE SET NULL`) — uploaded image |
+| `alt` | `varchar DEFAULT 'Atidi Dental Tourism in India'` | Alt text |
+| `tag` | `varchar` | Optional badge tag (e.g. `Modern Clinic`, `3D CBCT`) |
+| `caption` | `varchar` | Optional caption |
+| `_uuid` | `varchar` | Present on `_pages_v_blocks_why_clinics_block_images` |
+
+---
+
+## 2026-12-19 — 02:35 PM
+
+### About / Why Atidi Section Images (`images` array on `Pages` → `aboutAtidiBlock`)
+- **Payload Config:** `src/collections/Pages.ts` (`images` array field, max 4 rows)
+- **Migration:** `src/migrations/20261219_about_atidi_images.ts` (registered in `src/migrations/index.ts`)
+- **New Tables:**
+  1. `public.pages_blocks_about_atidi_block_images`
+  2. `public._pages_v_blocks_about_atidi_block_images` (draft/versioning table)
+
+#### Columns Added
+| Column | Type | Notes |
+| --- | --- | --- |
+| `_order` | `integer NOT NULL` | Image display order |
+| `_parent_id` | `varchar` / `integer NOT NULL` | FK → `pages_blocks_about_atidi_block(id)` / `_pages_v_blocks_about_atidi_block(id)` (`ON DELETE CASCADE`) |
+| `id` | `varchar` / `serial PRIMARY KEY` | Row identifier |
+| `image_id` | `integer` | FK → `media(id)` (`ON DELETE SET NULL`) — uploaded image |
+| `alt` | `varchar DEFAULT 'Atidi NRI Care'` | Alt text |
+| `caption` | `varchar` | Optional caption |
+| `_uuid` | `varchar` | Present on `_pages_v_blocks_about_atidi_block_images` |
+
+---
+
 ## 2026-12-17 — 03:25 PM
 
 ### Hero Mosaic Tiles (`mosaicTiles` array on `Pages` → `hero` block)

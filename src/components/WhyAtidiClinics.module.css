@@ -47,6 +47,153 @@
   margin: 0;
 }
 
+/* Unique Interactive Spotlight + Filmstrip Showcase */
+.showcaseWrap {
+  display: grid;
+  grid-template-columns: 1fr 148px;
+  gap: 1rem;
+  align-items: stretch;
+  margin-bottom: 2rem;
+}
+
+.showcaseWrap:has(.spotlightStage:only-child) {
+  grid-template-columns: 1fr;
+}
+
+.spotlightStage {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1a241f;
+  border: 1px solid rgba(30, 36, 33, 0.12);
+  box-shadow: 0 18px 42px rgba(26, 36, 31, 0.12);
+  aspect-ratio: 16 / 9;
+}
+
+.spotlightFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.spotlightImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.spotlightTag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--terracotta, #c46b48);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.spotlightOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2.25rem 1.25rem 1rem;
+  background: linear-gradient(to top, rgba(16, 24, 20, 0.86) 0%, rgba(16, 24, 20, 0.28) 65%, transparent 100%);
+}
+
+.spotlightCaption {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.spotlightCounter {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.filmstrip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  max-height: 100%;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+
+.thumbBtn {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #e6e2dc;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.68;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.thumbBtn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.thumbBtnActive {
+  opacity: 1;
+  border-color: var(--terracotta, #c46b48);
+  box-shadow: 0 6px 18px rgba(196, 107, 72, 0.28);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbTag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.5rem 0.4rem 0.25rem;
+  background: linear-gradient(to top, rgba(16, 24, 20, 0.85), transparent);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .highlightsGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -238,6 +385,27 @@
     padding: 4.5rem 0;
   }
 
+  .showcaseWrap {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .spotlightStage {
+    aspect-ratio: 16 / 10;
+  }
+
+  .filmstrip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .thumbBtn {
+    width: 100%;
+  }
+
   .lowerGrid {
     grid-template-columns: 1fr;
   }
@@ -246,6 +414,31 @@
 @media (max-width: 768px) {
   .section {
     padding: 3.75rem 0;
+  }
+
+  .spotlightStage {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+  }
+
+  .spotlightTag {
+    top: 0.7rem;
+    left: 0.7rem;
+    font-size: 0.68rem;
+    padding: 0.28rem 0.7rem;
+  }
+
+  .spotlightOverlay {
+    padding: 1.5rem 0.85rem 0.75rem;
+  }
+
+  .spotlightCaption {
+    font-size: 0.82rem;
+  }
+
+  .thumbBtn {
+    width: 100%;
+    border-radius: 8px;
   }
 
   .highlightsGrid {

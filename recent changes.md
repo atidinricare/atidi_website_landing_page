@@ -2,6 +2,23 @@
 
 ## 2026-12-19
 
+### 03:34 PM — Removed Scrollable Track on About Atidi & Dental Tourism Galleries
+- **Files:** `src/components/AboutAtidi.jsx`, `src/components/AboutAtidi.module.css`, `src/components/WhyAtidiClinics.module.css`
+- Replaced the horizontal scrollable gallery in `AboutAtidi` with a clean, non-scrollable responsive grid (1, 2, 3 bento, or 4 columns on desktop; 2 columns on tablet; 1 column on mobile).
+- Updated `WhyAtidiClinics` thumbnail filmstrip on tablet/mobile to a clean 4-column wrapping grid with no horizontal scroll.
+
+### 03:30 PM — Scrollable Gallery for About Atidi + Unique Spotlight Showcase for Dental Tourism
+- **Files:** `src/components/AboutAtidi.jsx`, `src/components/AboutAtidi.module.css`, `src/components/WhyAtidiClinics.jsx`, `src/components/WhyAtidiClinics.module.css`, `src/collections/Pages.ts`, `src/migrations/20261219_why_clinics_images.ts`, `src/migrations/index.ts`
+- Converted the **About / Why Atidi** CMS gallery into a smooth horizontal scrollable carousel (`scroll-snap`, touch-swipeable, left/right arrow buttons, up to 10 images) tuned for desktop, tablet, and mobile.
+- Added **Dental Tourism Showcase Images** (`images`, up to 8 images with Media upload, alt text, optional tag badge, and caption) to `whyClinicsBlock` in `Pages.ts`, along with the `20261219_why_clinics_images` Payload `prodMigration`.
+- Built a unique **Interactive Spotlight + Thumbnail Filmstrip** gallery in `WhyAtidiClinics` (side-by-side spotlight + vertical filmstrip on desktop; full-width spotlight + horizontal swipeable filmstrip on tablet and mobile).
+
+### 02:35 PM — Added Editable CMS Image Gallery to About / Why Atidi Section
+- **Files:** `src/collections/Pages.ts`, `src/components/AboutAtidi.jsx`, `src/components/AboutAtidi.module.css`, `src/migrations/20261219_about_atidi_images.ts`, `src/migrations/index.ts`
+- Added `images` array field (1–4 images with Media upload, alt text, and optional caption) to `aboutAtidiBlock` in `Pages.ts`.
+- Designed an adaptive, editorial dark-theme responsive image gallery in `AboutAtidi` supporting 1, 2, 3 (featured bento), or 4 images cleanly across desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`) with subtle hover zoom and gradient captions.
+- Added and registered the `20261219_about_atidi_images` Payload `prodMigration` for `pages_blocks_about_atidi_block_images` and `_pages_v_blocks_about_atidi_block_images` (and applied locally).
+
 ### 10:11 AM — Simplified Dental Tourism Section with "Read More / Read Less" After 2 Cards
 - **Files:** `src/components/WhyAtidiClinics.jsx`, `src/components/WhyAtidiClinics.module.css`
 - Simplified the Dental Tourism (`WhyAtidiClinics`) section to display only the first `2` highlight cards initially, hiding the remaining highlight cards and vetting/emergency details behind a smooth **Read More / Read Less** toggle button alongside the primary CTA.

@@ -18,6 +18,7 @@ import * as migration_20261210_why_clinics_block from './20261210_why_clinics_bl
 import * as migration_20261210_about_atidi_block from './20261210_about_atidi_block';
 import * as migration_20261210_hero_floating_cta from './20261210_hero_floating_cta';
 import * as migration_20261217_hero_mosaic_tiles from './20261217_hero_mosaic_tiles';
+import * as migration_20261219_about_atidi_images from './20261219_about_atidi_images';
 
 export const migrations = [
   {
@@ -72,4 +73,5 @@ export const migrations = [
   { name: '20261210_about_atidi_block', up: migration_20261210_about_atidi_block.up, down: migration_20261210_about_atidi_block.down },
   { name: '20261210_hero_floating_cta', up: migration_20261210_hero_floating_cta.up, down: migration_20261210_hero_floating_cta.down },
   { name: '20261217_hero_mosaic_tiles', up: migration_20261217_hero_mosaic_tiles.up, down: migration_20261217_hero_mosaic_tiles.down },
+  { name: '20261219_about_atidi_images', up: migration_20261219_about_atidi_images.up, down: migration_20261219_about_atidi_images.down },
 ];

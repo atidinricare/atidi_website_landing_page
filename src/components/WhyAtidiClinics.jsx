@@ -4,9 +4,20 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, CheckCircle2, PhoneCall, MapPin, ChevronDown, ChevronUp } from 'lucide-react'
+import { getImageUrl } from '@/lib/image-url'
 import styles from './WhyAtidiClinics.module.css'
 
 const INITIAL_HIGHLIGHTS = 2
+
+const resolveImageUrl = (imageField) => {
+  if (imageField && typeof imageField === 'object' && typeof imageField.url === 'string' && imageField.url.trim()) {
+    return getImageUrl(imageField.url)
+  }
+  if (typeof imageField === 'string' && imageField.trim()) {
+    return getImageUrl(imageField)
+  }
+  return ''
+}
 
 const DEFAULT_HIGHLIGHTS = [
   {
@@ -41,6 +52,7 @@ const DEFAULT_CHECKLIST = [
 
 const WhyAtidiClinics = ({ data }) => {
   const [isExpanded, setIsExpanded] = useState(false)
+  const [activeImageIdx, setActiveImageIdx] = useState(0)
   const eyebrow = data?.eyebrow || 'Dental Tourism in India'
   const heading = data?.heading || 'Why NRIs choose India for dental treatment'
   const intro =
@@ -52,6 +64,22 @@ const WhyAtidiClinics = ({ data }) => {
       ? data.highlights
       : DEFAULT_HIGHLIGHTS
   const visibleHighlights = isExpanded ? highlights : highlights.slice(0, INITIAL_HIGHLIGHTS)
+
+  const showcaseImages = Array.isArray(data?.images)
+    ? data.images
+        .slice(0, 8)
+        .map((item, idx) => ({
+          id: item.id || `dental-img-${idx}`,
+          src: resolveImageUrl(item.image),
+          alt: item.alt || (typeof item.image === 'object' && item.image?.alt) || 'Atidi Dental Tourism in India',
+          tag: item.tag || '',
+          caption: item.caption || '',
+        }))
+        .filter((item) => Boolean(item.src))
+    : []
+
+  const safeIdx = showcaseImages.length > 0 ? Math.min(activeImageIdx, showcaseImages.length - 1) : 0
+  const activeShowcase = showcaseImages[safeIdx] || null
 
   const vettingHeading =
     data?.vettingHeading || 'How we choose the best dental clinic and the best dentist for you'
@@ -93,6 +121,60 @@ const WhyAtidiClinics = ({ data }) => {
           <h2 className={styles.heading}>{heading}</h2>
           <p className={styles.intro}>{intro}</p>
         </motion.div>
+
+        {activeShowcase && (
+          <div className={styles.showcaseWrap}>
+            <div className={styles.spotlightStage}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeShowcase.id}
+                  className={styles.spotlightFrame}
+                  initial={{ opacity: 0, scale: 1.02 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35 }}
+                >
+                  <img
+                    src={activeShowcase.src}
+                    alt={activeShowcase.alt}
+                    className={styles.spotlightImg}
+                  />
+                  {activeShowcase.tag && (
+                    <span className={styles.spotlightTag}>{activeShowcase.tag}</span>
+                  )}
+                  <div className={styles.spotlightOverlay}>
+                    {activeShowcase.caption && (
+                      <p className={styles.spotlightCaption}>{activeShowcase.caption}</p>
+                    )}
+                    {showcaseImages.length > 1 && (
+                      <span className={styles.spotlightCounter}>
+                        {safeIdx + 1} / {showcaseImages.length}
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {showcaseImages.length > 1 && (
+              <div className={styles.filmstrip} role="tablist" aria-label="Dental tourism gallery">
+                {showcaseImages.map((img, idx) => (
+                  <button
+                    key={img.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === safeIdx}
+                    className={`${styles.thumbBtn}${idx === safeIdx ? ` ${styles.thumbBtnActive}` : ''}`}
+                    onClick={() => setActiveImageIdx(idx)}
+                  >
+                    <img src={img.src} alt={img.alt} className={styles.thumbImg} loading="lazy" />
+                    {img.tag && <span className={styles.thumbTag}>{img.tag}</span>}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className={styles.highlightsGrid}>
           {visibleHighlights.map((item, idx) => (

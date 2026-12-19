@@ -636,6 +636,42 @@ export const Pages: CollectionConfig = {
               label: 'CTA Button Link',
               defaultValue: '#locations',
             },
+            {
+              name: 'images',
+              type: 'array',
+              label: 'Dental Tourism Showcase Images',
+              labels: { singular: 'Image', plural: 'Images' },
+              maxRows: 8,
+              admin: {
+                description:
+                  'Upload images for the interactive Spotlight + Filmstrip showcase in the Dental Tourism section.',
+              },
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Image',
+                  required: true,
+                },
+                {
+                  name: 'alt',
+                  type: 'text',
+                  label: 'Alt Text',
+                  defaultValue: 'Atidi Dental Tourism in India',
+                },
+                {
+                  name: 'tag',
+                  type: 'text',
+                  label: 'Optional Tag Badge (e.g. Modern Clinic, 3D CBCT)',
+                },
+                {
+                  name: 'caption',
+                  type: 'text',
+                  label: 'Optional Caption',
+                },
+              ],
+            },
           ],
         },
 
@@ -699,6 +735,37 @@ export const Pages: CollectionConfig = {
               labels: { singular: 'Pillar', plural: 'Pillars' },
               fields: [
                 { name: 'text', type: 'text', label: 'Pillar Text', required: true },
+              ],
+            },
+            {
+              name: 'images',
+              type: 'array',
+              label: 'Section Images (Why Atidi Gallery)',
+              labels: { singular: 'Image', plural: 'Images' },
+              maxRows: 4,
+              admin: {
+                description:
+                  'Upload 1 to 4 images to display in a responsive gallery inside the About / Why Atidi section.',
+              },
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Image',
+                  required: true,
+                },
+                {
+                  name: 'alt',
+                  type: 'text',
+                  label: 'Alt Text',
+                  defaultValue: 'Atidi NRI Care',
+                },
+                {
+                  name: 'caption',
+                  type: 'text',
+                  label: 'Optional Caption',
+                },
               ],
             },
           ],
