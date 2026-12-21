@@ -69,7 +69,11 @@ const CostGuide = ({ data }) => {
     'Indicative ranges only. Prices vary slightly by city and clinic; US figures vary by state and insurance.'
   const notes = Array.isArray(data?.notes) && data.notes.length > 0 ? data.notes : DEFAULT_NOTES
   const ctaLabel = data?.ctaLabel || 'Get My Free Treatment Estimate'
-  const ctaLink = data?.ctaLink || 'https://app.atidinricare.com/'
+  const rawCtaLink = data?.ctaLink?.trim()
+  const ctaLink =
+    !rawCtaLink || rawCtaLink === 'https://app.atidinricare.com/'
+      ? '/consultation?type=estimate'
+      : rawCtaLink
   const isExternal = ctaLink.startsWith('http')
   const isHash = ctaLink.startsWith('#')
 

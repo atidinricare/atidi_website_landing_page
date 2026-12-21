@@ -1,5 +1,59 @@
 # Recent Changes
 
+## 2026-12-21
+
+### 02:50 PM — Added Validated Email Field to Consultation Form & Inquiries Table
+- **Files:** `src/components/ConsultationFormClient.jsx`, `src/app/api/consultation/route.ts`, `src/collections/ConsultationRequests.ts`, `src/collections/Pages.ts`, `src/migrations/20261221_consultation_requests.ts`, `src/migrations/20261221_consultation_form_block.ts`, `entrypoint.sh`
+- Added required **Email** field with client-side & server-side email format validation (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) to `/consultation` (with CMS-editable label and placeholder).
+- Added `email` column to **Admin → Inquiries → Consultation Requests** and PostgreSQL (`consultation_requests`), included the patient's email in notification emails, and set `replyTo` to the patient's email.
+
+### 02:43 PM — Removed Logo Box from Consultation Form Panel
+- **File:** `src/components/ConsultationFormClient.jsx`
+- Removed the Atidi logo box above the eyebrow in the `/consultation` left brand panel.
+
+### 02:29 PM — Removed `requestType` Field from Consultation Requests (Admin & PostgreSQL)
+- **Files:** `src/collections/ConsultationRequests.ts`, `src/app/api/consultation/route.ts`, `src/migrations/20261221_consultation_requests.ts`, `entrypoint.sh`
+- Removed `requestType` from the Payload CMS **Consultation Requests** collection and replaced it with `issue` in the Admin table columns (`name`, `location`, `phone`, `issue`, `status`, `createdAt`).
+- Dropped the `request_type` column and `enum_consultation_requests_request_type` enum from local PostgreSQL, migration, and `entrypoint.sh`.
+
+### 02:26 PM — Removed WhatsApp Button from Consultation Form Success Screen
+- **File:** `src/components/ConsultationFormClient.jsx`
+- Removed the **Send via WhatsApp for Faster Reply** button from the post-submission confirmation card, keeping only **Submit Another Request**.
+
+### 01:26 PM — Connected Consultation Form to PostgreSQL Table & SMTP Email
+- **Files:** `src/collections/ConsultationRequests.ts`, `src/payload.config.ts`, `src/app/api/consultation/route.ts`, `src/migrations/20261221_consultation_requests.ts`, `src/migrations/index.ts`, `entrypoint.sh`, `.env.example`, `package.json`
+- Added **Consultation Requests** (`consultation-requests`) Payload CMS collection so every `/consultation` form submission is stored in PostgreSQL and viewable in a table under **Admin → Inquiries → Consultation Requests** (with Name, Location, Phone, Issue, Request Type, Status, and Internal Notes).
+- Connected `POST /api/consultation` to `nodemailer` SMTP email delivery (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `CONSULTATION_TO_EMAIL`) sending formatted HTML + text notifications on every submission.
+- Registered `20261221_consultation_requests` migration and added idempotent table creation in `entrypoint.sh` for automatic dev/prod setup.
+
+### 11:26 AM — Editable Form Field Labels & Placeholders in Consultation CMS Block
+- **Files:** `src/collections/Pages.ts`, `src/components/ConsultationFormClient.jsx`, `src/migrations/20261221_consultation_form_block.ts`, `entrypoint.sh`
+- Removed the separate Free Estimate eyebrow, heading, and submit label fields from `consultationFormBlock`.
+- Added CMS-editable labels and placeholders for all 4 form fields (`Name`, `Location`, `Phone Number`, and `What is the issue?`) connected end-to-end to Payload CMS, local Postgres, migration, and Docker `entrypoint.sh`.
+
+### 11:06 AM — Made Consultation Page Editable in Payload CMS (`consultationFormBlock`)
+- **Files:** `src/collections/Pages.ts`, `src/app/(frontend)/consultation/page.tsx`, `src/components/ConsultationFormClient.jsx`, `src/migrations/20261221_consultation_form_block.ts`, `src/migrations/index.ts`, `entrypoint.sh`
+- Added `consultationFormBlock` to `Pages.ts` so admins can edit the logo, eyebrows, headings (Consultation & Free Estimate), subtitle, bullet highlights, phone/WhatsApp numbers, submit labels, and privacy note from **Admin → Pages → Book Free Consultation** (`slug: consultation`).
+- Registered `20261221_consultation_form_block` (and `20261219_why_clinics_images`) in `src/migrations/index.ts` and added idempotent `CREATE TABLE IF NOT EXISTS` statements to `entrypoint.sh` so both dev and prod auto-create the tables on startup.
+
+### 11:02 AM — Removed Dark Top Background Band on Consultation Page
+- **Files:** `src/components/ConsultationFormClient.jsx`, `src/components/ConsultationForm.module.css`
+- Removed `.bgAccent` and `.bgGlow` from `/consultation` so the page uses the normal warm cream background (`#faf8f5`), and updated `.backLink` to dark slate with terracotta hover.
+
+### 10:07 AM — Removed Mode Switch Pill from Consultation Form
+- **File:** `src/components/ConsultationFormClient.jsx`
+- Removed the `Book Free Consultation / Get Free Estimate` pill toggle at the top of the `/consultation` form (heading and submit label still adapt automatically from the URL `?type=` parameter).
+
+### 09:59 AM — Automatic Custom Table Creation in Docker `entrypoint.sh`
+- **File:** `entrypoint.sh`
+- Added `ensure_custom_tables()` using `psql "$DATABASE_URI"` with `IF NOT EXISTS` checks so Docker deployments on both dev and prod automatically create `pages_blocks_hero_mosaic_tiles`, `pages_blocks_about_atidi_block_images`, `pages_blocks_why_clinics_block_images`, and their `_pages_v_*` version tables before Next.js starts.
+
+### 09:49 AM — Added Consultation & Free Estimate Contact Form Page (`/consultation`)
+- **Files:** `src/app/(frontend)/consultation/page.tsx`, `src/components/ConsultationFormClient.jsx`, `src/components/ConsultationForm.module.css`, `src/app/api/consultation/route.ts`, `src/components/CostGuide.jsx`, `src/components/HomePageClient.jsx`, `src/components/BlogPostClient.jsx`
+- Created a dedicated Atidi-themed consultation & free estimate contact form page at `/consultation` featuring the Atidi NRI Care logo, mode toggle (`Book Free Consultation` / `Get Free Estimate`), and required fields: **Name**, **Location**, **Phone Number**, and **What is the issue?**.
+- Added `/api/consultation` POST handler, client-side validation, success confirmation screen, and an optional pre-filled WhatsApp quick-send action.
+- Wired **Book Free Consultation** (Hero & Blog CTAs) to `/consultation?type=consultation` and **Get My Free Treatment Estimate** (Cost Guide CTA) to `/consultation?type=estimate`.
+
 ## 2026-12-19
 
 ### 04:22 PM — Simplified Standalone 404 Page Not Found

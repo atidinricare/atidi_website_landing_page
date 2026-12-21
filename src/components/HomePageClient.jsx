@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Calendar, Play, X } from 'lucide-react'
 import Image from 'next/image'
@@ -26,7 +27,16 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
   // Hero content with fallbacks
   const headline = heroContent?.headline || "Premium dental care for NRI's, without the premium price."
   const subheadline = heroContent?.subheadline || "ATIDI NRI CARE connects NRIs to verified top premium dental hospitals in India & USA. We provide world-class treatment in India with seamless follow-up care when you return to the USA. At Atidi dental treatments are 70–90% cheaper than in USA without compromising quality."
-  const ctaPrimary = heroContent?.ctaPrimary || { label: 'Book an Appointment', link: 'https://app.atidinricare.com/' }
+  const rawPrimary = heroContent?.ctaPrimary || { label: 'Book Free Consultation', link: '/consultation?type=consultation' }
+  const primaryLink =
+    !rawPrimary?.link || rawPrimary.link === 'https://app.atidinricare.com/'
+      ? '/consultation?type=consultation'
+      : rawPrimary.link
+  const ctaPrimary = {
+    label: rawPrimary?.label || 'Book Free Consultation',
+    link: primaryLink,
+  }
+  const isPrimaryExternal = ctaPrimary.link.startsWith('http')
   const ctaSecondary = heroContent?.ctaSecondary || { label: 'Watch Our Story', link: '' }
   const heroStats = heroContent?.stats?.length > 0 ? heroContent.stats : [
     { value: '24/7', label: 'Free Teleconsultation' },
@@ -112,10 +122,17 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.2 }}
           >
-            <a href={ctaPrimary.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              <Calendar size={18} />
-              {ctaPrimary.label}
-            </a>
+            {isPrimaryExternal ? (
+              <a href={ctaPrimary.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                <Calendar size={18} />
+                {ctaPrimary.label}
+              </a>
+            ) : (
+              <Link href={ctaPrimary.link} className="btn btn-primary">
+                <Calendar size={18} />
+                {ctaPrimary.label}
+              </Link>
+            )}
             <button className="btn btn-outline" onClick={() => setShowStoryVideo(true)}>
               <Play size={18} />
               {ctaSecondary.label}

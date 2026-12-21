@@ -1,5 +1,30 @@
 # Database Schema Updates
 
+## 2026-12-21 — 01:26 PM
+
+### Consultation Requests Table (`consultation-requests` collection)
+- **Payload Config:** `src/collections/ConsultationRequests.ts` (registered in `src/payload.config.ts`)
+- **Migration:** `src/migrations/20261221_consultation_requests.ts` (registered in `src/migrations/index.ts` and auto-ensured in `entrypoint.sh`)
+- **New Table & Types:**
+  - `public.consultation_requests` (`id`, `name`, `location`, `phone`, `issue`, `request_type`, `status`, `notes`, `updated_at`, `created_at`)
+  - Enums: `enum_consultation_requests_request_type`, `enum_consultation_requests_status`
+  - Added `consultation_requests_id` FK column + index to `payload_locked_documents_rels`
+
+---
+
+## 2026-12-21 — 11:06 AM
+
+### Consultation Form Section (`consultationFormBlock` on `Pages`)
+- **Payload Config:** `src/collections/Pages.ts` (`consultationFormBlock`)
+- **Migration:** `src/migrations/20261221_consultation_form_block.ts` (registered in `src/migrations/index.ts` and auto-ensured in `entrypoint.sh`)
+- **New Tables:**
+  1. `public.pages_blocks_consultation_form_block`
+  2. `public.pages_blocks_consultation_form_block_perks`
+  3. `public._pages_v_blocks_consultation_form_block`
+  4. `public._pages_v_blocks_consultation_form_block_perks`
+
+---
+
 ## 2026-12-19 — 03:30 PM
 
 ### Dental Tourism Showcase Images (`images` array on `Pages` → `whyClinicsBlock`)
