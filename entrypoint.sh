@@ -65,6 +65,141 @@ run_migrations() {
   log "Pending migrations will run via prodMigrations on application startup"
 }
 
+ensure_custom_tables() {
+  if ! command -v psql >/dev/null 2>&1; then
+    return 0
+  fi
+
+  log "Ensuring custom CMS block tables exist..."
+  psql "$DATABASE_URI" -v ON_ERROR_STOP=1 <<'SQL'
+CREATE TABLE IF NOT EXISTS "pages_blocks_hero_mosaic_tiles" (
+  "_order" integer NOT NULL,
+  "_parent_id" varchar NOT NULL,
+  "id" varchar PRIMARY KEY NOT NULL,
+  "image_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "image_url" varchar,
+  "video_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "video_url" varchar,
+  "alt" varchar DEFAULT 'Atidi NRI Care'
+);
+CREATE INDEX IF NOT EXISTS "pages_blocks_hero_mosaic_tiles_order_idx" ON "pages_blocks_hero_mosaic_tiles" ("_order");
+CREATE INDEX IF NOT EXISTS "pages_blocks_hero_mosaic_tiles_parent_id_idx" ON "pages_blocks_hero_mosaic_tiles" ("_parent_id");
+CREATE INDEX IF NOT EXISTS "pages_blocks_hero_mosaic_tiles_image_idx" ON "pages_blocks_hero_mosaic_tiles" ("image_id");
+CREATE INDEX IF NOT EXISTS "pages_blocks_hero_mosaic_tiles_video_idx" ON "pages_blocks_hero_mosaic_tiles" ("video_id");
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'pages_blocks_hero_mosaic_tiles_parent_id_fk') THEN
+    ALTER TABLE "pages_blocks_hero_mosaic_tiles"
+      ADD CONSTRAINT "pages_blocks_hero_mosaic_tiles_parent_id_fk"
+      FOREIGN KEY ("_parent_id") REFERENCES "pages_blocks_hero"("id") ON DELETE CASCADE;
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" serial PRIMARY KEY NOT NULL,
+  "image_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "image_url" varchar,
+  "video_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "video_url" varchar,
+  "alt" varchar DEFAULT 'Atidi NRI Care',
+  "_uuid" varchar
+);
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles_order_idx" ON "_pages_v_blocks_hero_mosaic_tiles" ("_order");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles_parent_id_idx" ON "_pages_v_blocks_hero_mosaic_tiles" ("_parent_id");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles_image_idx" ON "_pages_v_blocks_hero_mosaic_tiles" ("image_id");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_hero_mosaic_tiles_video_idx" ON "_pages_v_blocks_hero_mosaic_tiles" ("video_id");
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = '_pages_v_blocks_hero_mosaic_tiles_parent_id_fk') THEN
+    ALTER TABLE "_pages_v_blocks_hero_mosaic_tiles"
+      ADD CONSTRAINT "_pages_v_blocks_hero_mosaic_tiles_parent_id_fk"
+      FOREIGN KEY ("_parent_id") REFERENCES "_pages_v_blocks_hero"("id") ON DELETE CASCADE;
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS "pages_blocks_about_atidi_block_images" (
+  "_order" integer NOT NULL,
+  "_parent_id" varchar NOT NULL,
+  "id" varchar PRIMARY KEY NOT NULL,
+  "image_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "alt" varchar DEFAULT 'Atidi NRI Care',
+  "caption" varchar
+);
+CREATE INDEX IF NOT EXISTS "pages_blocks_about_atidi_block_images_order_idx" ON "pages_blocks_about_atidi_block_images" ("_order");
+CREATE INDEX IF NOT EXISTS "pages_blocks_about_atidi_block_images_parent_id_idx" ON "pages_blocks_about_atidi_block_images" ("_parent_id");
+CREATE INDEX IF NOT EXISTS "pages_blocks_about_atidi_block_images_image_idx" ON "pages_blocks_about_atidi_block_images" ("image_id");
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'pages_blocks_about_atidi_block_images_parent_id_fk') THEN
+    ALTER TABLE "pages_blocks_about_atidi_block_images"
+      ADD CONSTRAINT "pages_blocks_about_atidi_block_images_parent_id_fk"
+      FOREIGN KEY ("_parent_id") REFERENCES "pages_blocks_about_atidi_block"("id") ON DELETE CASCADE;
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS "_pages_v_blocks_about_atidi_block_images" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" serial PRIMARY KEY NOT NULL,
+  "image_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "alt" varchar DEFAULT 'Atidi NRI Care',
+  "caption" varchar,
+  "_uuid" varchar
+);
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_about_atidi_block_images_order_idx" ON "_pages_v_blocks_about_atidi_block_images" ("_order");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_about_atidi_block_images_parent_id_idx" ON "_pages_v_blocks_about_atidi_block_images" ("_parent_id");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_about_atidi_block_images_image_idx" ON "_pages_v_blocks_about_atidi_block_images" ("image_id");
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = '_pages_v_blocks_about_atidi_block_images_parent_id_fk') THEN
+    ALTER TABLE "_pages_v_blocks_about_atidi_block_images"
+      ADD CONSTRAINT "_pages_v_blocks_about_atidi_block_images_parent_id_fk"
+      FOREIGN KEY ("_parent_id") REFERENCES "_pages_v_blocks_about_atidi_block"("id") ON DELETE CASCADE;
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS "pages_blocks_why_clinics_block_images" (
+  "_order" integer NOT NULL,
+  "_parent_id" varchar NOT NULL,
+  "id" varchar PRIMARY KEY NOT NULL,
+  "image_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "alt" varchar DEFAULT 'Atidi Dental Tourism in India',
+  "tag" varchar,
+  "caption" varchar
+);
+CREATE INDEX IF NOT EXISTS "pages_blocks_why_clinics_block_images_order_idx" ON "pages_blocks_why_clinics_block_images" ("_order");
+CREATE INDEX IF NOT EXISTS "pages_blocks_why_clinics_block_images_parent_id_idx" ON "pages_blocks_why_clinics_block_images" ("_parent_id");
+CREATE INDEX IF NOT EXISTS "pages_blocks_why_clinics_block_images_image_idx" ON "pages_blocks_why_clinics_block_images" ("image_id");
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'pages_blocks_why_clinics_block_images_parent_id_fk') THEN
+    ALTER TABLE "pages_blocks_why_clinics_block_images"
+      ADD CONSTRAINT "pages_blocks_why_clinics_block_images_parent_id_fk"
+      FOREIGN KEY ("_parent_id") REFERENCES "pages_blocks_why_clinics_block"("id") ON DELETE CASCADE;
+  END IF;
+END $$;
+
+CREATE TABLE IF NOT EXISTS "_pages_v_blocks_why_clinics_block_images" (
+  "_order" integer NOT NULL,
+  "_parent_id" integer NOT NULL,
+  "id" serial PRIMARY KEY NOT NULL,
+  "image_id" integer REFERENCES "media"("id") ON DELETE SET NULL,
+  "alt" varchar DEFAULT 'Atidi Dental Tourism in India',
+  "tag" varchar,
+  "caption" varchar,
+  "_uuid" varchar
+);
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_why_clinics_block_images_order_idx" ON "_pages_v_blocks_why_clinics_block_images" ("_order");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_why_clinics_block_images_parent_id_idx" ON "_pages_v_blocks_why_clinics_block_images" ("_parent_id");
+CREATE INDEX IF NOT EXISTS "_pages_v_blocks_why_clinics_block_images_image_idx" ON "_pages_v_blocks_why_clinics_block_images" ("image_id");
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = '_pages_v_blocks_why_clinics_block_images_parent_id_fk') THEN
+    ALTER TABLE "_pages_v_blocks_why_clinics_block_images"
+      ADD CONSTRAINT "_pages_v_blocks_why_clinics_block_images_parent_id_fk"
+      FOREIGN KEY ("_parent_id") REFERENCES "_pages_v_blocks_why_clinics_block"("id") ON DELETE CASCADE;
+  END IF;
+END $$;
+SQL
+  log "Custom CMS block tables verified"
+}
+
 start_server() {
   if [ -f ./server.js ]; then
     log "Starting Atidi (Next.js standalone) on ${HOSTNAME}:${PORT}"
@@ -77,4 +212,5 @@ start_server() {
 
 wait_for_database
 run_migrations
+ensure_custom_tables
 start_server
