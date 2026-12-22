@@ -661,14 +661,14 @@ body.panel-open {
 }
 
 /* Zoom each tile toward the center of the mosaic so the full video is clearly visible */
-.hero-mosaic-tile-1.is-active { transform: translate(12%, 14%) scale(1.24); }
-.hero-mosaic-tile-2.is-active { transform: translate(0%, 14%) scale(1.24); }
-.hero-mosaic-tile-3.is-active { transform: translate(-12%, 10%) scale(1.22); }
-.hero-mosaic-tile-4.is-active { transform: translate(12%, 0%) scale(1.24); }
-.hero-mosaic-tile-5.is-active { transform: translate(-12%, 0%) scale(1.24); }
-.hero-mosaic-tile-6.is-active { transform: translate(14%, -14%) scale(1.24); }
-.hero-mosaic-tile-7.is-active { transform: translate(0%, -14%) scale(1.24); }
-.hero-mosaic-tile-8.is-active { transform: translate(-12%, -16%) scale(1.24); }
+.hero-mosaic-tile-1.is-active { transform: translate(7%, 8%) scale(1.14); }
+.hero-mosaic-tile-2.is-active { transform: translate(0%, 8%) scale(1.14); }
+.hero-mosaic-tile-3.is-active { transform: translate(-7%, 6%) scale(1.13); }
+.hero-mosaic-tile-4.is-active { transform: translate(7%, 0%) scale(1.14); }
+.hero-mosaic-tile-5.is-active { transform: translate(-7%, 0%) scale(1.14); }
+.hero-mosaic-tile-6.is-active { transform: translate(8%, -8%) scale(1.14); }
+.hero-mosaic-tile-7.is-active { transform: translate(0%, -8%) scale(1.14); }
+.hero-mosaic-tile-8.is-active { transform: translate(-7%, -9%) scale(1.14); }
 
 /* Staggered zigzag layout around the centered Atidi logo */
 .hero-mosaic-tile-1 { grid-column: 1 / 6;  grid-row: 1 / 3; }
@@ -1163,14 +1163,14 @@ body.panel-open {
     gap: 8px;
   }
 
-  .hero-mosaic-tile-1.is-active { transform: translate(8%, 10%) scale(1.16); }
-  .hero-mosaic-tile-2.is-active { transform: translate(0%, 10%) scale(1.16); }
-  .hero-mosaic-tile-3.is-active { transform: translate(-8%, 8%) scale(1.15); }
-  .hero-mosaic-tile-4.is-active { transform: translate(8%, 0%) scale(1.16); }
-  .hero-mosaic-tile-5.is-active { transform: translate(-8%, 0%) scale(1.16); }
-  .hero-mosaic-tile-6.is-active { transform: translate(10%, -10%) scale(1.16); }
-  .hero-mosaic-tile-7.is-active { transform: translate(0%, -10%) scale(1.16); }
-  .hero-mosaic-tile-8.is-active { transform: translate(-8%, -12%) scale(1.16); }
+  .hero-mosaic-tile-1.is-active { transform: translate(5%, 6%) scale(1.10); }
+  .hero-mosaic-tile-2.is-active { transform: translate(0%, 6%) scale(1.10); }
+  .hero-mosaic-tile-3.is-active { transform: translate(-5%, 5%) scale(1.09); }
+  .hero-mosaic-tile-4.is-active { transform: translate(5%, 0%) scale(1.10); }
+  .hero-mosaic-tile-5.is-active { transform: translate(-5%, 0%) scale(1.10); }
+  .hero-mosaic-tile-6.is-active { transform: translate(6%, -6%) scale(1.10); }
+  .hero-mosaic-tile-7.is-active { transform: translate(0%, -6%) scale(1.10); }
+  .hero-mosaic-tile-8.is-active { transform: translate(-5%, -7%) scale(1.10); }
 
 
   .footer-grid {
@@ -1260,14 +1260,14 @@ body.panel-open {
     gap: 6px;
   }
 
-  .hero-mosaic-tile-1.is-active { transform: translate(6%, 8%) scale(1.12); }
-  .hero-mosaic-tile-2.is-active { transform: translate(0%, 8%) scale(1.12); }
-  .hero-mosaic-tile-3.is-active { transform: translate(-6%, 6%) scale(1.12); }
-  .hero-mosaic-tile-4.is-active { transform: translate(6%, 0%) scale(1.12); }
-  .hero-mosaic-tile-5.is-active { transform: translate(-6%, 0%) scale(1.12); }
-  .hero-mosaic-tile-6.is-active { transform: translate(8%, -8%) scale(1.12); }
-  .hero-mosaic-tile-7.is-active { transform: translate(0%, -8%) scale(1.12); }
-  .hero-mosaic-tile-8.is-active { transform: translate(-6%, -10%) scale(1.12); }
+  .hero-mosaic-tile-1.is-active { transform: translate(4%, 5%) scale(1.07); }
+  .hero-mosaic-tile-2.is-active { transform: translate(0%, 5%) scale(1.07); }
+  .hero-mosaic-tile-3.is-active { transform: translate(-4%, 4%) scale(1.07); }
+  .hero-mosaic-tile-4.is-active { transform: translate(4%, 0%) scale(1.07); }
+  .hero-mosaic-tile-5.is-active { transform: translate(-4%, 0%) scale(1.07); }
+  .hero-mosaic-tile-6.is-active { transform: translate(5%, -5%) scale(1.07); }
+  .hero-mosaic-tile-7.is-active { transform: translate(0%, -5%) scale(1.07); }
+  .hero-mosaic-tile-8.is-active { transform: translate(-4%, -6%) scale(1.07); }
 
   .footer-grid {
     grid-template-columns: 1fr;

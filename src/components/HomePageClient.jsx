@@ -182,9 +182,8 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         onSelectTreatment={handleSelectTreatment}
       />
 
-      {/* COST GUIDE (temporarily hidden)
+      {/* COST GUIDE */}
       <CostGuide data={costGuide} />
-      */}
 
       {/* HOW IT WORKS */}
       <HowItWorks data={howItWorks} />
@@ -197,9 +196,8 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         onSelectLocation={handleSelectLocation}
       />
 
-      {/* WHY ATIDI CLINICS / DENTAL TOURISM (temporarily hidden)
+      {/* WHY ATIDI CLINICS */}
       <WhyAtidiClinics data={whyClinics} />
-      */}
 
       {/* TESTIMONIALS */}
       <Testimonials
@@ -207,9 +205,8 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
         testimonialsHeader={testimonialsHeader}
       />
 
-      {/* ABOUT / WHY ATIDI (temporarily hidden)
+      {/* ABOUT / WHY ATIDI */}
       <AboutAtidi data={aboutAtidi} />
-      */}
 
       {/* FAQ */}
       <FAQ faqs={faqs} faqBlock={faqBlock} />

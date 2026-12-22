@@ -423,17 +423,6 @@ const Locations = ({ indiaLocations = [], usLocations = [], locationsHeader, onS
           </motion.div>
         )}
       </div>
-
-      {/* Background text */}
-      <motion.span
-        className={styles.bgText}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 0.02 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1.5 }}
-      >
-        GLOBAL
-      </motion.span>
     </section>
   );
 };

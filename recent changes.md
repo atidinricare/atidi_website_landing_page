@@ -2,6 +2,22 @@
 
 ## 2026-12-22
 
+### 09:16 PM — Reduced Hero Mosaic Tile Hover/Tap Zoom Scale
+- **File:** `src/app/(frontend)/globals.css`
+- Reduced `.hero-mosaic-tile-*.is-active` zoom scale and translate offsets across desktop (`1.24` → `1.14`), tablet (`1.16` → `1.10`), and mobile (`1.12` → `1.07`) for a subtler, cleaner zoom effect.
+
+### 09:14 PM — Removed Patchy Background from Atidi Logo (`AthidiLogo.webp` / `AthidiLogo.png`)
+- **Files:** `public/AthidiLogo.webp`, `public/AthidiLogo.png`
+- Converted the off-white/lavender opaque background of `AthidiLogo.webp` and `AthidiLogo.png` into a clean transparent background with smooth anti-aliased edges so the logo blends seamlessly into any background without looking patchy.
+
+### 09:08 PM — Removed `GLOBAL` Background Watermark from Locations Section
+- **File:** `src/components/Locations.jsx`
+- Removed the large `GLOBAL` background watermark text (`styles.bgText`) from the Locations section.
+
+### 09:05 PM — Re-enabled Cost Guide, Dental Tourism, and About Atidi Sections
+- **File:** `src/components/HomePageClient.jsx`
+- Unhid `<CostGuide />`, `<WhyAtidiClinics />` (Dental Tourism), and `<AboutAtidi />` on the home page so all three sections are visible again.
+
 ### 01:55 PM — Temporarily Hid Cost Guide, Dental Tourism, and About Atidi Sections
 - **File:** `src/components/HomePageClient.jsx`
 - Temporarily commented out `<CostGuide />`, `<WhyAtidiClinics />` (Dental Tourism), and `<AboutAtidi />` on the home page while keeping all components and Payload CMS blocks intact for easy re-enabling later.
