@@ -1,5 +1,11 @@
 # Recent Changes
 
+## 2026-12-22
+
+### 01:42 PM — Temporarily Hid Cost Guide, Dental Tourism, and About Atidi Sections
+- **File:** `src/components/HomePageClient.jsx`
+- Temporarily commented out `<CostGuide />`, `<WhyAtidiClinics />` (Dental Tourism), and `<AboutAtidi />` on the home page while keeping all components and Payload CMS blocks intact for easy re-enabling later.
+
 ## 2026-12-19
 
 ### 10:11 AM — Simplified Dental Tourism Section with "Read More / Read Less" After 2 Cards
