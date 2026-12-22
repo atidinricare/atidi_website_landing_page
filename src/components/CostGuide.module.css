@@ -132,7 +132,8 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.65rem 1.3rem;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
   border-radius: 999px;
   font-family: var(--font-body);
   font-size: 0.875rem;
@@ -312,8 +313,11 @@
 
   .seeMoreBtn,
   .hideBtn {
-    padding: 0.58rem 1.05rem;
-    font-size: 0.8rem;
+    width: 100%;
+    max-width: 280px;
+    min-height: 44px;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.85rem;
   }
 
   .notesGrid {
@@ -348,5 +352,10 @@
   .table td {
     padding: 0.58rem 0.45rem;
     font-size: 0.7rem;
+  }
+
+  .seeMoreBtn,
+  .hideBtn {
+    max-width: 100%;
   }
 }

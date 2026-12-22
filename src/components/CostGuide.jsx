@@ -7,7 +7,6 @@ import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
 import styles from './CostGuide.module.css'
 
 const INITIAL_ROWS = 2
-const LOAD_MORE_STEP = 4
 const NOTE_WORD_LIMIT = 20
 
 const truncateWords = (text, limit) => {
@@ -54,15 +53,14 @@ const CostGuide = ({ data }) => {
     data?.intro ||
     'Treatment at an Atidi partner dental clinic costs a fraction of US fees, for the same materials and implant brands. The ranges below show typical costs across our partner clinics. Your final quote depends on your X-rays, the materials you choose and how many teeth are treated, and you get it in writing before treatment starts.'
   const rows = Array.isArray(data?.rows) && data.rows.length > 0 ? data.rows : DEFAULT_ROWS
-  const [visibleCount, setVisibleCount] = useState(INITIAL_ROWS)
+  const [isExpanded, setIsExpanded] = useState(false)
   const [expandedNotes, setExpandedNotes] = useState({})
   const toggleNote = (key) => {
     setExpandedNotes((prev) => ({ ...prev, [key]: !prev[key] }))
   }
-  const visibleRows = rows.slice(0, visibleCount)
-  const hasMore = visibleCount < rows.length
-  const isExpanded = visibleCount > INITIAL_ROWS
-  const remaining = Math.max(rows.length - visibleCount, 0)
+  const visibleRows = isExpanded ? rows : rows.slice(0, INITIAL_ROWS)
+  const hasMore = rows.length > INITIAL_ROWS && !isExpanded
+  const remaining = Math.max(rows.length - INITIAL_ROWS, 0)
   const hasUsaCost = rows.some((row) => Boolean(row?.usaCost && String(row.usaCost).trim()))
   const disclaimer =
     data?.disclaimer ||
@@ -127,26 +125,27 @@ const CostGuide = ({ data }) => {
           </table>
         </motion.div>
 
-        {(hasMore || isExpanded) && (
+        {rows.length > INITIAL_ROWS && (
           <div className={styles.tableActions}>
-            {hasMore && (
+            {hasMore ? (
               <button
                 type="button"
                 className={styles.seeMoreBtn}
-                onClick={() => setVisibleCount((prev) => Math.min(prev + LOAD_MORE_STEP, rows.length))}
+                onClick={() => setIsExpanded(true)}
+                aria-expanded={false}
               >
                 <span>See More</span>
-                <span className={styles.remainingBadge}>+{Math.min(LOAD_MORE_STEP, remaining)}</span>
+                <span className={styles.remainingBadge}>+{remaining}</span>
                 <ChevronDown size={16} />
               </button>
-            )}
-            {isExpanded && (
+            ) : (
               <button
                 type="button"
                 className={styles.hideBtn}
-                onClick={() => setVisibleCount(INITIAL_ROWS)}
+                onClick={() => setIsExpanded(false)}
+                aria-expanded={true}
               >
-                <span>Hide</span>
+                <span>See Less</span>
                 <ChevronUp size={16} />
               </button>
             )}

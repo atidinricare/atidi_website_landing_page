@@ -4,33 +4,27 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Plus, Minus } from 'lucide-react';
 import styles from './Treatments.module.css';
 
-const DESKTOP_CONFIG = { initial: 12, step: 4 }; // 4 cols × 3 rows
-const TABLET_CONFIG = { initial: 4, step: 4 };   // 2 cols × 2 rows
-const MOBILE_CONFIG = { initial: 3, step: 3 };   // 1 col × 3 rows
+const DESKTOP_INITIAL = 12; // 4 cols × 3 rows
+const TABLET_INITIAL = 4;   // 2 cols × 2 rows
+const MOBILE_INITIAL = 3;   // 1 col × 3 rows
 
-const getResponsiveConfig = (width) => {
-  if (width <= 768) return MOBILE_CONFIG;
-  if (width <= 1200) return TABLET_CONFIG;
-  return DESKTOP_CONFIG;
+const getResponsiveInitial = (width) => {
+  if (width <= 768) return MOBILE_INITIAL;
+  if (width <= 1200) return TABLET_INITIAL;
+  return DESKTOP_INITIAL;
 };
 
 const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) => {
-  const [config, setConfig] = useState(DESKTOP_CONFIG);
-  const [visibleCount, setVisibleCount] = useState(DESKTOP_CONFIG.initial);
+  const [initialCount, setInitialCount] = useState(DESKTOP_INITIAL);
+  const [isExpanded, setIsExpanded] = useState(false);
   const sectionRef = useRef(null);
   const loadMoreRef = useRef(null);
   const shouldScrollOnCollapseRef = useRef(false);
 
   useEffect(() => {
     const updateForViewport = () => {
-      const next = getResponsiveConfig(window.innerWidth);
-      setConfig((prev) => {
-        if (prev.initial !== next.initial || prev.step !== next.step) {
-          setVisibleCount(next.initial);
-          return next;
-        }
-        return prev;
-      });
+      const next = getResponsiveInitial(window.innerWidth);
+      setInitialCount((prev) => (prev !== next ? next : prev));
     };
 
     updateForViewport();
@@ -38,19 +32,18 @@ const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) =>
     return () => window.removeEventListener('resize', updateForViewport);
   }, []);
 
+  const visibleCount = isExpanded ? treatments.length : Math.min(initialCount, treatments.length);
   const visibleTreatments = treatments.slice(0, visibleCount);
-  const hasMore = visibleCount < treatments.length;
-  const isExpanded = visibleCount > config.initial;
-  const remaining = Math.max(treatments.length - visibleCount, 0);
-  const batchStart = Math.max(config.initial, visibleCount - config.step);
+  const hasMore = treatments.length > initialCount && !isExpanded;
+  const remaining = Math.max(treatments.length - initialCount, 0);
 
-  const handleLoadMore = () => {
-    setVisibleCount(prev => Math.min(prev + config.step, treatments.length));
+  const handleLoadAll = () => {
+    setIsExpanded(true);
   };
 
-  const handleShowLess = () => {
+  const handleSeeLess = () => {
     shouldScrollOnCollapseRef.current = true;
-    setVisibleCount(config.initial);
+    setIsExpanded(false);
   };
 
   const handleExitComplete = () => {
@@ -202,14 +195,14 @@ const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) =>
                 key={treatment.id}
                 className={styles.card}
                 onClick={() => onSelectTreatment(treatment)}
-                initial={{ opacity: 0, y: index < config.initial ? 40 : 24 }}
+                initial={{ opacity: 0, y: index < initialCount ? 40 : 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12, transition: { duration: 0.2 } }}
                 transition={{
-                  duration: index < config.initial ? 0.5 : 0.4,
-                  delay: index < config.initial
+                  duration: index < initialCount ? 0.5 : 0.35,
+                  delay: index < initialCount
                     ? Math.min(index * 0.04, 0.5)
-                    : Math.max(0, index - batchStart) * 0.06,
+                    : Math.min(Math.max(0, index - initialCount) * 0.03, 0.35),
                 }}
               >
                 <div className={styles.cardInner}>
@@ -244,20 +237,20 @@ const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) =>
           </AnimatePresence>
         </div>
 
-        {/* Load More / Show Less Buttons */}
-        {(hasMore || isExpanded) && (
+        {/* Load More / See Less Button */}
+        {treatments.length > initialCount && (
           <motion.div
             ref={loadMoreRef}
             className={styles.loadMoreWrapper}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
           >
             {hasMore ? (
               <button
                 type="button"
                 className={styles.loadMoreBtn}
-                onClick={handleLoadMore}
+                onClick={handleLoadAll}
               >
                 <Plus size={18} />
                 <span>Load More Treatments</span>
@@ -267,10 +260,10 @@ const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) =>
               <button
                 type="button"
                 className={`${styles.loadMoreBtn} ${styles.showLessBtn}`}
-                onClick={handleShowLess}
+                onClick={handleSeeLess}
               >
                 <Minus size={18} />
-                <span>Show Less Treatments</span>
+                <span>See Less</span>
               </button>
             )}
           </motion.div>

@@ -2,6 +2,25 @@
 
 ## 2026-12-22
 
+### 09:54 PM — Kept All FAQ Questions Collapsed by Default
+- **File:** `src/components/FAQ.jsx`
+- Changed initial `expandedIndex` state from `0` to `null` (and reset to `null` when collapsing expanded FAQ items) so the first FAQ question is no longer open by default.
+
+### 09:51 PM — Updated Locations "Explore More Locations" to Load All at Once
+- **Files:** `src/components/Locations.jsx`, `src/components/Locations.module.css`
+- Changed **Explore More Locations** for both **India** and **USA** tabs to reveal all remaining locations in a single click (with smooth capped stagger animation) and switch to **Show Less** to collapse back to the initial 3 cards.
+- Tuned button sizing and touch targets for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px` / `≤ 480px`).
+
+### 09:47 PM — Updated Treatment Pricing ("Cost Guide") See More to Load All Rows at Once
+- **Files:** `src/components/CostGuide.jsx`, `src/components/CostGuide.module.css`
+- Changed the Treatment Pricing (`CostGuide`) **See More** button to expand all remaining pricing rows in a single click (showing `+{remaining}` total remaining rows) and toggle to a **See Less** button to collapse back to the initial 2 rows.
+- Tuned button sizing and touch targets for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px` / `≤ 480px`).
+
+### 09:42 PM — Updated Treatments "Load More" to Load All at Once with Responsive "See Less" Toggle
+- **Files:** `src/components/Treatments.jsx`, `src/components/Treatments.module.css`
+- Changed **Load More Treatments** to expand all remaining treatments in a single click (instead of row-by-row) while keeping responsive initial counts (desktop: `12`, tablet: `4`, mobile: `3`).
+- Added a **See Less** collapse button with smooth scroll-back and responsive sizing across desktop, tablet (`≤ 1200px`), and mobile (`≤ 768px` / `≤ 480px`).
+
 ### 09:16 PM — Reduced Hero Mosaic Tile Hover/Tap Zoom Scale
 - **File:** `src/app/(frontend)/globals.css`
 - Reduced `.hero-mosaic-tile-*.is-active` zoom scale and translate offsets across desktop (`1.24` → `1.14`), tablet (`1.16` → `1.10`), and mobile (`1.12` → `1.07`) for a subtler, cleaner zoom effect.

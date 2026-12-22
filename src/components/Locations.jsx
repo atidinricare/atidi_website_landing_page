@@ -5,7 +5,6 @@ import { MapPin, ArrowUpRight, Plane, Stethoscope, Plus, Minus } from 'lucide-re
 import styles from './Locations.module.css';
 
 const INITIAL_COUNT = 3;
-const LOAD_MORE_COUNT = 3;
 
 // Default state group order when not configured in CMS
 const DEFAULT_STATE_ORDER = ['Andhra Pradesh', 'Telangana', 'Karnataka', 'Tamil Nadu'];
@@ -74,7 +73,7 @@ const Locations = ({ indiaLocations = [], usLocations = [], locationsHeader, onS
   const usaRemaining = Math.max(usLocations.length - usaVisibleCount, 0);
 
   const handleLoadMoreIndia = () => {
-    setIndiaVisibleCount(prev => Math.min(prev + LOAD_MORE_COUNT, indiaTotal));
+    setIndiaVisibleCount(indiaTotal);
   };
 
   const handleShowLessIndia = () => {
@@ -82,7 +81,7 @@ const Locations = ({ indiaLocations = [], usLocations = [], locationsHeader, onS
   };
 
   const handleLoadMoreUsa = () => {
-    setUsaVisibleCount(prev => Math.min(prev + LOAD_MORE_COUNT, usLocations.length));
+    setUsaVisibleCount(usLocations.length);
   };
 
   const handleShowLessUsa = () => {
@@ -289,9 +288,9 @@ const Locations = ({ indiaLocations = [], usLocations = [], locationsHeader, onS
                         key={location.id}
                         className={`${styles.card} ${styles.indiaCard}`}
                         onClick={() => onSelectLocation(location)}
-                        initial={{ opacity: 0, y: 40 }}
+                        initial={{ opacity: 0, y: 24 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: groupIndex * 0.1 + index * 0.05 }}
+                        transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.25) }}
                       >
                         <div className={styles.cardInner}>
                           <div className={styles.cardTop}>
@@ -333,9 +332,9 @@ const Locations = ({ indiaLocations = [], usLocations = [], locationsHeader, onS
                   key={location.id}
                   className={`${styles.card} ${styles.usaCard}`}
                   onClick={() => onSelectLocation(location)}
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.35, delay: Math.min(index * 0.03, 0.25) }}
                 >
                   <div className={styles.cardInner}>
                     <div className={styles.cardTop}>

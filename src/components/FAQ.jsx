@@ -69,7 +69,7 @@ const fallbackFaqs = [
 const formatNumber = (num) => String(num).padStart(2, '0');
 
 const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
-  const [expandedIndex, setExpandedIndex] = useState(0);
+  const [expandedIndex, setExpandedIndex] = useState(null);
   const [showAll, setShowAll] = useState(false);
   const sectionRef = useRef(null);
   const loadMoreRef = useRef(null);
@@ -83,7 +83,7 @@ const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
   const handleToggleShowAll = () => {
     if (showAll) {
       shouldScrollOnCollapseRef.current = true;
-      setExpandedIndex((prev) => (prev >= INITIAL_COUNT ? 0 : prev));
+      setExpandedIndex((prev) => (prev !== null && prev >= INITIAL_COUNT ? null : prev));
     }
     setShowAll((prev) => !prev);
   };
