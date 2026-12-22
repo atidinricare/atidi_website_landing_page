@@ -2,6 +2,10 @@
 
 ## 2026-12-22
 
+### 01:55 PM — Temporarily Hid Cost Guide, Dental Tourism, and About Atidi Sections
+- **File:** `src/components/HomePageClient.jsx`
+- Temporarily commented out `<CostGuide />`, `<WhyAtidiClinics />` (Dental Tourism), and `<AboutAtidi />` on the home page while keeping all components and Payload CMS blocks intact for easy re-enabling later.
+
 ### 10:21 AM — Switched Consultation Form Email Delivery to Brevo HTTP API
 - **Files:** `src/app/api/consultation/route.ts`, `.env.example`
 - Updated `POST /api/consultation` to send email notifications via **Brevo Transactional HTTP API** (`https://api.brevo.com/v3/smtp/email`) using `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` (or `BREVO_SUPPORT_EMAIL`), `BREVO_SENDER_NAME`, and `CONSULTATION_TO_EMAIL` (`contact@atidinricare.com`), with `replyTo` set to the submitted email.
