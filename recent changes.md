@@ -1,5 +1,12 @@
 # Recent Changes
 
+## 2026-12-22
+
+### 10:21 AM — Switched Consultation Form Email Delivery to Brevo HTTP API
+- **Files:** `src/app/api/consultation/route.ts`, `.env.example`
+- Updated `POST /api/consultation` to send email notifications via **Brevo Transactional HTTP API** (`https://api.brevo.com/v3/smtp/email`) using `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` (or `BREVO_SUPPORT_EMAIL`), `BREVO_SENDER_NAME`, and `CONSULTATION_TO_EMAIL` (`contact@atidinricare.com`), with `replyTo` set to the submitted email.
+- Kept SMTP as an optional fallback only when `BREVO_API_KEY` is not set.
+
 ## 2026-12-21
 
 ### 02:50 PM — Added Validated Email Field to Consultation Form & Inquiries Table
