@@ -2,6 +2,11 @@
 
 ## 2026-12-22
 
+### 10:25 PM — Removed SQL Statements from `entrypoint.sh` (Relying on Versioned Payload Migrations)
+- **File:** `entrypoint.sh`
+- Removed `ensure_custom_tables()` and all raw `psql` schema SQL from `entrypoint.sh` so container startups/restarts no longer re-run SQL directly.
+- Verified all 5 custom schema migrations (`20261217_hero_mosaic_tiles`, `20261219_about_atidi_images`, `20261219_why_clinics_images`, `20261221_consultation_form_block`, `20261221_consultation_requests`) are complete, registered in `src/migrations/index.ts`, and executed in a controlled, version-tracked manner via `prodMigrations` in `src/payload.config.ts`.
+
 ### 09:54 PM — Kept All FAQ Questions Collapsed by Default
 - **File:** `src/components/FAQ.jsx`
 - Changed initial `expandedIndex` state from `0` to `null` (and reset to `null` when collapsing expanded FAQ items) so the first FAQ question is no longer open by default.
