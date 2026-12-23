@@ -2,6 +2,11 @@
 
 ## 2026-12-23
 
+### 04:46 PM — Kept FAQ Question Numbers Visible on Mobile View (`≤ 480px`)
+- **Files:** `src/components/FAQ.module.css`, `src/components/FAQ.jsx`
+- Removed `display: none` on `.questionNum` inside `@media (max-width: 480px)` and adjusted the mobile grid to `28px 1fr 32px` so FAQ numbers (`01`, `02`, `03`...) remain cleanly visible without cutting off on small mobile screens.
+- Updated the FAQ header counter to show `00` when all items are collapsed and the active item number when expanded.
+
 ### 12:34 PM — Center-Aligned Footer on Mobile View Only
 - **File:** `src/app/(frontend)/globals.css`
 - Centered `.footer-grid`, `.footer-brand`, `.footer-logo`, `.footer-brand p`, and `.footer-links` strictly inside `@media (max-width: 768px)` so desktop and tablet footer layouts remain completely untouched.

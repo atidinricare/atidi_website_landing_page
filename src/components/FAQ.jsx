@@ -185,7 +185,9 @@ const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
               {subtitle}
             </p>
             <div className={styles.counter}>
-              <span className={styles.counterCurrent}>{formatNumber(expandedIndex + 1)}</span>
+              <span className={styles.counterCurrent}>
+                {expandedIndex !== null && expandedIndex >= 0 ? formatNumber(expandedIndex + 1) : '00'}
+              </span>
               <span className={styles.counterDivider}>/</span>
               <span className={styles.counterTotal}>{formatNumber(activeFaqs.length)}</span>
             </div>
@@ -211,7 +213,7 @@ const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
               >
                 <button
                   className={styles.question}
-                  onClick={() => setExpandedIndex(expandedIndex === index ? -1 : index)}
+                  onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
                   aria-expanded={expandedIndex === index}
                 >
                   <span className={styles.questionNum}>{formatNumber(index + 1)}</span>
