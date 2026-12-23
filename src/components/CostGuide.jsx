@@ -6,7 +6,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
 import styles from './CostGuide.module.css'
 
-const INITIAL_ROWS = 2
+const INITIAL_ROWS = 6
 const NOTE_WORD_LIMIT = 20
 
 const truncateWords = (text, limit) => {

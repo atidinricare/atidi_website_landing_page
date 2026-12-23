@@ -1,5 +1,17 @@
 # Database Schema Updates
 
+## 2026-12-23 — 10:12 AM
+
+### Consultation Form Confirmation Fields (`consultationFormBlock` on `Pages`)
+- **Payload Config:** `src/collections/Pages.ts` (`consultationFormBlock`)
+- **Migration:** `src/migrations/20261223_consultation_success_fields.ts` (registered in `src/migrations/index.ts`; runs via `prodMigrations`)
+- **New Columns (on `pages_blocks_consultation_form_block` and `_pages_v_blocks_consultation_form_block`):**
+  - `success_title` (`varchar`, default `'Thank you, {name}!'`)
+  - `success_message` (`varchar`, default `"We've received your free consultation request. Our Atidi care coordinator will contact you shortly on {phone}."`)
+  - `success_button_label` (`varchar`, default `'Submit Another Request'`)
+
+---
+
 ## 2026-12-21 — 01:26 PM
 
 ### Consultation Requests Table (`consultation-requests` collection)

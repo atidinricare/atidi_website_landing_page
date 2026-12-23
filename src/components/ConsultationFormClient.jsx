@@ -78,6 +78,29 @@ const ConsultationFormClient = ({ initialType = 'consultation', data }) => {
   const privacyNote =
     data?.privacyNote ||
     'Your information is kept confidential and used only to coordinate your dental care.'
+  const successTitleTemplate = data?.successTitle || 'Thank you, {name}!'
+  const successMessageTemplate =
+    data?.successMessage ||
+    `We've received your ${isEstimate ? 'free estimate' : 'free consultation'} request. Our Atidi care coordinator will contact you shortly on {phone}.`
+  const successButtonLabel = data?.successButtonLabel || 'Submit Another Request'
+
+  const fillTemplate = (tpl) =>
+    String(tpl || '')
+      .replace(/\{name\}/gi, formData.name.trim())
+      .replace(/\{phone\}/gi, formData.phone.trim())
+      .replace(/\{email\}/gi, formData.email.trim())
+
+  const renderSuccessMessage = () => {
+    const template = String(successMessageTemplate || '')
+    const parts = template.split(/(\{phone\})/gi)
+    return parts.map((part, idx) =>
+      part.toLowerCase() === '{phone}' ? (
+        <strong key={idx}>{formData.phone.trim()}</strong>
+      ) : (
+        <span key={idx}>{fillTemplate(part)}</span>
+      ),
+    )
+  }
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -174,10 +197,8 @@ const ConsultationFormClient = ({ initialType = 'consultation', data }) => {
                 <div className={styles.successIcon}>
                   <CheckCircle2 size={32} />
                 </div>
-                <h2 className={styles.successTitle}>Thank you, {formData.name}!</h2>
-                <p className={styles.successText}>
-                  We&apos;ve received your {isEstimate ? 'free estimate' : 'free consultation'} request. Our Atidi care coordinator will contact you shortly on <strong>{formData.phone}</strong>.
-                </p>
+                <h2 className={styles.successTitle}>{fillTemplate(successTitleTemplate)}</h2>
+                <p className={styles.successText}>{renderSuccessMessage()}</p>
                 <div className={styles.successActions}>
                   <button
                     type="button"
@@ -187,7 +208,7 @@ const ConsultationFormClient = ({ initialType = 'consultation', data }) => {
                       setFormData({ name: '', email: '', location: '', phone: '', issue: '' })
                     }}
                   >
-                    Submit Another Request
+                    {successButtonLabel}
                   </button>
                 </div>
               </div>

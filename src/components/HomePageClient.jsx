@@ -139,27 +139,21 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
             </button>
           </motion.div>
 
-          <div className="hero-stats">
+          <motion.div
+            className="hero-stats"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.25 }}
+          >
             {heroStats.map((stat, index) => (
-              <motion.div
-                key={index}
-                className="hero-stat"
-                initial={{ opacity: 0, x: -18 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{
-                  duration: 0.45,
-                  delay: 0.25 + index * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ x: 6 }}
-              >
+              <div key={index} className="hero-stat">
                 <span className="hero-stat-value">
                   {stat.prefix}{stat.value}{stat.suffix}
                 </span>
                 <span className="hero-stat-label">{stat.label}</span>
-              </motion.div>
+              </div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         <div className="hero-right">

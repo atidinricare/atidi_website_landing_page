@@ -1,6 +1,33 @@
 # Recent Changes
 
+## 2026-12-23
+
+### 12:34 PM — Center-Aligned Footer on Mobile View Only
+- **File:** `src/app/(frontend)/globals.css`
+- Centered `.footer-grid`, `.footer-brand`, `.footer-logo`, `.footer-brand p`, and `.footer-links` strictly inside `@media (max-width: 768px)` so desktop and tablet footer layouts remain completely untouched.
+
+### 10:53 AM — Updated Treatment Pricing Table to Show First 6 Rows Before "See More"
+- **File:** `src/components/CostGuide.jsx`
+- Changed `INITIAL_ROWS` from `2` to `6` so the Treatment Pricing table displays the first 6 rows initially across desktop, tablet, and mobile, followed by **See More** (loads all remaining rows) and **See Less**.
+
+### 10:47 AM — Temporarily Hid "As Featured In" Media Logos in Trust Banner
+- **File:** `src/components/TrustBanner.jsx`
+- Temporarily commented out the **As Featured In** heading and media logos (`Times of India`, `Entrepreneur`, `The Economic Times`, `Business Standard`, `YourStory`) in `TrustBanner.jsx` while keeping the 4 trust metric items and CMS data intact.
+
+### 10:37 AM — Made Hero Stats Responsive (Row on Desktop/Tablet, Column on Mobile)
+- **File:** `src/app/(frontend)/globals.css`
+- Kept `.hero-stats` as-is (row-wise) on desktop, balanced into an even single row on tablet (`≤ 1024px`), and stacked into a clean vertical column on mobile (`≤ 768px`) without changing the theme or typography style.
+
+### 10:12 AM — Made Consultation Form "Thank You" Confirmation Screen Editable in Payload CMS
+- **Files:** `src/collections/Pages.ts`, `src/components/ConsultationFormClient.jsx`, `src/migrations/20261223_consultation_success_fields.ts`, `src/migrations/index.ts`, `schema update.md`
+- Added **Thank You Heading** (`successTitle`), **Thank You Message** (`successMessage`), and **Thank You Button Label** (`successButtonLabel`) fields to `consultationFormBlock` in Payload CMS (with `{name}`, `{phone}`, `{email}` placeholder support).
+- Added version-tracked Payload migration `20261223_consultation_success_fields` (no SQL in `entrypoint.sh`).
+
 ## 2026-12-22
+
+### 10:38 PM — Restored Original Single-Row Hero Stats Design
+- **Files:** `src/app/(frontend)/globals.css`, `src/components/HomePageClient.jsx`
+- Restored `.hero-stats` from the stacked card layout back to the original clean horizontal single-row layout (`2rem` serif value on top, uppercase letter-spaced label below) with responsive spacing across desktop, tablet, and mobile.
 
 ### 10:25 PM — Removed SQL Statements from `entrypoint.sh` (Relying on Versioned Payload Migrations)
 - **File:** `entrypoint.sh`

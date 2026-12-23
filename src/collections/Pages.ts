@@ -1044,6 +1044,32 @@ export const Pages: CollectionConfig = {
               defaultValue:
                 'Your information is kept confidential and used only to coordinate your dental care.',
             },
+            {
+              name: 'successTitle',
+              type: 'text',
+              label: 'Thank You Heading',
+              defaultValue: 'Thank you, {name}!',
+              admin: {
+                description: 'Shown after form submission. Use {name} to insert the submitted name.',
+              },
+            },
+            {
+              name: 'successMessage',
+              type: 'textarea',
+              label: 'Thank You Message',
+              defaultValue:
+                "We've received your free consultation request. Our Atidi care coordinator will contact you shortly on {phone}.",
+              admin: {
+                description:
+                  'Shown after form submission. Optional placeholders: {name}, {phone}, {email}.',
+              },
+            },
+            {
+              name: 'successButtonLabel',
+              type: 'text',
+              label: 'Thank You Button Label',
+              defaultValue: 'Submit Another Request',
+            },
           ],
         },
       ],
