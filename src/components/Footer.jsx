@@ -30,6 +30,7 @@ const Footer = async () => {
     {
       title: 'Contact',
       links: [
+        { label: 'Book Free Consultation', url: '/consultation' },
         { label: '+91 90309 91859', url: 'tel:+919030991859' },
         { label: 'contact@atidinricare.com', url: 'mailto:contact@atidinricare.com' },
         { label: 'WhatsApp Support', url: 'https://wa.me/919030991859', newTab: true },
@@ -37,9 +38,15 @@ const Footer = async () => {
     },
   ]
 
-  // Ensure 'Our Team' link is always present under Company even if remote CMS database has not yet synced
+  // Ensure 'Our Team' (under Company) and 'Book Free Consultation' (under Contact or Resources) are always present
+  const hasConsultationLink = baseColumns.some((col) =>
+    col.links?.some((l) => l.url?.startsWith('/consultation') || l.label?.toLowerCase().includes('consultation')),
+  )
+  const hasContactCol = baseColumns.some((col) => col.title?.toLowerCase() === 'contact')
+
   const columns = baseColumns.map((col) => {
-    if (col.title?.toLowerCase() === 'company') {
+    const titleLower = col.title?.toLowerCase()
+    if (titleLower === 'company') {
       const hasOurTeam = col.links?.some((l) => l.url === '/our-team' || l.label?.toLowerCase() === 'our team')
       if (!hasOurTeam) {
         return {
@@ -49,6 +56,15 @@ const Footer = async () => {
             { label: 'Our Team', url: '/our-team' },
           ],
         }
+      }
+    }
+    if (!hasConsultationLink && ((hasContactCol && titleLower === 'contact') || (!hasContactCol && titleLower === 'resources'))) {
+      return {
+        ...col,
+        links: [
+          { label: 'Book Free Consultation', url: '/consultation' },
+          ...(col.links || []),
+        ],
       }
     }
     return col

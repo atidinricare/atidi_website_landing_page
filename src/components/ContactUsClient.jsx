@@ -1,7 +1,8 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Globe } from 'lucide-react'
+import { MapPin, Phone, Mail, Calendar } from 'lucide-react'
 import RichText from './RichText'
 import styles from './ContactUs.module.css'
 
@@ -155,18 +156,25 @@ const ContactUsClient = ({ data }) => {
             </a>
             <p className={styles.cardDetail}>Quick responses on WhatsApp</p>
           </motion.div>
+
+          {/* Book Free Consultation */}
+          <motion.div
+            className={styles.card}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
+          >
+            <div className={styles.cardIcon}>
+              <Calendar size={24} />
+            </div>
+            <h3 className={styles.cardTitle}>Free Consultation</h3>
+            <Link href="/consultation" className={styles.cardLink}>
+              Book Free Consultation
+            </Link>
+            <p className={styles.cardDetail}>Get a personalized plan &amp; written cost estimate</p>
+          </motion.div>
         </div>
       </section>
-
-      {/* Background text */}
-      <motion.span
-        className={styles.bgText}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.02 }}
-        transition={{ duration: 1.5 }}
-      >
-        HELLO
-      </motion.span>
     </div>
   )
 }

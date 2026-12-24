@@ -1174,8 +1174,13 @@ body.panel-open {
 
   .hero-stats {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-align: center;
     gap: 1.25rem;
+  }
+
+  .hero-stat {
+    text-align: center;
   }
 
   .hero-stat-value {

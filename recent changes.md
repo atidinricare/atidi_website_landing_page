@@ -1,5 +1,34 @@
 # Recent Changes
 
+## 2026-12-24
+
+### 12:18 PM — Placed Process Steps (01, 02, 03) in a Single Horizontal Row on Mobile View Only
+- **File:** `src/components/HowItWorks.module.css`
+- Updated `.right` to a 3-column horizontal grid (`repeat(3, minmax(0, 1fr))`) strictly inside `@media (max-width: 768px)` with a horizontal connecting timeline behind the `01`, `02`, `03` circles and neatly centered titles, icons, and descriptions underneath (desktop & tablet layouts untouched).
+
+### 12:04 PM — Capped Mobile Treatments List to 10 Total (3 Initial + Load More to 10)
+- **File:** `src/components/Treatments.jsx`
+- Capped mobile view (`≤ 768px`) to at most `10` treatments total (`3` initially, clicking **Load More Treatments** expands up to `10` total, then switches to **See Less**).
+- Desktop (`> 1200px`) and tablet (`769px–1200px`) remain untouched and continue to load all treatments.
+
+### 11:46 AM — Made "Three simple steps." Single-Line Centered on Mobile View Only
+- **Files:** `src/components/HowItWorks.jsx`, `src/components/HowItWorks.module.css`
+- Added `.titleBreak` to heading line breaks and hid it strictly on mobile (`≤ 768px`) with responsive centered sizing so **Three simple steps.** renders cleanly on one centered line on mobile without affecting desktop or tablet.
+
+### 11:35 AM — Center-Aligned Hero Stats on Mobile View Only
+- **File:** `src/app/(frontend)/globals.css`
+- Centered `.hero-stats` and `.hero-stat` strictly inside `@media (max-width: 768px)` so desktop and tablet layouts remain untouched.
+
+### 11:32 AM — Removed `HELLO` Background Watermark from Contact Us Page
+- **File:** `src/components/ContactUsClient.jsx`
+- Removed the large `HELLO` background watermark (`styles.bgText`) from the Contact Us page.
+
+### 11:08 AM — Added "Book Free Consultation" Links to Footer, Contact Us, and Our Services Pages
+- **Files:** `src/components/Footer.jsx`, `src/components/ContactUsClient.jsx`, `src/components/OurServicesClient.jsx`
+- Added **Book Free Consultation** (`/consultation`) to the **Footer** (auto-included under **Contact** or **Resources** even when remote CMS Footer hasn't added it yet).
+- Added a **Free Consultation** card linking to `/consultation` on the **Contact Us** page (completing a balanced 6-card grid).
+- Wired the **"Book a free consultation"** closing CTA button on the **Our Services** page to `/consultation`.
+
 ## 2026-12-23
 
 ### 04:46 PM — Kept FAQ Question Numbers Visible on Mobile View (`≤ 480px`)

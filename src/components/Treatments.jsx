@@ -7,15 +7,16 @@ import styles from './Treatments.module.css';
 const DESKTOP_INITIAL = 12; // 4 cols × 3 rows
 const TABLET_INITIAL = 4;   // 2 cols × 2 rows
 const MOBILE_INITIAL = 3;   // 1 col × 3 rows
+const MOBILE_MAX_TOTAL = 10;
 
-const getResponsiveInitial = (width) => {
-  if (width <= 768) return MOBILE_INITIAL;
-  if (width <= 1200) return TABLET_INITIAL;
-  return DESKTOP_INITIAL;
+const getResponsiveLimits = (width) => {
+  if (width <= 768) return { initial: MOBILE_INITIAL, maxTotal: MOBILE_MAX_TOTAL };
+  if (width <= 1200) return { initial: TABLET_INITIAL, maxTotal: Infinity };
+  return { initial: DESKTOP_INITIAL, maxTotal: Infinity };
 };
 
 const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) => {
-  const [initialCount, setInitialCount] = useState(DESKTOP_INITIAL);
+  const [limits, setLimits] = useState({ initial: DESKTOP_INITIAL, maxTotal: Infinity });
   const [isExpanded, setIsExpanded] = useState(false);
   const sectionRef = useRef(null);
   const loadMoreRef = useRef(null);
@@ -23,8 +24,10 @@ const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) =>
 
   useEffect(() => {
     const updateForViewport = () => {
-      const next = getResponsiveInitial(window.innerWidth);
-      setInitialCount((prev) => (prev !== next ? next : prev));
+      const next = getResponsiveLimits(window.innerWidth);
+      setLimits((prev) =>
+        prev.initial !== next.initial || prev.maxTotal !== next.maxTotal ? next : prev
+      );
     };
 
     updateForViewport();
@@ -32,10 +35,12 @@ const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) =>
     return () => window.removeEventListener('resize', updateForViewport);
   }, []);
 
-  const visibleCount = isExpanded ? treatments.length : Math.min(initialCount, treatments.length);
+  const initialCount = limits.initial;
+  const maxVisibleTotal = Math.min(treatments.length, limits.maxTotal);
+  const visibleCount = isExpanded ? maxVisibleTotal : Math.min(initialCount, maxVisibleTotal);
   const visibleTreatments = treatments.slice(0, visibleCount);
-  const hasMore = treatments.length > initialCount && !isExpanded;
-  const remaining = Math.max(treatments.length - initialCount, 0);
+  const hasMore = maxVisibleTotal > initialCount && !isExpanded;
+  const remaining = Math.max(maxVisibleTotal - initialCount, 0);
 
   const handleLoadAll = () => {
     setIsExpanded(true);
@@ -238,7 +243,7 @@ const Treatments = ({ treatments = [], treatmentsHeader, onSelectTreatment }) =>
         </div>
 
         {/* Load More / See Less Button */}
-        {treatments.length > initialCount && (
+        {maxVisibleTotal > initialCount && (
           <motion.div
             ref={loadMoreRef}
             className={styles.loadMoreWrapper}
