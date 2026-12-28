@@ -1,5 +1,47 @@
 # Recent Changes
 
+## 2026-12-28
+
+### 05:14 PM — Fixed "Back to Treatments" Alignment & Redirect on Treatment Landing Pages
+- **Files:** `src/components/ServiceLandingClient.jsx`, `src/components/ServiceLanding.module.css`
+- Placed `← Back to Treatments` in its own dedicated `.backRow` above the Hero eyebrow/headline as a clean pill button (preventing it from sitting inline beside the eyebrow).
+- Switched the link to a standard `<a href="/#treatments">` so clicking **Back to Treatments** reliably redirects to the Home page `#treatments` section.
+
+### 05:05 PM — Added CMS-Editable `Landing Page Content` Fields to `Treatments` Collection + Versioned Migration
+- **Files:** `src/collections/Treatments.ts`, `src/migrations/20261228_treatment_landing_fields.ts`, `src/migrations/index.ts`, `src/lib/adapters.ts`, `src/lib/treatment-landings.ts`, `schema update.md`
+- Added a collapsible `Landing Page Content` (`landingPage`) group to **CMS Admin → Treatments** so every section (Hero, Intro, Overview, Benefits/Signs, Inline CTA, Callout Card, Treatment Options, Pricing Table, Steps Heading, NRI & Eligibility/Comparison Cards, Why Choose Atidi, Closing CTA) is editable directly inside each Treatment record.
+- Added idempotent versioned migration `20261228_treatment_landing_fields` registered in `src/migrations/index.ts` (no SQL in `entrypoint.sh`).
+- Populated all 4 Hyderabad treatments (`dental-implants-hyderabad`, `full-mouth-dental-implants-hyderabad`, `all-on-4-dental-implants-hyderabad`, `root-canal-treatment-hyderabad`) with full editable landing content in local CMS Admin.
+
+### 04:55 PM — Linked Hyderabad Service Landings Directly to CMS Treatments (Replacing Old Treatment Detail Design)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/treatments/[slug]/page.tsx`, `src/app/(frontend)/dental-implants-hyderabad/page.tsx`, `src/app/(frontend)/full-mouth-dental-implants-hyderabad/page.tsx`, `src/app/(frontend)/all-on-4-dental-implants-hyderabad/page.tsx`, `src/app/(frontend)/root-canal-treatment-hyderabad/page.tsx`, `src/components/HomePageClient.jsx`, `src/components/ServiceLandingClient.jsx`, `src/components/ServiceLanding.module.css`
+- Consolidated the 4 Hyderabad service landing pages (`dental-implants-hyderabad`, `full-mouth-dental-implants-hyderabad`, `all-on-4-dental-implants-hyderabad`, `root-canal-treatment-hyderabad`) into `src/lib/treatment-landings.ts` and connected them directly to **CMS Admin → Treatments** (instead of separate entries in **Pages**).
+- Clicking **Dental Implants**, **Full Mouth Makeover**, **All-on-4 Implants**, or **Root Canal Treatment** in the Home page **Treatments** section (or visiting `/treatments/<slug>` or `/<slug>`) now renders the new responsive `ServiceLandingClient` design with live procedure steps, FAQs, and SEO metadata from **Treatments**, plus a `Back to Treatments` link.
+
+### 04:02 PM — Designed & Connected `/root-canal-treatment-hyderabad` Service Landing Page to Payload CMS
+- **Files:** `src/app/(frontend)/root-canal-treatment-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`
+- Extended `ServiceLandingClient` with an optional `calloutSection` card (used for *Is Root Canal Treatment Painful?*) and built `/root-canal-treatment-hyderabad` responsive for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`).
+- Connected to Payload CMS (`Pages` slug `root-canal-treatment-hyderabad`) with exact SEO metadata and `FAQPage` JSON-LD schema (zero DB migrations required).
+
+### 03:15 PM — Designed & Connected `/all-on-4-dental-implants-hyderabad` Service Landing Page to Payload CMS
+- **Files:** `src/app/(frontend)/all-on-4-dental-implants-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`
+- Added `/all-on-4-dental-implants-hyderabad` using the responsive Atidi service landing template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`) with customizable eyebrow labels on the dual info cards (*NRI Care* + *Comparison: All-on-4 vs All-on-6*).
+- Connected to Payload CMS (`Pages` slug `all-on-4-dental-implants-hyderabad`) with exact SEO metadata and `FAQPage` JSON-LD schema (zero DB migrations required).
+
+### 12:35 PM — Designed & Connected `/full-mouth-dental-implants-hyderabad` Service Landing Page to Payload CMS
+- **Files:** `src/app/(frontend)/full-mouth-dental-implants-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`, `src/components/ServiceLanding.module.css`
+- Extended reusable `ServiceLandingClient` with an optional responsive 3-column `optionsSection` (for treatment options) and centered single-card NRI layout (`singleInfoWrap`) for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`).
+- Connected `/full-mouth-dental-implants-hyderabad` to Payload CMS (`Pages` slug `full-mouth-dental-implants-hyderabad`) using existing CMS blocks with SEO metadata and `FAQPage` JSON-LD schema (zero DB migrations required).
+
+### 11:42 AM — Designed & Connected `/dental-implants-hyderabad` Service Landing Page to Payload CMS
+- **Files:** `src/app/(frontend)/dental-implants-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`, `src/components/ServiceLanding.module.css`
+- Built reusable Atidi-themed service landing layout (`ServiceLandingClient`) fully responsive for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`).
+- Connected `/dental-implants-hyderabad` to Payload CMS (`Pages` slug `dental-implants-hyderabad`) using existing CMS blocks (`hero`, `richContent`, `principlesList`, `costGuideBlock`, `ctaBlock`, `legalContent`, SEO `meta` + `FAQPage` JSON-LD schema) with zero DB migrations required.
+
+### 10:16 AM — Restored Row-by-Row Process Steps on Mobile While Keeping Single-Line Heading
+- **File:** `src/components/HowItWorks.module.css`
+- Restored the Process steps (`01`, `02`, `03`) back to a vertical row-by-row layout on mobile (matching desktop), while keeping **Three simple steps.** on a single centered line strictly for mobile view (`≤ 768px`).
+
 ## 2026-12-24
 
 ### 12:18 PM — Placed Process Steps (01, 02, 03) in a Single Horizontal Row on Mobile View Only

@@ -418,101 +418,6 @@
     text-align: center;
     white-space: nowrap;
   }
-
-  .right {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.95rem;
-    padding-top: 0.5rem;
-    padding-left: 0;
-    align-items: start;
-  }
-
-  .timeline {
-    left: 16%;
-    right: 16%;
-    top: 24px;
-    bottom: auto;
-    width: auto;
-    height: 2px;
-  }
-
-  .timelineProgress {
-    background: linear-gradient(90deg, var(--sage) 0%, var(--terracotta) 100%);
-    transform-origin: left;
-  }
-
-  .step {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.75rem;
-    padding: 0 0.2rem;
-    margin: 0;
-    min-width: 0;
-  }
-
-  .step::after {
-    display: none;
-  }
-
-  .numberWrapper {
-    width: 48px;
-    height: 48px;
-  }
-
-  .number {
-    font-size: 0.85rem;
-  }
-
-  .content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 100%;
-  }
-
-  .titleRow {
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 0.45rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .stepTitle {
-    font-size: 0.9rem;
-    line-height: 1.25;
-    min-height: 2.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .stepIcon {
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
-  }
-
-  .stepDesc {
-    font-size: 0.74rem;
-    line-height: 1.4;
-    text-align: center;
-    overflow-wrap: break-word;
-  }
-
-  .stepGlow {
-    display: none;
-  }
-
-  .stepUnderline {
-    max-width: 28px;
-    margin: 0.5rem auto 0;
-  }
 }
 
 @media (max-width: 640px) {
@@ -521,8 +426,8 @@
   }
 
   .container {
-    padding: 0 3.5%;
-    gap: 2.25rem;
+    padding: 0 5%;
+    gap: 2rem;
   }
 
   .icon {
@@ -540,33 +445,64 @@
   }
 
   .right {
-    gap: 0.8rem;
+    padding-left: 8px;
   }
 
   .timeline {
-    top: 22px;
+    left: 30px;
+    top: 50px;
+    bottom: 50px;
+  }
+
+  .step {
+    grid-template-columns: 48px 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .numberWrapper {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
   }
 
   .number {
-    font-size: 0.82rem;
+    font-size: 0.9rem;
+  }
+
+  .stepGlow {
+    display: none;
+  }
+
+  .stepUnderline {
+    max-width: 40px;
+    margin-top: 0.75rem;
   }
 
   .label {
     font-size: 0.8rem;
   }
 
+  .titleRow {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
   .stepTitle {
-    font-size: 0.85rem;
+    font-size: 1.1rem;
+  }
+
+  .stepIcon {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
   }
 
   .stepDesc {
-    font-size: 0.72rem;
-    line-height: 1.38;
+    font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   .bgText {
@@ -584,34 +520,29 @@
   }
 
   .right {
-    gap: 0.55rem;
+    padding-left: 0;
   }
 
   .timeline {
-    top: 19px;
+    display: none;
+  }
+
+  .step {
+    grid-template-columns: 40px 1fr;
+    gap: 0.75rem;
   }
 
   .numberWrapper {
-    width: 38px;
-    height: 38px;
-  }
-
-  .number {
-    font-size: 0.75rem;
-  }
-
-  .stepIcon {
-    width: 22px;
-    height: 22px;
+    width: 40px;
+    height: 40px;
   }
 
   .stepTitle {
-    font-size: 0.78rem;
+    font-size: 1rem;
   }
 
   .stepDesc {
-    font-size: 0.66rem;
-    line-height: 1.32;
+    font-size: 0.85rem;
   }
 
   .step:hover {

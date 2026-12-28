@@ -1,5 +1,19 @@
 # Database Schema Updates
 
+## 2026-12-28 — 05:05 PM
+
+### Treatment Landing Page Content Fields (`landingPage` group on `Treatments`)
+- **Payload Config:** `src/collections/Treatments.ts` (`landingPage` group)
+- **Migration:** `src/migrations/20261228_treatment_landing_fields.ts` (registered in `src/migrations/index.ts`; runs via `prodMigrations`)
+- **New Columns on `treatments`:** `landing_page_hero_*`, `landing_page_intro_*`, `landing_page_overview_*`, `landing_page_benefits_*`, `landing_page_mid_cta_*`, `landing_page_callout_*`, `landing_page_options_*`, `landing_page_pricing_*`, `landing_page_steps_heading`, `landing_page_nri_*`, `landing_page_candidate_*`, `landing_page_why_choose_heading`, `landing_page_closing_*` (`varchar`).
+- **New Child Tables:**
+  1. `public.treatments_landing_page_benefits_items`
+  2. `public.treatments_landing_page_options_items`
+  3. `public.treatments_landing_page_pricing_rows`
+  4. `public.treatments_landing_page_why_choose_items`
+
+---
+
 ## 2026-12-23 — 10:12 AM
 
 ### Consultation Form Confirmation Fields (`consultationFormBlock` on `Pages`)

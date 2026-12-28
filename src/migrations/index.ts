@@ -23,6 +23,7 @@ import * as migration_20261219_why_clinics_images from './20261219_why_clinics_i
 import * as migration_20261221_consultation_form_block from './20261221_consultation_form_block';
 import * as migration_20261221_consultation_requests from './20261221_consultation_requests';
 import * as migration_20261223_consultation_success_fields from './20261223_consultation_success_fields';
+import * as migration_20261228_treatment_landing_fields from './20261228_treatment_landing_fields';
 
 export const migrations = [
   {
@@ -82,4 +83,5 @@ export const migrations = [
   { name: '20261221_consultation_form_block', up: migration_20261221_consultation_form_block.up, down: migration_20261221_consultation_form_block.down },
   { name: '20261221_consultation_requests', up: migration_20261221_consultation_requests.up, down: migration_20261221_consultation_requests.down },
   { name: '20261223_consultation_success_fields', up: migration_20261223_consultation_success_fields.up, down: migration_20261223_consultation_success_fields.down },
+  { name: '20261228_treatment_landing_fields', up: migration_20261228_treatment_landing_fields.up, down: migration_20261228_treatment_landing_fields.down },
 ];

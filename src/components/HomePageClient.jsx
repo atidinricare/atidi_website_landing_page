@@ -22,6 +22,7 @@ import AboutAtidi from './AboutAtidi'
 import FAQ from './FAQ'
 import JourneyCTA from './JourneyCTA'
 import HeroMosaic from './HeroMosaic'
+import { getTreatmentHref, getTreatmentLandingBySlug } from '@/lib/treatment-landings'
 
 const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usLocations, allLocations, faqs, testimonials, heroContent, siteSettings, treatmentsHeader, costGuide, locationsHeader, whyClinics, testimonialsHeader, aboutAtidi, ctaBlock, trustBanner, howItWorks, faqBlock }) => {
   // Hero content with fallbacks
@@ -51,9 +52,10 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
 
   // Handlers
   const handleSelectTreatment = (treatment) => {
-    if (treatment?.opensInNewTab) {
+    const hasLanding = Boolean(getTreatmentLandingBySlug(treatment?.id))
+    if (treatment?.opensInNewTab || hasLanding) {
       if (typeof window !== 'undefined') {
-        window.open(`/treatments/${treatment.id}`, '_blank', 'noopener,noreferrer')
+        window.open(getTreatmentHref(treatment.id), '_blank', 'noopener,noreferrer')
       }
       return
     }
