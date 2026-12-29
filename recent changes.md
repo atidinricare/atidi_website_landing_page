@@ -1,5 +1,70 @@
 # Recent Changes
 
+## 2026-12-29
+
+### 04:28 PM — Designed & Connected `/nri-dental-care-hyderabad` Page to Payload CMS (`Pages`)
+- **Files:** `src/app/(frontend)/nri-dental-care-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`
+- Added optional 3rd comparison column (`USA / UK Cost`) to the `ServiceLandingClient` pricing table when `usaCost` is provided.
+- Built `/nri-dental-care-hyderabad` responsive for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`), connected directly to **CMS Admin → Pages** (`slug: nri-dental-care-hyderabad`) with exact SEO metadata and `FAQPage` JSON-LD schema (zero DB migrations needed).
+
+### 04:17 PM — Created `Emergency Dental Care` Treatment (`Urgent Care`) & Designed `/emergency-dental-care-hyderabad`
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/emergency-dental-care-hyderabad/page.tsx`
+- Created category `Urgent Care` and treatment **Emergency Dental Care** (`slug: emergency-dental-care-hyderabad`, `featured: true`, `opensInNewTab: true`) in **CMS Admin → Treatments**.
+- Added `/emergency-dental-care-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`) with all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema (zero DB migrations needed).
+
+### 04:11 PM — Designed & Connected `/pediatric-dentistry-hyderabad` to CMS Treatment (`Pediatric Dentistry`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/pediatric-dentistry-hyderabad/page.tsx`
+- Added `/pediatric-dentistry-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Pediatric Dentistry** (`ID: 21`, `slug: pediatric-dentistry-hyderabad`, aliases `pediatric-dentistry`, `kids-dentist`).
+- Populated all editable `Landing Page Content` fields, parent tips steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Pediatric Dentistry` record (zero DB migrations needed).
+
+### 04:04 PM — Designed & Connected `/wisdom-tooth-removal-hyderabad` to CMS Treatment (`Wisdom Teeth Removal`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/wisdom-tooth-removal-hyderabad/page.tsx`
+- Added `/wisdom-tooth-removal-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Wisdom Teeth Removal** (`ID: 12`, `slug: wisdom-tooth-removal-hyderabad`, aliases `wisdom-teeth`, `wisdom-tooth-removal`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Wisdom Teeth Removal` record (zero DB migrations needed).
+
+### 03:58 PM — Designed & Connected `/dentures-hyderabad` to CMS Treatment (`Dentures`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/dentures-hyderabad/page.tsx`
+- Added `/dentures-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Dentures** (`ID: 14`, `slug: dentures-hyderabad`, alias `dentures`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Dentures` record (zero DB migrations needed).
+
+### 03:51 PM — Designed & Connected `/dental-crowns-hyderabad` to CMS Treatment (`Dental Crowns`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/dental-crowns-hyderabad/page.tsx`
+- Added `/dental-crowns-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Dental Crowns** (`ID: 6`, `slug: dental-crowns-hyderabad`, aliases `dental-crowns`, `crowns`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Dental Crowns` record (zero DB migrations needed).
+
+### 03:21 PM — Designed & Connected `/teeth-whitening-hyderabad` to CMS Treatment (`Teeth Whitening`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/teeth-whitening-hyderabad/page.tsx`
+- Added `/teeth-whitening-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Teeth Whitening** (`ID: 5`, `slug: teeth-whitening-hyderabad`, aliases `teeth-whitening`, `whitening`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Teeth Whitening` record (zero DB migrations needed).
+
+### 03:15 PM — Designed & Connected `/dental-veneers-hyderabad` to CMS Treatment (`Dental Veneers`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/dental-veneers-hyderabad/page.tsx`
+- Added `/dental-veneers-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Dental Veneers** (`ID: 3`, `slug: dental-veneers-hyderabad`, aliases `dental-veneers`, `veneers`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Dental Veneers` record (zero DB migrations needed).
+
+### 02:51 PM — Linked `/full-mouth-dental-implants-hyderabad` to `Full Mouth Dental Implants` Treatment (`ID: 26`)
+- **File:** `src/lib/treatment-landings.ts`
+- Normalized leading/trailing slashes in `getTreatmentLandingBySlug` and updated the new **Full Mouth Dental Implants** treatment (`ID: 26`) with clean name, `slug: full-mouth-dental-implants-hyderabad`, and full editable `Landing Page Content`, procedure steps, FAQs, and SEO metadata.
+
+### 02:33 PM — Linked `/smile-makeover-hyderabad` to `Full Mouth Makeover` Treatment Card
+- **File:** `src/lib/treatment-landings.ts`
+- Updated slug alias mapping so clicking the **Full Mouth Makeover** card (`ID: 4`, `slug: smile-makeover-hyderabad`) opens `/smile-makeover-hyderabad` with the full Smile Makeover landing page design and CMS content; restored `Digital Smile Design` (`ID: 13`) to `slug: smile-design`.
+
+### 12:16 PM — Designed & Connected `/smile-makeover-hyderabad` to CMS Treatment (`Digital Smile Design`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/smile-makeover-hyderabad/page.tsx`
+- Added `/smile-makeover-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Digital Smile Design** (`slug: smile-makeover-hyderabad`, aliases `smile-design`, `smile-makeover`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Digital Smile Design` record (zero DB migrations needed).
+
+### 12:12 PM — Designed & Connected `/braces-treatment-hyderabad` to CMS Treatment (`Orthodontic Treatment`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/braces-treatment-hyderabad/page.tsx`
+- Added `/braces-treatment-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Orthodontic Treatment** (`slug: braces-treatment-hyderabad`, aliases `orthodontics`, `braces`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Orthodontic Treatment` record (zero DB migrations needed).
+
+### 11:55 AM — Designed & Connected `/clear-aligners-hyderabad` to CMS Treatment (`Invisalign/Aligners`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/clear-aligners-hyderabad/page.tsx`
+- Added `/clear-aligners-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Invisalign/Aligners** (`slug: clear-aligners-hyderabad`, aliases `invisalign-aligners`, `clear-aligners`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Invisalign/Aligners` treatment record (zero DB migrations needed).
+
 ## 2026-12-28
 
 ### 05:14 PM — Fixed "Back to Treatments" Alignment & Redirect on Treatment Landing Pages

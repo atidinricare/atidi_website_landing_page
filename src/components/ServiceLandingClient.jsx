@@ -271,6 +271,7 @@ export default function ServiceLandingClient({ data, backHref = '/#treatments', 
                   <tr>
                     <th>Treatment / Option</th>
                     <th>Indicative Cost in Hyderabad (INR)</th>
+                    {pricing.rows.some((r) => r.usaCost) && <th>USA / UK Cost</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -278,6 +279,7 @@ export default function ServiceLandingClient({ data, backHref = '/#treatments', 
                     <tr key={row.id || idx}>
                       <td className={styles.priceTreatment}>{row.treatment}</td>
                       <td className={styles.priceAmount}>{row.indiaCost}</td>
+                      {pricing.rows.some((r) => r.usaCost) && <td>{row.usaCost || '—'}</td>}
                     </tr>
                   ))}
                 </tbody>
