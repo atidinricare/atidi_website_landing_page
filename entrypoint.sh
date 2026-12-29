@@ -77,4 +77,6 @@ start_server() {
 
 wait_for_database
 run_migrations
+log "Checking static CDN publication..."
+node ./scripts/publish-static-cdn.mjs || die "Static CDN publication failed; application was not started"
 start_server
