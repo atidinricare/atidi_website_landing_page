@@ -636,6 +636,42 @@ export const Pages: CollectionConfig = {
               label: 'CTA Button Link',
               defaultValue: '#locations',
             },
+            {
+              name: 'images',
+              type: 'array',
+              label: 'Dental Tourism Showcase Images',
+              labels: { singular: 'Image', plural: 'Images' },
+              maxRows: 8,
+              admin: {
+                description:
+                  'Upload images for the interactive Spotlight + Filmstrip showcase in the Dental Tourism section.',
+              },
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Image',
+                  required: true,
+                },
+                {
+                  name: 'alt',
+                  type: 'text',
+                  label: 'Alt Text',
+                  defaultValue: 'Atidi Dental Tourism in India',
+                },
+                {
+                  name: 'tag',
+                  type: 'text',
+                  label: 'Optional Tag Badge (e.g. Modern Clinic, 3D CBCT)',
+                },
+                {
+                  name: 'caption',
+                  type: 'text',
+                  label: 'Optional Caption',
+                },
+              ],
+            },
           ],
         },
 
@@ -699,6 +735,37 @@ export const Pages: CollectionConfig = {
               labels: { singular: 'Pillar', plural: 'Pillars' },
               fields: [
                 { name: 'text', type: 'text', label: 'Pillar Text', required: true },
+              ],
+            },
+            {
+              name: 'images',
+              type: 'array',
+              label: 'Section Images (Why Atidi Gallery)',
+              labels: { singular: 'Image', plural: 'Images' },
+              maxRows: 4,
+              admin: {
+                description:
+                  'Upload 1 to 4 images to display in a responsive gallery inside the About / Why Atidi section.',
+              },
+              fields: [
+                {
+                  name: 'image',
+                  type: 'upload',
+                  relationTo: 'media',
+                  label: 'Image',
+                  required: true,
+                },
+                {
+                  name: 'alt',
+                  type: 'text',
+                  label: 'Alt Text',
+                  defaultValue: 'Atidi NRI Care',
+                },
+                {
+                  name: 'caption',
+                  type: 'text',
+                  label: 'Optional Caption',
+                },
               ],
             },
           ],
@@ -839,6 +906,169 @@ export const Pages: CollectionConfig = {
                   ],
                 },
               ],
+            },
+          ],
+        },
+
+        // Consultation & Free Estimate Form block (/consultation page)
+        {
+          slug: 'consultationFormBlock',
+          labels: { singular: 'Consultation Form Section', plural: 'Consultation Form Sections' },
+          fields: [
+            {
+              name: 'logo',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Brand Logo (Optional)',
+              admin: {
+                description: 'Leave empty to use the default Atidi NRI Care logo.',
+              },
+            },
+            {
+              name: 'eyebrow',
+              type: 'text',
+              label: 'Eyebrow',
+              defaultValue: 'Free Teleconsultation',
+            },
+            {
+              name: 'heading',
+              type: 'text',
+              label: 'Heading',
+              defaultValue: 'Book your free dental consultation.',
+            },
+            {
+              name: 'subtitle',
+              type: 'textarea',
+              label: 'Subtitle / Description',
+              defaultValue:
+                'Share a few details about your dental concern. Our care coordinator will reach out with a clear plan, specialist options, and written cost estimate.',
+            },
+            {
+              name: 'perks',
+              type: 'array',
+              label: 'Highlights / Bullet Points',
+              labels: { singular: 'Highlight', plural: 'Highlights' },
+              fields: [
+                { name: 'text', type: 'text', label: 'Text', required: true },
+              ],
+            },
+            {
+              name: 'phoneLabel',
+              type: 'text',
+              label: 'Direct Contact Label',
+              defaultValue: 'Need immediate help? Call or WhatsApp',
+            },
+            {
+              name: 'phoneNumber',
+              type: 'text',
+              label: 'Display Phone Number',
+              defaultValue: '+91 90309 91859',
+            },
+            {
+              name: 'whatsappNumber',
+              type: 'text',
+              label: 'WhatsApp Number (digits only with country code)',
+              defaultValue: '919030991859',
+            },
+            {
+              name: 'nameLabel',
+              type: 'text',
+              label: 'Name Field Label',
+              defaultValue: 'Name',
+            },
+            {
+              name: 'namePlaceholder',
+              type: 'text',
+              label: 'Name Field Placeholder',
+              defaultValue: 'Enter your full name',
+            },
+            {
+              name: 'emailLabel',
+              type: 'text',
+              label: 'Email Field Label',
+              defaultValue: 'Email',
+            },
+            {
+              name: 'emailPlaceholder',
+              type: 'text',
+              label: 'Email Field Placeholder',
+              defaultValue: 'e.g. name@example.com',
+            },
+            {
+              name: 'locationLabel',
+              type: 'text',
+              label: 'Location Field Label',
+              defaultValue: 'Location',
+            },
+            {
+              name: 'locationPlaceholder',
+              type: 'text',
+              label: 'Location Field Placeholder',
+              defaultValue: 'e.g. New Jersey, USA or Hyderabad, India',
+            },
+            {
+              name: 'phoneFieldLabel',
+              type: 'text',
+              label: 'Phone Field Label',
+              defaultValue: 'Phone Number',
+            },
+            {
+              name: 'phonePlaceholder',
+              type: 'text',
+              label: 'Phone Field Placeholder',
+              defaultValue: 'e.g. +1 (555) 123-4567 or +91 98765 43210',
+            },
+            {
+              name: 'issueLabel',
+              type: 'text',
+              label: 'Issue Field Label',
+              defaultValue: 'What is the issue?',
+            },
+            {
+              name: 'issuePlaceholder',
+              type: 'text',
+              label: 'Issue Field Placeholder',
+              defaultValue:
+                'Describe your dental issue or treatment needed (e.g. dental implants, root canal, veneers, aligners...)',
+            },
+            {
+              name: 'submitLabel',
+              type: 'text',
+              label: 'Submit Button Label',
+              defaultValue: 'Book Free Consultation',
+            },
+            {
+              name: 'privacyNote',
+              type: 'text',
+              label: 'Privacy Note',
+              defaultValue:
+                'Your information is kept confidential and used only to coordinate your dental care.',
+            },
+            {
+              name: 'successTitle',
+              type: 'text',
+              label: 'Thank You Heading',
+              defaultValue: 'Thank you, {name}!',
+              admin: {
+                description: 'Shown after form submission. Use {name} to insert the submitted name.',
+              },
+            },
+            {
+              name: 'successMessage',
+              type: 'textarea',
+              label: 'Thank You Message',
+              defaultValue:
+                "We've received your free consultation request. Our Atidi care coordinator will contact you shortly on {phone}.",
+              admin: {
+                description:
+                  'Shown after form submission. Optional placeholders: {name}, {phone}, {email}.',
+              },
+            },
+            {
+              name: 'successButtonLabel',
+              type: 'text',
+              label: 'Thank You Button Label',
+              defaultValue: 'Submit Another Request',
             },
           ],
         },

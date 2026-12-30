@@ -404,6 +404,22 @@
   }
 }
 
+@media (max-width: 768px) {
+  .titleBreak,
+  .title br {
+    display: none;
+  }
+
+  .title {
+    font-size: clamp(1.5rem, 6.8vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    word-spacing: 0.14em;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 640px) {
   .section {
     padding: 3rem 0;
@@ -420,7 +436,7 @@
   }
 
   .title {
-    font-size: clamp(1.5rem, 10vw, 2rem);
+    font-size: clamp(1.4rem, 7vw, 1.95rem);
   }
 
   .line {

@@ -652,17 +652,22 @@
   }
 
   .question {
-    grid-template-columns: 1fr 36px;
-    gap: 1rem;
+    grid-template-columns: 28px 1fr 32px;
+    gap: 0.75rem;
     padding: 1.25rem 0;
+    align-items: start;
   }
 
   .questionNum {
-    display: none;
+    display: inline-block;
+    font-size: 0.78rem;
+    padding-top: 0.2rem;
+    white-space: nowrap;
   }
 
   .questionText {
-    font-size: 1rem;
+    font-size: 0.98rem;
+    line-height: 1.35;
   }
 
   .questionIcon {
@@ -671,7 +676,7 @@
   }
 
   .answerInner {
-    padding-left: 0;
+    padding-left: calc(28px + 0.75rem);
     padding-bottom: 1.5rem;
   }
 

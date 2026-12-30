@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { ShieldCheck, FileText, FolderSync, UserCheck } from 'lucide-react'
+import { getImageUrl } from '@/lib/image-url'
 import styles from './AboutAtidi.module.css'
 
 const DEFAULT_PILLARS = [
@@ -12,6 +13,16 @@ const DEFAULT_PILLARS = [
 ]
 
 const PILLAR_ICONS = [ShieldCheck, FileText, FolderSync, UserCheck]
+
+const resolveImageUrl = (imageField) => {
+  if (imageField && typeof imageField === 'object' && typeof imageField.url === 'string' && imageField.url.trim()) {
+    return getImageUrl(imageField.url)
+  }
+  if (typeof imageField === 'string' && imageField.trim()) {
+    return getImageUrl(imageField)
+  }
+  return ''
+}
 
 const AboutAtidi = ({ data }) => {
   const eyebrow = data?.eyebrow || 'About Atidi'
@@ -27,6 +38,27 @@ const AboutAtidi = ({ data }) => {
     Array.isArray(data?.pillars) && data.pillars.length > 0
       ? data.pillars.map((p) => (typeof p === 'string' ? p : p.text)).filter(Boolean)
       : DEFAULT_PILLARS
+
+  const sectionImages = Array.isArray(data?.images)
+    ? data.images
+        .slice(0, 10)
+        .map((item, idx) => ({
+          id: item.id || `about-img-${idx}`,
+          src: resolveImageUrl(item.image),
+          alt: item.alt || (typeof item.image === 'object' && item.image?.alt) || 'Atidi NRI Care',
+          caption: item.caption || '',
+        }))
+        .filter((item) => Boolean(item.src))
+    : []
+
+  const galleryCountClass =
+    sectionImages.length === 1
+      ? styles.galleryOne
+      : sectionImages.length === 2
+        ? styles.galleryTwo
+        : sectionImages.length === 3
+          ? styles.galleryThree
+          : styles.galleryFour
 
   return (
     <section id="about-atidi" className={styles.section}>
@@ -69,6 +101,33 @@ const AboutAtidi = ({ data }) => {
             })}
           </div>
         </div>
+
+        {sectionImages.length > 0 && (
+          <div className={`${styles.gallery} ${galleryCountClass}`}>
+            {sectionImages.map((img, idx) => (
+              <motion.figure
+                key={img.id}
+                className={`${styles.galleryItem}${sectionImages.length === 3 && idx === 0 ? ` ${styles.galleryFeatured}` : ''}`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: Math.min(idx * 0.06, 0.3) }}
+              >
+                <div className={styles.imageFrame}>
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    className={styles.galleryImg}
+                    loading="lazy"
+                  />
+                </div>
+                {img.caption && (
+                  <figcaption className={styles.galleryCaption}>{img.caption}</figcaption>
+                )}
+              </motion.figure>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

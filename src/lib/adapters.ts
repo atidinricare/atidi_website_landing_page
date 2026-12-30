@@ -86,6 +86,7 @@ export function adaptTreatment(doc: any) {
     })),
     featured: doc.featured || false,
     opensInNewTab: doc.opensInNewTab ?? true,
+    landingPage: doc.landingPage || null,
     meta: doc.meta || null,
   }
 }
@@ -114,6 +115,7 @@ export function adaptLocation(doc: any, clinics: any[] = []) {
         : doc.image || '',
     featured: doc.featured || false,
     opensInNewTab: doc.opensInNewTab ?? true,
+    landingPage: doc.landingPage || null,
     meta: doc.meta || null,
   }
 

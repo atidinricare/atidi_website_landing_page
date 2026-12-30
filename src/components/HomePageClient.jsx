@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Calendar, Play, X } from 'lucide-react'
 import Image from 'next/image'
@@ -21,12 +22,22 @@ import AboutAtidi from './AboutAtidi'
 import FAQ from './FAQ'
 import JourneyCTA from './JourneyCTA'
 import HeroMosaic from './HeroMosaic'
+import { getTreatmentHref, getTreatmentLandingBySlug } from '@/lib/treatment-landings'
 
 const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usLocations, allLocations, faqs, testimonials, heroContent, siteSettings, treatmentsHeader, costGuide, locationsHeader, whyClinics, testimonialsHeader, aboutAtidi, ctaBlock, trustBanner, howItWorks, faqBlock }) => {
   // Hero content with fallbacks
   const headline = heroContent?.headline || "Premium dental care for NRI's, without the premium price."
   const subheadline = heroContent?.subheadline || "ATIDI NRI CARE connects NRIs to verified top premium dental hospitals in India & USA. We provide world-class treatment in India with seamless follow-up care when you return to the USA. At Atidi dental treatments are 70–90% cheaper than in USA without compromising quality."
-  const ctaPrimary = heroContent?.ctaPrimary || { label: 'Book an Appointment', link: 'https://app.atidinricare.com/' }
+  const rawPrimary = heroContent?.ctaPrimary || { label: 'Book Free Consultation', link: '/consultation?type=consultation' }
+  const primaryLink =
+    !rawPrimary?.link || rawPrimary.link === 'https://app.atidinricare.com/'
+      ? '/consultation?type=consultation'
+      : rawPrimary.link
+  const ctaPrimary = {
+    label: rawPrimary?.label || 'Book Free Consultation',
+    link: primaryLink,
+  }
+  const isPrimaryExternal = ctaPrimary.link.startsWith('http')
   const ctaSecondary = heroContent?.ctaSecondary || { label: 'Watch Our Story', link: '' }
   const heroStats = heroContent?.stats?.length > 0 ? heroContent.stats : [
     { value: '24/7', label: 'Free Teleconsultation' },
@@ -41,9 +52,10 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
 
   // Handlers
   const handleSelectTreatment = (treatment) => {
-    if (treatment?.opensInNewTab) {
+    const hasLanding = Boolean(getTreatmentLandingBySlug(treatment?.id))
+    if (treatment?.opensInNewTab || hasLanding) {
       if (typeof window !== 'undefined') {
-        window.open(`/treatments/${treatment.id}`, '_blank', 'noopener,noreferrer')
+        window.open(getTreatmentHref(treatment.id), '_blank', 'noopener,noreferrer')
       }
       return
     }
@@ -112,37 +124,38 @@ const HomePageClient = ({ featuredTreatments, allTreatments, indiaLocations, usL
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.2 }}
           >
-            <a href={ctaPrimary.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              <Calendar size={18} />
-              {ctaPrimary.label}
-            </a>
+            {isPrimaryExternal ? (
+              <a href={ctaPrimary.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                <Calendar size={18} />
+                {ctaPrimary.label}
+              </a>
+            ) : (
+              <Link href={ctaPrimary.link} className="btn btn-primary">
+                <Calendar size={18} />
+                {ctaPrimary.label}
+              </Link>
+            )}
             <button className="btn btn-outline" onClick={() => setShowStoryVideo(true)}>
               <Play size={18} />
               {ctaSecondary.label}
             </button>
           </motion.div>
 
-          <div className="hero-stats">
+          <motion.div
+            className="hero-stats"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.25 }}
+          >
             {heroStats.map((stat, index) => (
-              <motion.div
-                key={index}
-                className="hero-stat"
-                initial={{ opacity: 0, x: -18 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{
-                  duration: 0.45,
-                  delay: 0.25 + index * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                whileHover={{ x: 6 }}
-              >
+              <div key={index} className="hero-stat">
                 <span className="hero-stat-value">
                   {stat.prefix}{stat.value}{stat.suffix}
                 </span>
                 <span className="hero-stat-label">{stat.label}</span>
-              </motion.div>
+              </div>
             ))}
-          </div>
+          </motion.div>
         </div>
 
         <div className="hero-right">

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import RichText from './RichText'
@@ -61,7 +62,12 @@ const OurServicesClient = ({ data }) => {
 
   const closingTitle = data?.closing?.title || 'Ready to experience the difference?'
   const closingLabel = data?.closing?.buttonLabel || 'Book a free consultation'
-  const closingLink = data?.closing?.buttonLink || 'https://app.atidinricare.com/'
+  const rawClosingLink = data?.closing?.buttonLink?.trim()
+  const closingLink =
+    !rawClosingLink || rawClosingLink === 'https://app.atidinricare.com/'
+      ? '/consultation?type=consultation'
+      : rawClosingLink
+  const isClosingExternal = closingLink.startsWith('http')
 
   return (
     <div className={styles.page}>
@@ -440,15 +446,22 @@ const OurServicesClient = ({ data }) => {
           transition={{ duration: 0.8 }}
         >
           <h2 className={styles.closingTitle}>{closingTitle}</h2>
-          <a
-            href={closingLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.closingLink}
-          >
-            {closingLabel}
-            <ArrowRight size={20} />
-          </a>
+          {isClosingExternal ? (
+            <a
+              href={closingLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.closingLink}
+            >
+              {closingLabel}
+              <ArrowRight size={20} />
+            </a>
+          ) : (
+            <Link href={closingLink} className={styles.closingLink}>
+              {closingLabel}
+              <ArrowRight size={20} />
+            </Link>
+          )}
         </motion.div>
       </section>
     </div>

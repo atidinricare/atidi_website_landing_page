@@ -31,6 +31,8 @@ const PostCard = ({ post, index, featured = false }) => {
               src={post.heroImage}
               alt={post.title}
               className={styles.postImage}
+              loading="lazy"
+              decoding="async"
             />
           ) : (
             <div className={styles.postImagePlaceholder}>

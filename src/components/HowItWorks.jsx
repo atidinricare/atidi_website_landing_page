@@ -90,9 +90,7 @@ const renderTitle = (rawTitle) => {
   if (!rawTitle) {
     return (
       <>
-        Three<br />
-        simple<br />
-        steps<span className={styles.dot}>.</span>
+        Three<br className={styles.titleBreak} />{' '}simple<br className={styles.titleBreak} />{' '}steps<span className={styles.dot}>.</span>
       </>
     );
   }
@@ -109,7 +107,12 @@ const renderTitle = (rawTitle) => {
       <span key={idx}>
         {content}
         {hasDot && <span className={styles.dot}>.</span>}
-        {!isLast && <br />}
+        {!isLast && (
+          <>
+            {' '}
+            <br className={styles.titleBreak} />
+          </>
+        )}
       </span>
     );
   });

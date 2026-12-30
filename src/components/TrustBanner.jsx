@@ -198,7 +198,7 @@ const TrustBanner = ({ data }) => {
           ))}
         </div>
 
-        {/* Media Logos */}
+        {/* Media Logos (temporarily hidden)
         <motion.span className={styles.mediaHeading} variants={itemVariants}>
           {mediaHeading}
         </motion.span>
@@ -221,6 +221,7 @@ const TrustBanner = ({ data }) => {
             </motion.div>
           ))}
         </div>
+        */}
       </motion.div>
     </section>
   );

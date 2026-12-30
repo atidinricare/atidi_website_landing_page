@@ -1,6 +1,312 @@
 # Recent Changes
 
+## 2026-12-30
+
+### 09:53 AM — Optimized Hero Video Queue & Image Lazy Loading for Faster Page Loads
+- **Files:** `src/components/HeroMosaic.jsx`, `src/components/WhyAtidiClinics.jsx`, `src/components/Testimonials.jsx`, `src/components/Footer.jsx`, `src/components/BlogPageClient.jsx`, `src/components/TestimonialVideos.jsx`
+- Updated `HeroMosaic.jsx` so high-priority hero images (`fetchPriority="high"`, `decoding="async"`) load first, and mosaic videos stream sequentially one at a time after initial paint/idle (`preload="metadata"`, advancing as each video loads, with instant load on hover/click and Save-Data/2G awareness) instead of opening 8 simultaneous `preload="auto"` streams.
+- Added `loading="lazy"` and `decoding="async"` to below-the-fold images across `WhyAtidiClinics.jsx`, `Testimonials.jsx`, `Footer.jsx`, `BlogPageClient.jsx`, and `TestimonialVideos.jsx` (`preload="metadata"` on modal video).
+
+## 2026-12-29
+
+### 04:28 PM — Designed & Connected `/nri-dental-care-hyderabad` Page to Payload CMS (`Pages`)
+- **Files:** `src/app/(frontend)/nri-dental-care-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`
+- Added optional 3rd comparison column (`USA / UK Cost`) to the `ServiceLandingClient` pricing table when `usaCost` is provided.
+- Built `/nri-dental-care-hyderabad` responsive for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`), connected directly to **CMS Admin → Pages** (`slug: nri-dental-care-hyderabad`) with exact SEO metadata and `FAQPage` JSON-LD schema (zero DB migrations needed).
+
+### 04:17 PM — Created `Emergency Dental Care` Treatment (`Urgent Care`) & Designed `/emergency-dental-care-hyderabad`
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/emergency-dental-care-hyderabad/page.tsx`
+- Created category `Urgent Care` and treatment **Emergency Dental Care** (`slug: emergency-dental-care-hyderabad`, `featured: true`, `opensInNewTab: true`) in **CMS Admin → Treatments**.
+- Added `/emergency-dental-care-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`) with all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema (zero DB migrations needed).
+
+### 04:11 PM — Designed & Connected `/pediatric-dentistry-hyderabad` to CMS Treatment (`Pediatric Dentistry`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/pediatric-dentistry-hyderabad/page.tsx`
+- Added `/pediatric-dentistry-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Pediatric Dentistry** (`ID: 21`, `slug: pediatric-dentistry-hyderabad`, aliases `pediatric-dentistry`, `kids-dentist`).
+- Populated all editable `Landing Page Content` fields, parent tips steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Pediatric Dentistry` record (zero DB migrations needed).
+
+### 04:04 PM — Designed & Connected `/wisdom-tooth-removal-hyderabad` to CMS Treatment (`Wisdom Teeth Removal`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/wisdom-tooth-removal-hyderabad/page.tsx`
+- Added `/wisdom-tooth-removal-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Wisdom Teeth Removal** (`ID: 12`, `slug: wisdom-tooth-removal-hyderabad`, aliases `wisdom-teeth`, `wisdom-tooth-removal`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Wisdom Teeth Removal` record (zero DB migrations needed).
+
+### 03:58 PM — Designed & Connected `/dentures-hyderabad` to CMS Treatment (`Dentures`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/dentures-hyderabad/page.tsx`
+- Added `/dentures-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Dentures** (`ID: 14`, `slug: dentures-hyderabad`, alias `dentures`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Dentures` record (zero DB migrations needed).
+
+### 03:51 PM — Designed & Connected `/dental-crowns-hyderabad` to CMS Treatment (`Dental Crowns`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/dental-crowns-hyderabad/page.tsx`
+- Added `/dental-crowns-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Dental Crowns** (`ID: 6`, `slug: dental-crowns-hyderabad`, aliases `dental-crowns`, `crowns`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Dental Crowns` record (zero DB migrations needed).
+
+### 03:21 PM — Designed & Connected `/teeth-whitening-hyderabad` to CMS Treatment (`Teeth Whitening`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/teeth-whitening-hyderabad/page.tsx`
+- Added `/teeth-whitening-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Teeth Whitening** (`ID: 5`, `slug: teeth-whitening-hyderabad`, aliases `teeth-whitening`, `whitening`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Teeth Whitening` record (zero DB migrations needed).
+
+### 03:15 PM — Designed & Connected `/dental-veneers-hyderabad` to CMS Treatment (`Dental Veneers`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/dental-veneers-hyderabad/page.tsx`
+- Added `/dental-veneers-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Dental Veneers** (`ID: 3`, `slug: dental-veneers-hyderabad`, aliases `dental-veneers`, `veneers`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Dental Veneers` record (zero DB migrations needed).
+
+### 02:51 PM — Linked `/full-mouth-dental-implants-hyderabad` to `Full Mouth Dental Implants` Treatment (`ID: 26`)
+- **File:** `src/lib/treatment-landings.ts`
+- Normalized leading/trailing slashes in `getTreatmentLandingBySlug` and updated the new **Full Mouth Dental Implants** treatment (`ID: 26`) with clean name, `slug: full-mouth-dental-implants-hyderabad`, and full editable `Landing Page Content`, procedure steps, FAQs, and SEO metadata.
+
+### 02:33 PM — Linked `/smile-makeover-hyderabad` to `Full Mouth Makeover` Treatment Card
+- **File:** `src/lib/treatment-landings.ts`
+- Updated slug alias mapping so clicking the **Full Mouth Makeover** card (`ID: 4`, `slug: smile-makeover-hyderabad`) opens `/smile-makeover-hyderabad` with the full Smile Makeover landing page design and CMS content; restored `Digital Smile Design` (`ID: 13`) to `slug: smile-design`.
+
+### 12:16 PM — Designed & Connected `/smile-makeover-hyderabad` to CMS Treatment (`Digital Smile Design`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/smile-makeover-hyderabad/page.tsx`
+- Added `/smile-makeover-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Digital Smile Design** (`slug: smile-makeover-hyderabad`, aliases `smile-design`, `smile-makeover`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Digital Smile Design` record (zero DB migrations needed).
+
+### 12:12 PM — Designed & Connected `/braces-treatment-hyderabad` to CMS Treatment (`Orthodontic Treatment`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/braces-treatment-hyderabad/page.tsx`
+- Added `/braces-treatment-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Orthodontic Treatment** (`slug: braces-treatment-hyderabad`, aliases `orthodontics`, `braces`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Orthodontic Treatment` record (zero DB migrations needed).
+
+### 11:55 AM — Designed & Connected `/clear-aligners-hyderabad` to CMS Treatment (`Invisalign/Aligners`)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/clear-aligners-hyderabad/page.tsx`
+- Added `/clear-aligners-hyderabad` using the responsive Atidi `ServiceLandingClient` template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`), connected directly to **CMS Admin → Treatments → Invisalign/Aligners** (`slug: clear-aligners-hyderabad`, aliases `invisalign-aligners`, `clear-aligners`).
+- Populated all editable `Landing Page Content` fields, procedure steps, FAQs, SEO metadata, and `FAQPage` JSON-LD schema on the `Invisalign/Aligners` treatment record (zero DB migrations needed).
+
+## 2026-12-28
+
+### 05:14 PM — Fixed "Back to Treatments" Alignment & Redirect on Treatment Landing Pages
+- **Files:** `src/components/ServiceLandingClient.jsx`, `src/components/ServiceLanding.module.css`
+- Placed `← Back to Treatments` in its own dedicated `.backRow` above the Hero eyebrow/headline as a clean pill button (preventing it from sitting inline beside the eyebrow).
+- Switched the link to a standard `<a href="/#treatments">` so clicking **Back to Treatments** reliably redirects to the Home page `#treatments` section.
+
+### 05:05 PM — Added CMS-Editable `Landing Page Content` Fields to `Treatments` Collection + Versioned Migration
+- **Files:** `src/collections/Treatments.ts`, `src/migrations/20261228_treatment_landing_fields.ts`, `src/migrations/index.ts`, `src/lib/adapters.ts`, `src/lib/treatment-landings.ts`, `schema update.md`
+- Added a collapsible `Landing Page Content` (`landingPage`) group to **CMS Admin → Treatments** so every section (Hero, Intro, Overview, Benefits/Signs, Inline CTA, Callout Card, Treatment Options, Pricing Table, Steps Heading, NRI & Eligibility/Comparison Cards, Why Choose Atidi, Closing CTA) is editable directly inside each Treatment record.
+- Added idempotent versioned migration `20261228_treatment_landing_fields` registered in `src/migrations/index.ts` (no SQL in `entrypoint.sh`).
+- Populated all 4 Hyderabad treatments (`dental-implants-hyderabad`, `full-mouth-dental-implants-hyderabad`, `all-on-4-dental-implants-hyderabad`, `root-canal-treatment-hyderabad`) with full editable landing content in local CMS Admin.
+
+### 04:55 PM — Linked Hyderabad Service Landings Directly to CMS Treatments (Replacing Old Treatment Detail Design)
+- **Files:** `src/lib/treatment-landings.ts`, `src/app/(frontend)/treatments/[slug]/page.tsx`, `src/app/(frontend)/dental-implants-hyderabad/page.tsx`, `src/app/(frontend)/full-mouth-dental-implants-hyderabad/page.tsx`, `src/app/(frontend)/all-on-4-dental-implants-hyderabad/page.tsx`, `src/app/(frontend)/root-canal-treatment-hyderabad/page.tsx`, `src/components/HomePageClient.jsx`, `src/components/ServiceLandingClient.jsx`, `src/components/ServiceLanding.module.css`
+- Consolidated the 4 Hyderabad service landing pages (`dental-implants-hyderabad`, `full-mouth-dental-implants-hyderabad`, `all-on-4-dental-implants-hyderabad`, `root-canal-treatment-hyderabad`) into `src/lib/treatment-landings.ts` and connected them directly to **CMS Admin → Treatments** (instead of separate entries in **Pages**).
+- Clicking **Dental Implants**, **Full Mouth Makeover**, **All-on-4 Implants**, or **Root Canal Treatment** in the Home page **Treatments** section (or visiting `/treatments/<slug>` or `/<slug>`) now renders the new responsive `ServiceLandingClient` design with live procedure steps, FAQs, and SEO metadata from **Treatments**, plus a `Back to Treatments` link.
+
+### 04:02 PM — Designed & Connected `/root-canal-treatment-hyderabad` Service Landing Page to Payload CMS
+- **Files:** `src/app/(frontend)/root-canal-treatment-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`
+- Extended `ServiceLandingClient` with an optional `calloutSection` card (used for *Is Root Canal Treatment Painful?*) and built `/root-canal-treatment-hyderabad` responsive for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`).
+- Connected to Payload CMS (`Pages` slug `root-canal-treatment-hyderabad`) with exact SEO metadata and `FAQPage` JSON-LD schema (zero DB migrations required).
+
+### 03:15 PM — Designed & Connected `/all-on-4-dental-implants-hyderabad` Service Landing Page to Payload CMS
+- **Files:** `src/app/(frontend)/all-on-4-dental-implants-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`
+- Added `/all-on-4-dental-implants-hyderabad` using the responsive Atidi service landing template (desktop, tablet `≤ 1024px`, mobile `≤ 768px`) with customizable eyebrow labels on the dual info cards (*NRI Care* + *Comparison: All-on-4 vs All-on-6*).
+- Connected to Payload CMS (`Pages` slug `all-on-4-dental-implants-hyderabad`) with exact SEO metadata and `FAQPage` JSON-LD schema (zero DB migrations required).
+
+### 12:35 PM — Designed & Connected `/full-mouth-dental-implants-hyderabad` Service Landing Page to Payload CMS
+- **Files:** `src/app/(frontend)/full-mouth-dental-implants-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`, `src/components/ServiceLanding.module.css`
+- Extended reusable `ServiceLandingClient` with an optional responsive 3-column `optionsSection` (for treatment options) and centered single-card NRI layout (`singleInfoWrap`) for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`).
+- Connected `/full-mouth-dental-implants-hyderabad` to Payload CMS (`Pages` slug `full-mouth-dental-implants-hyderabad`) using existing CMS blocks with SEO metadata and `FAQPage` JSON-LD schema (zero DB migrations required).
+
+### 11:42 AM — Designed & Connected `/dental-implants-hyderabad` Service Landing Page to Payload CMS
+- **Files:** `src/app/(frontend)/dental-implants-hyderabad/page.tsx`, `src/components/ServiceLandingClient.jsx`, `src/components/ServiceLanding.module.css`
+- Built reusable Atidi-themed service landing layout (`ServiceLandingClient`) fully responsive for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`).
+- Connected `/dental-implants-hyderabad` to Payload CMS (`Pages` slug `dental-implants-hyderabad`) using existing CMS blocks (`hero`, `richContent`, `principlesList`, `costGuideBlock`, `ctaBlock`, `legalContent`, SEO `meta` + `FAQPage` JSON-LD schema) with zero DB migrations required.
+
+### 10:16 AM — Restored Row-by-Row Process Steps on Mobile While Keeping Single-Line Heading
+- **File:** `src/components/HowItWorks.module.css`
+- Restored the Process steps (`01`, `02`, `03`) back to a vertical row-by-row layout on mobile (matching desktop), while keeping **Three simple steps.** on a single centered line strictly for mobile view (`≤ 768px`).
+
+## 2026-12-24
+
+### 12:18 PM — Placed Process Steps (01, 02, 03) in a Single Horizontal Row on Mobile View Only
+- **File:** `src/components/HowItWorks.module.css`
+- Updated `.right` to a 3-column horizontal grid (`repeat(3, minmax(0, 1fr))`) strictly inside `@media (max-width: 768px)` with a horizontal connecting timeline behind the `01`, `02`, `03` circles and neatly centered titles, icons, and descriptions underneath (desktop & tablet layouts untouched).
+
+### 12:04 PM — Capped Mobile Treatments List to 10 Total (3 Initial + Load More to 10)
+- **File:** `src/components/Treatments.jsx`
+- Capped mobile view (`≤ 768px`) to at most `10` treatments total (`3` initially, clicking **Load More Treatments** expands up to `10` total, then switches to **See Less**).
+- Desktop (`> 1200px`) and tablet (`769px–1200px`) remain untouched and continue to load all treatments.
+
+### 11:46 AM — Made "Three simple steps." Single-Line Centered on Mobile View Only
+- **Files:** `src/components/HowItWorks.jsx`, `src/components/HowItWorks.module.css`
+- Added `.titleBreak` to heading line breaks and hid it strictly on mobile (`≤ 768px`) with responsive centered sizing so **Three simple steps.** renders cleanly on one centered line on mobile without affecting desktop or tablet.
+
+### 11:35 AM — Center-Aligned Hero Stats on Mobile View Only
+- **File:** `src/app/(frontend)/globals.css`
+- Centered `.hero-stats` and `.hero-stat` strictly inside `@media (max-width: 768px)` so desktop and tablet layouts remain untouched.
+
+### 11:32 AM — Removed `HELLO` Background Watermark from Contact Us Page
+- **File:** `src/components/ContactUsClient.jsx`
+- Removed the large `HELLO` background watermark (`styles.bgText`) from the Contact Us page.
+
+### 11:08 AM — Added "Book Free Consultation" Links to Footer, Contact Us, and Our Services Pages
+- **Files:** `src/components/Footer.jsx`, `src/components/ContactUsClient.jsx`, `src/components/OurServicesClient.jsx`
+- Added **Book Free Consultation** (`/consultation`) to the **Footer** (auto-included under **Contact** or **Resources** even when remote CMS Footer hasn't added it yet).
+- Added a **Free Consultation** card linking to `/consultation` on the **Contact Us** page (completing a balanced 6-card grid).
+- Wired the **"Book a free consultation"** closing CTA button on the **Our Services** page to `/consultation`.
+
+## 2026-12-23
+
+### 04:46 PM — Kept FAQ Question Numbers Visible on Mobile View (`≤ 480px`)
+- **Files:** `src/components/FAQ.module.css`, `src/components/FAQ.jsx`
+- Removed `display: none` on `.questionNum` inside `@media (max-width: 480px)` and adjusted the mobile grid to `28px 1fr 32px` so FAQ numbers (`01`, `02`, `03`...) remain cleanly visible without cutting off on small mobile screens.
+- Updated the FAQ header counter to show `00` when all items are collapsed and the active item number when expanded.
+
+### 12:34 PM — Center-Aligned Footer on Mobile View Only
+- **File:** `src/app/(frontend)/globals.css`
+- Centered `.footer-grid`, `.footer-brand`, `.footer-logo`, `.footer-brand p`, and `.footer-links` strictly inside `@media (max-width: 768px)` so desktop and tablet footer layouts remain completely untouched.
+
+### 10:53 AM — Updated Treatment Pricing Table to Show First 6 Rows Before "See More"
+- **File:** `src/components/CostGuide.jsx`
+- Changed `INITIAL_ROWS` from `2` to `6` so the Treatment Pricing table displays the first 6 rows initially across desktop, tablet, and mobile, followed by **See More** (loads all remaining rows) and **See Less**.
+
+### 10:47 AM — Temporarily Hid "As Featured In" Media Logos in Trust Banner
+- **File:** `src/components/TrustBanner.jsx`
+- Temporarily commented out the **As Featured In** heading and media logos (`Times of India`, `Entrepreneur`, `The Economic Times`, `Business Standard`, `YourStory`) in `TrustBanner.jsx` while keeping the 4 trust metric items and CMS data intact.
+
+### 10:37 AM — Made Hero Stats Responsive (Row on Desktop/Tablet, Column on Mobile)
+- **File:** `src/app/(frontend)/globals.css`
+- Kept `.hero-stats` as-is (row-wise) on desktop, balanced into an even single row on tablet (`≤ 1024px`), and stacked into a clean vertical column on mobile (`≤ 768px`) without changing the theme or typography style.
+
+### 10:12 AM — Made Consultation Form "Thank You" Confirmation Screen Editable in Payload CMS
+- **Files:** `src/collections/Pages.ts`, `src/components/ConsultationFormClient.jsx`, `src/migrations/20261223_consultation_success_fields.ts`, `src/migrations/index.ts`, `schema update.md`
+- Added **Thank You Heading** (`successTitle`), **Thank You Message** (`successMessage`), and **Thank You Button Label** (`successButtonLabel`) fields to `consultationFormBlock` in Payload CMS (with `{name}`, `{phone}`, `{email}` placeholder support).
+- Added version-tracked Payload migration `20261223_consultation_success_fields` (no SQL in `entrypoint.sh`).
+
+## 2026-12-22
+
+### 10:38 PM — Restored Original Single-Row Hero Stats Design
+- **Files:** `src/app/(frontend)/globals.css`, `src/components/HomePageClient.jsx`
+- Restored `.hero-stats` from the stacked card layout back to the original clean horizontal single-row layout (`2rem` serif value on top, uppercase letter-spaced label below) with responsive spacing across desktop, tablet, and mobile.
+
+### 10:25 PM — Removed SQL Statements from `entrypoint.sh` (Relying on Versioned Payload Migrations)
+- **File:** `entrypoint.sh`
+- Removed `ensure_custom_tables()` and all raw `psql` schema SQL from `entrypoint.sh` so container startups/restarts no longer re-run SQL directly.
+- Verified all 5 custom schema migrations (`20261217_hero_mosaic_tiles`, `20261219_about_atidi_images`, `20261219_why_clinics_images`, `20261221_consultation_form_block`, `20261221_consultation_requests`) are complete, registered in `src/migrations/index.ts`, and executed in a controlled, version-tracked manner via `prodMigrations` in `src/payload.config.ts`.
+
+### 09:54 PM — Kept All FAQ Questions Collapsed by Default
+- **File:** `src/components/FAQ.jsx`
+- Changed initial `expandedIndex` state from `0` to `null` (and reset to `null` when collapsing expanded FAQ items) so the first FAQ question is no longer open by default.
+
+### 09:51 PM — Updated Locations "Explore More Locations" to Load All at Once
+- **Files:** `src/components/Locations.jsx`, `src/components/Locations.module.css`
+- Changed **Explore More Locations** for both **India** and **USA** tabs to reveal all remaining locations in a single click (with smooth capped stagger animation) and switch to **Show Less** to collapse back to the initial 3 cards.
+- Tuned button sizing and touch targets for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px` / `≤ 480px`).
+
+### 09:47 PM — Updated Treatment Pricing ("Cost Guide") See More to Load All Rows at Once
+- **Files:** `src/components/CostGuide.jsx`, `src/components/CostGuide.module.css`
+- Changed the Treatment Pricing (`CostGuide`) **See More** button to expand all remaining pricing rows in a single click (showing `+{remaining}` total remaining rows) and toggle to a **See Less** button to collapse back to the initial 2 rows.
+- Tuned button sizing and touch targets for desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px` / `≤ 480px`).
+
+### 09:42 PM — Updated Treatments "Load More" to Load All at Once with Responsive "See Less" Toggle
+- **Files:** `src/components/Treatments.jsx`, `src/components/Treatments.module.css`
+- Changed **Load More Treatments** to expand all remaining treatments in a single click (instead of row-by-row) while keeping responsive initial counts (desktop: `12`, tablet: `4`, mobile: `3`).
+- Added a **See Less** collapse button with smooth scroll-back and responsive sizing across desktop, tablet (`≤ 1200px`), and mobile (`≤ 768px` / `≤ 480px`).
+
+### 09:16 PM — Reduced Hero Mosaic Tile Hover/Tap Zoom Scale
+- **File:** `src/app/(frontend)/globals.css`
+- Reduced `.hero-mosaic-tile-*.is-active` zoom scale and translate offsets across desktop (`1.24` → `1.14`), tablet (`1.16` → `1.10`), and mobile (`1.12` → `1.07`) for a subtler, cleaner zoom effect.
+
+### 09:14 PM — Removed Patchy Background from Atidi Logo (`AthidiLogo.webp` / `AthidiLogo.png`)
+- **Files:** `public/AthidiLogo.webp`, `public/AthidiLogo.png`
+- Converted the off-white/lavender opaque background of `AthidiLogo.webp` and `AthidiLogo.png` into a clean transparent background with smooth anti-aliased edges so the logo blends seamlessly into any background without looking patchy.
+
+### 09:08 PM — Removed `GLOBAL` Background Watermark from Locations Section
+- **File:** `src/components/Locations.jsx`
+- Removed the large `GLOBAL` background watermark text (`styles.bgText`) from the Locations section.
+
+### 09:05 PM — Re-enabled Cost Guide, Dental Tourism, and About Atidi Sections
+- **File:** `src/components/HomePageClient.jsx`
+- Unhid `<CostGuide />`, `<WhyAtidiClinics />` (Dental Tourism), and `<AboutAtidi />` on the home page so all three sections are visible again.
+
+### 01:55 PM — Temporarily Hid Cost Guide, Dental Tourism, and About Atidi Sections
+- **File:** `src/components/HomePageClient.jsx`
+- Temporarily commented out `<CostGuide />`, `<WhyAtidiClinics />` (Dental Tourism), and `<AboutAtidi />` on the home page while keeping all components and Payload CMS blocks intact for easy re-enabling later.
+
+### 10:21 AM — Switched Consultation Form Email Delivery to Brevo HTTP API
+- **Files:** `src/app/api/consultation/route.ts`, `.env.example`
+- Updated `POST /api/consultation` to send email notifications via **Brevo Transactional HTTP API** (`https://api.brevo.com/v3/smtp/email`) using `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` (or `BREVO_SUPPORT_EMAIL`), `BREVO_SENDER_NAME`, and `CONSULTATION_TO_EMAIL` (`contact@atidinricare.com`), with `replyTo` set to the submitted email.
+- Kept SMTP as an optional fallback only when `BREVO_API_KEY` is not set.
+
+## 2026-12-21
+
+### 02:50 PM — Added Validated Email Field to Consultation Form & Inquiries Table
+- **Files:** `src/components/ConsultationFormClient.jsx`, `src/app/api/consultation/route.ts`, `src/collections/ConsultationRequests.ts`, `src/collections/Pages.ts`, `src/migrations/20261221_consultation_requests.ts`, `src/migrations/20261221_consultation_form_block.ts`, `entrypoint.sh`
+- Added required **Email** field with client-side & server-side email format validation (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) to `/consultation` (with CMS-editable label and placeholder).
+- Added `email` column to **Admin → Inquiries → Consultation Requests** and PostgreSQL (`consultation_requests`), included the patient's email in notification emails, and set `replyTo` to the patient's email.
+
+### 02:43 PM — Removed Logo Box from Consultation Form Panel
+- **File:** `src/components/ConsultationFormClient.jsx`
+- Removed the Atidi logo box above the eyebrow in the `/consultation` left brand panel.
+
+### 02:29 PM — Removed `requestType` Field from Consultation Requests (Admin & PostgreSQL)
+- **Files:** `src/collections/ConsultationRequests.ts`, `src/app/api/consultation/route.ts`, `src/migrations/20261221_consultation_requests.ts`, `entrypoint.sh`
+- Removed `requestType` from the Payload CMS **Consultation Requests** collection and replaced it with `issue` in the Admin table columns (`name`, `location`, `phone`, `issue`, `status`, `createdAt`).
+- Dropped the `request_type` column and `enum_consultation_requests_request_type` enum from local PostgreSQL, migration, and `entrypoint.sh`.
+
+### 02:26 PM — Removed WhatsApp Button from Consultation Form Success Screen
+- **File:** `src/components/ConsultationFormClient.jsx`
+- Removed the **Send via WhatsApp for Faster Reply** button from the post-submission confirmation card, keeping only **Submit Another Request**.
+
+### 01:26 PM — Connected Consultation Form to PostgreSQL Table & SMTP Email
+- **Files:** `src/collections/ConsultationRequests.ts`, `src/payload.config.ts`, `src/app/api/consultation/route.ts`, `src/migrations/20261221_consultation_requests.ts`, `src/migrations/index.ts`, `entrypoint.sh`, `.env.example`, `package.json`
+- Added **Consultation Requests** (`consultation-requests`) Payload CMS collection so every `/consultation` form submission is stored in PostgreSQL and viewable in a table under **Admin → Inquiries → Consultation Requests** (with Name, Location, Phone, Issue, Request Type, Status, and Internal Notes).
+- Connected `POST /api/consultation` to `nodemailer` SMTP email delivery (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `CONSULTATION_TO_EMAIL`) sending formatted HTML + text notifications on every submission.
+- Registered `20261221_consultation_requests` migration and added idempotent table creation in `entrypoint.sh` for automatic dev/prod setup.
+
+### 11:26 AM — Editable Form Field Labels & Placeholders in Consultation CMS Block
+- **Files:** `src/collections/Pages.ts`, `src/components/ConsultationFormClient.jsx`, `src/migrations/20261221_consultation_form_block.ts`, `entrypoint.sh`
+- Removed the separate Free Estimate eyebrow, heading, and submit label fields from `consultationFormBlock`.
+- Added CMS-editable labels and placeholders for all 4 form fields (`Name`, `Location`, `Phone Number`, and `What is the issue?`) connected end-to-end to Payload CMS, local Postgres, migration, and Docker `entrypoint.sh`.
+
+### 11:06 AM — Made Consultation Page Editable in Payload CMS (`consultationFormBlock`)
+- **Files:** `src/collections/Pages.ts`, `src/app/(frontend)/consultation/page.tsx`, `src/components/ConsultationFormClient.jsx`, `src/migrations/20261221_consultation_form_block.ts`, `src/migrations/index.ts`, `entrypoint.sh`
+- Added `consultationFormBlock` to `Pages.ts` so admins can edit the logo, eyebrows, headings (Consultation & Free Estimate), subtitle, bullet highlights, phone/WhatsApp numbers, submit labels, and privacy note from **Admin → Pages → Book Free Consultation** (`slug: consultation`).
+- Registered `20261221_consultation_form_block` (and `20261219_why_clinics_images`) in `src/migrations/index.ts` and added idempotent `CREATE TABLE IF NOT EXISTS` statements to `entrypoint.sh` so both dev and prod auto-create the tables on startup.
+
+### 11:02 AM — Removed Dark Top Background Band on Consultation Page
+- **Files:** `src/components/ConsultationFormClient.jsx`, `src/components/ConsultationForm.module.css`
+- Removed `.bgAccent` and `.bgGlow` from `/consultation` so the page uses the normal warm cream background (`#faf8f5`), and updated `.backLink` to dark slate with terracotta hover.
+
+### 10:07 AM — Removed Mode Switch Pill from Consultation Form
+- **File:** `src/components/ConsultationFormClient.jsx`
+- Removed the `Book Free Consultation / Get Free Estimate` pill toggle at the top of the `/consultation` form (heading and submit label still adapt automatically from the URL `?type=` parameter).
+
+### 09:59 AM — Automatic Custom Table Creation in Docker `entrypoint.sh`
+- **File:** `entrypoint.sh`
+- Added `ensure_custom_tables()` using `psql "$DATABASE_URI"` with `IF NOT EXISTS` checks so Docker deployments on both dev and prod automatically create `pages_blocks_hero_mosaic_tiles`, `pages_blocks_about_atidi_block_images`, `pages_blocks_why_clinics_block_images`, and their `_pages_v_*` version tables before Next.js starts.
+
+### 09:49 AM — Added Consultation & Free Estimate Contact Form Page (`/consultation`)
+- **Files:** `src/app/(frontend)/consultation/page.tsx`, `src/components/ConsultationFormClient.jsx`, `src/components/ConsultationForm.module.css`, `src/app/api/consultation/route.ts`, `src/components/CostGuide.jsx`, `src/components/HomePageClient.jsx`, `src/components/BlogPostClient.jsx`
+- Created a dedicated Atidi-themed consultation & free estimate contact form page at `/consultation` featuring the Atidi NRI Care logo, mode toggle (`Book Free Consultation` / `Get Free Estimate`), and required fields: **Name**, **Location**, **Phone Number**, and **What is the issue?**.
+- Added `/api/consultation` POST handler, client-side validation, success confirmation screen, and an optional pre-filled WhatsApp quick-send action.
+- Wired **Book Free Consultation** (Hero & Blog CTAs) to `/consultation?type=consultation` and **Get My Free Treatment Estimate** (Cost Guide CTA) to `/consultation?type=estimate`.
+
 ## 2026-12-19
+
+### 04:22 PM — Simplified Standalone 404 Page Not Found
+- **Files:** `src/app/(frontend)/not-found.tsx`, `src/app/(frontend)/not-found.module.css`
+- Simplified the standalone full-screen 404 page to a clean, minimal static white screen showing only `404`, **Page Not Found**, and the message (removed glow/card effects and removed the **Back to Home** button).
+
+### 04:18 PM — Designed Standalone Full-Screen 404 Page Not Found
+- **Files:** `src/app/(frontend)/not-found.tsx`, `src/app/(frontend)/not-found.module.css`
+- Replaced the unstyled Tailwind-based 404 fallback with a clean, standalone full-screen **404 Page Not Found** view (`position: fixed; inset: 0; z-index: 9999;`) that hides the navbar, footer, logo, and floating buttons completely.
+- Styled responsively for desktop, tablet, and mobile with a dark editorial card, sculptural `404` display number, message, and **Back to Home** button.
+
+### 03:34 PM — Removed Scrollable Track on About Atidi & Dental Tourism Galleries
+- **Files:** `src/components/AboutAtidi.jsx`, `src/components/AboutAtidi.module.css`, `src/components/WhyAtidiClinics.module.css`
+- Replaced the horizontal scrollable gallery in `AboutAtidi` with a clean, non-scrollable responsive grid (1, 2, 3 bento, or 4 columns on desktop; 2 columns on tablet; 1 column on mobile).
+- Updated `WhyAtidiClinics` thumbnail filmstrip on tablet/mobile to a clean 4-column wrapping grid with no horizontal scroll.
+
+### 03:30 PM — Scrollable Gallery for About Atidi + Unique Spotlight Showcase for Dental Tourism
+- **Files:** `src/components/AboutAtidi.jsx`, `src/components/AboutAtidi.module.css`, `src/components/WhyAtidiClinics.jsx`, `src/components/WhyAtidiClinics.module.css`, `src/collections/Pages.ts`, `src/migrations/20261219_why_clinics_images.ts`, `src/migrations/index.ts`
+- Converted the **About / Why Atidi** CMS gallery into a smooth horizontal scrollable carousel (`scroll-snap`, touch-swipeable, left/right arrow buttons, up to 10 images) tuned for desktop, tablet, and mobile.
+- Added **Dental Tourism Showcase Images** (`images`, up to 8 images with Media upload, alt text, optional tag badge, and caption) to `whyClinicsBlock` in `Pages.ts`, along with the `20261219_why_clinics_images` Payload `prodMigration`.
+- Built a unique **Interactive Spotlight + Thumbnail Filmstrip** gallery in `WhyAtidiClinics` (side-by-side spotlight + vertical filmstrip on desktop; full-width spotlight + horizontal swipeable filmstrip on tablet and mobile).
+
+### 02:35 PM — Added Editable CMS Image Gallery to About / Why Atidi Section
+- **Files:** `src/collections/Pages.ts`, `src/components/AboutAtidi.jsx`, `src/components/AboutAtidi.module.css`, `src/migrations/20261219_about_atidi_images.ts`, `src/migrations/index.ts`
+- Added `images` array field (1–4 images with Media upload, alt text, and optional caption) to `aboutAtidiBlock` in `Pages.ts`.
+- Designed an adaptive, editorial dark-theme responsive image gallery in `AboutAtidi` supporting 1, 2, 3 (featured bento), or 4 images cleanly across desktop, tablet (`≤ 1024px`), and mobile (`≤ 768px`) with subtle hover zoom and gradient captions.
+- Added and registered the `20261219_about_atidi_images` Payload `prodMigration` for `pages_blocks_about_atidi_block_images` and `_pages_v_blocks_about_atidi_block_images` (and applied locally).
 
 ### 10:11 AM — Simplified Dental Tourism Section with "Read More / Read Less" After 2 Cards
 - **Files:** `src/components/WhyAtidiClinics.jsx`, `src/components/WhyAtidiClinics.module.css`

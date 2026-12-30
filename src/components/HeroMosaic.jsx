@@ -68,22 +68,33 @@ const MosaicTile = ({
   tile,
   index,
   isVisible,
+  canStartVideo,
   isActive,
   hasAnyActive,
+  onVideoSettled,
   onActivate,
   onDeactivate,
   onToggle,
 }) => {
   const videoRef = useRef(null)
+  const settledRef = useRef(false)
   const [isReady, setIsReady] = useState(false)
-  const [shouldLoad, setShouldLoad] = useState(false)
+  const [forceLoad, setForceLoad] = useState(false)
 
-  // Stagger video loading so the browser doesn't open 8 large streams at once
+  const shouldLoad = Boolean(tile.video) && (forceLoad || (isVisible && canStartVideo))
+
+  const markSettled = () => {
+    if (settledRef.current) return
+    settledRef.current = true
+    onVideoSettled?.(index)
+  }
+
+  // Safety fallback so a slow or missing video never stalls the rest of the queue
   useEffect(() => {
-    if (!isVisible) return
-    const timer = setTimeout(() => setShouldLoad(true), index * 350)
-    return () => clearTimeout(timer)
-  }, [index, isVisible])
+    if (!shouldLoad || settledRef.current) return
+    const fallbackTimer = setTimeout(markSettled, 1200)
+    return () => clearTimeout(fallbackTimer)
+  }, [shouldLoad])
 
   const shouldPlay = isVisible && shouldLoad && (!hasAnyActive || isActive)
 
@@ -107,12 +118,12 @@ const MosaicTile = ({
     <div
       className={`hero-mosaic-tile ${tile.areaClass}${isActive ? ' is-active' : ''}`}
       onMouseEnter={() => {
-        setShouldLoad(true)
+        setForceLoad(true)
         onActivate(tile.id)
       }}
       onMouseLeave={onDeactivate}
       onClick={() => {
-        setShouldLoad(true)
+        setForceLoad(true)
         onToggle(tile.id)
       }}
       role="button"
@@ -122,7 +133,7 @@ const MosaicTile = ({
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
-          setShouldLoad(true)
+          setForceLoad(true)
           onToggle(tile.id)
         }
       }}
@@ -133,9 +144,11 @@ const MosaicTile = ({
           src={tile.image}
           alt={tile.alt}
           loading="eager"
+          decoding="async"
+          fetchPriority={index < 4 ? 'high' : 'auto'}
         />
       )}
-      {tile.video && shouldLoad && (
+      {shouldLoad && (
         <video
           ref={videoRef}
           className={`hero-mosaic-video${isReady ? ' is-playing' : ''}`}
@@ -147,9 +160,15 @@ const MosaicTile = ({
           playsInline
           disablePictureInPicture
           disableRemotePlayback
-          preload="auto"
-          onPlaying={() => setIsReady(true)}
+          preload="metadata"
+          onLoadedData={markSettled}
+          onError={markSettled}
+          onPlaying={() => {
+            setIsReady(true)
+            markSettled()
+          }}
           onCanPlay={() => {
+            markSettled()
             const v = videoRef.current
             if (v && shouldPlay && v.paused) {
               v.defaultMuted = true
@@ -180,6 +199,8 @@ const HeroMosaic = ({ floatingCta, mosaicTiles } = {}) => {
   const containerRef = useRef(null)
   const [activeTileId, setActiveTileId] = useState(null)
   const [isVisible, setIsVisible] = useState(true)
+  // Sequential lazy video queue: -1 means images load first before any video starts
+  const [loadedUpTo, setLoadedUpTo] = useState(-1)
   const ctaLabel = floatingCta?.label || 'Book an Appointment'
   const ctaLink = floatingCta?.link || 'https://app.atidinricare.com/'
 
@@ -225,6 +246,35 @@ const HeroMosaic = ({ floatingCta, mosaicTiles } = {}) => {
     }
   }, [])
 
+  // Defer video streaming until hero images & initial paint finish (skip autoplay queue on Save-Data)
+  useEffect(() => {
+    if (!isVisible || loadedUpTo >= 0) return
+    const conn = typeof navigator !== 'undefined' ? navigator.connection : null
+    if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') {
+      return
+    }
+    let cancelled = false
+    const startQueue = () => {
+      if (!cancelled) setLoadedUpTo(0)
+    }
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      const idleId = window.requestIdleCallback(startQueue, { timeout: 600 })
+      return () => {
+        cancelled = true
+        window.cancelIdleCallback(idleId)
+      }
+    }
+    const timer = setTimeout(startQueue, 400)
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [isVisible, loadedUpTo])
+
+  const handleVideoSettled = (index) => {
+    setLoadedUpTo((prev) => (index >= prev ? index + 1 : prev))
+  }
+
   const handleToggle = (id) => {
     setActiveTileId((prev) => (prev === id ? null : id))
   }
@@ -241,8 +291,10 @@ const HeroMosaic = ({ floatingCta, mosaicTiles } = {}) => {
             tile={tile}
             index={index}
             isVisible={isVisible}
+            canStartVideo={index <= loadedUpTo}
             isActive={activeTileId === tile.id}
             hasAnyActive={Boolean(activeTileId)}
+            onVideoSettled={handleVideoSettled}
             onActivate={setActiveTileId}
             onDeactivate={() => setActiveTileId(null)}
             onToggle={handleToggle}
@@ -253,6 +305,8 @@ const HeroMosaic = ({ floatingCta, mosaicTiles } = {}) => {
             src={getImageUrl('/AthidiLogo.webp')}
             alt="Atidi NRI Care"
             loading="eager"
+            decoding="async"
+            fetchPriority="high"
           />
         </div>
       </div>

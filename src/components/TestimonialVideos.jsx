@@ -136,6 +136,7 @@ const VideoCard = ({ testimonial, onPlay, onHover, onTouchStart, onTouchEnd }) =
           onError={(e) => { e.target.src = testimonial.thumbnail }}
           alt={`${testimonial.name}'s testimonial`}
           loading="lazy"
+          decoding="async"
         />
         <div className={styles.videoOverlay} />
 
@@ -418,6 +419,7 @@ const TestimonialVideos = ({} = {}) => {
                 autoPlay
                 controls
                 playsInline
+                preload="metadata"
               >
                 <source src={getImageUrl(playingVideo.video)} type="video/mp4" />
                 Your browser does not support the video tag.

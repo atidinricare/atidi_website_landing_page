@@ -26,6 +26,7 @@ import { FAQs } from './collections/FAQs'
 import { Testimonials } from './collections/Testimonials'
 import { Categories } from './collections/Categories'
 import { Pages } from './collections/Pages'
+import { ConsultationRequests } from './collections/ConsultationRequests'
 //import { Activities } from './collections/Activities'
 
 // Globals
@@ -131,6 +132,7 @@ export default buildConfig({
     Testimonials,
     Categories,
     Pages,
+    ConsultationRequests,
     //Activities,
   ],
 

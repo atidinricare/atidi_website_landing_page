@@ -64,6 +64,9 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
+COPY --from=builder --chown=nextjs:nodejs /app/scripts/publish-static-cdn.mjs ./scripts/publish-static-cdn.mjs
+COPY --from=builder --chown=nextjs:nodejs /app/src/lib/storage-config.ts /app/src/lib/static-asset-metadata.ts ./src/lib/
+
 COPY --chown=nextjs:nodejs entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh
 

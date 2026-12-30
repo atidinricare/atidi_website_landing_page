@@ -120,14 +120,12 @@ const BlogPostClient = ({ post }) => {
           <p className={styles.footerCtaText}>
             Get a free consultation and personalized treatment plan from our expert team.
           </p>
-          <a
-            href="https://app.atidinricare.com/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/consultation?type=consultation"
             className={styles.footerCtaButton}
           >
             Book Free Consultation <ArrowRight size={18} />
-          </a>
+          </Link>
         </div>
       </motion.div>
     </div>

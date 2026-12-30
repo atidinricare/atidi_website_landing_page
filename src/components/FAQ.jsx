@@ -69,7 +69,7 @@ const fallbackFaqs = [
 const formatNumber = (num) => String(num).padStart(2, '0');
 
 const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
-  const [expandedIndex, setExpandedIndex] = useState(0);
+  const [expandedIndex, setExpandedIndex] = useState(null);
   const [showAll, setShowAll] = useState(false);
   const sectionRef = useRef(null);
   const loadMoreRef = useRef(null);
@@ -83,7 +83,7 @@ const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
   const handleToggleShowAll = () => {
     if (showAll) {
       shouldScrollOnCollapseRef.current = true;
-      setExpandedIndex((prev) => (prev >= INITIAL_COUNT ? 0 : prev));
+      setExpandedIndex((prev) => (prev !== null && prev >= INITIAL_COUNT ? null : prev));
     }
     setShowAll((prev) => !prev);
   };
@@ -185,7 +185,9 @@ const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
               {subtitle}
             </p>
             <div className={styles.counter}>
-              <span className={styles.counterCurrent}>{formatNumber(expandedIndex + 1)}</span>
+              <span className={styles.counterCurrent}>
+                {expandedIndex !== null && expandedIndex >= 0 ? formatNumber(expandedIndex + 1) : '00'}
+              </span>
               <span className={styles.counterDivider}>/</span>
               <span className={styles.counterTotal}>{formatNumber(activeFaqs.length)}</span>
             </div>
@@ -211,7 +213,7 @@ const FAQ = ({ faqs: faqsProp, faqBlock } = {}) => {
               >
                 <button
                   className={styles.question}
-                  onClick={() => setExpandedIndex(expandedIndex === index ? -1 : index)}
+                  onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
                   aria-expanded={expandedIndex === index}
                 >
                   <span className={styles.questionNum}>{formatNumber(index + 1)}</span>
