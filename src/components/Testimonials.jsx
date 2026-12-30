@@ -167,6 +167,8 @@ const Testimonials = ({ testimonials, testimonialsHeader }) => {
                       src={active.image}
                       alt={active.patientName}
                       className={styles.avatar}
+                      loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     <div className={styles.avatarPlaceholder}>

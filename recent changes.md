@@ -1,5 +1,12 @@
 # Recent Changes
 
+## 2026-12-30
+
+### 09:53 AM — Optimized Hero Video Queue & Image Lazy Loading for Faster Page Loads
+- **Files:** `src/components/HeroMosaic.jsx`, `src/components/WhyAtidiClinics.jsx`, `src/components/Testimonials.jsx`, `src/components/Footer.jsx`, `src/components/BlogPageClient.jsx`, `src/components/TestimonialVideos.jsx`
+- Updated `HeroMosaic.jsx` so high-priority hero images (`fetchPriority="high"`, `decoding="async"`) load first, and mosaic videos stream sequentially one at a time after initial paint/idle (`preload="metadata"`, advancing as each video loads, with instant load on hover/click and Save-Data/2G awareness) instead of opening 8 simultaneous `preload="auto"` streams.
+- Added `loading="lazy"` and `decoding="async"` to below-the-fold images across `WhyAtidiClinics.jsx`, `Testimonials.jsx`, `Footer.jsx`, `BlogPageClient.jsx`, and `TestimonialVideos.jsx` (`preload="metadata"` on modal video).
+
 ## 2026-12-29
 
 ### 04:28 PM — Designed & Connected `/nri-dental-care-hyderabad` Page to Payload CMS (`Pages`)

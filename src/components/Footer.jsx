@@ -85,6 +85,8 @@ const Footer = async () => {
               src={getStaticAssetUrl('/athidi.png')}
               alt="Atidi"
               className="footer-logo"
+              loading="lazy"
+              decoding="async"
             />
             <p>{tagline}</p>
           </div>

@@ -138,6 +138,8 @@ const WhyAtidiClinics = ({ data }) => {
                     src={activeShowcase.src}
                     alt={activeShowcase.alt}
                     className={styles.spotlightImg}
+                    loading="lazy"
+                    decoding="async"
                   />
                   {activeShowcase.tag && (
                     <span className={styles.spotlightTag}>{activeShowcase.tag}</span>
@@ -167,7 +169,7 @@ const WhyAtidiClinics = ({ data }) => {
                     className={`${styles.thumbBtn}${idx === safeIdx ? ` ${styles.thumbBtnActive}` : ''}`}
                     onClick={() => setActiveImageIdx(idx)}
                   >
-                    <img src={img.src} alt={img.alt} className={styles.thumbImg} loading="lazy" />
+                    <img src={img.src} alt={img.alt} className={styles.thumbImg} loading="lazy" decoding="async" />
                     {img.tag && <span className={styles.thumbTag}>{img.tag}</span>}
                   </button>
                 ))}
